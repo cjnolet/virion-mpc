@@ -17,6 +17,7 @@ template<class Visitor> void visitPatch(Patch& patch, Visitor visit) {
 #define VIRION_FIELD(field) visit(#field, patch.field)
     VIRION_FIELD(oscillator1); VIRION_FIELD(oscillator2); VIRION_FIELD(oscillatorMix);
     VIRION_FIELD(detuneCents); VIRION_FIELD(pulseWidth); VIRION_FIELD(subLevel); VIRION_FIELD(noiseLevel);
+    VIRION_FIELD(oscillator1Semitones); VIRION_FIELD(oscillator2Semitones); VIRION_FIELD(pulseWidth2);
     VIRION_FIELD(cutoffHz); VIRION_FIELD(resonanceQ); VIRION_FIELD(gain);
     VIRION_FIELD(filter1Mode); VIRION_FIELD(filter2Mode); VIRION_FIELD(cutoff2Hz); VIRION_FIELD(resonance2Q);
     VIRION_FIELD(filterRouting); VIRION_FIELD(filterBalance); VIRION_FIELD(filterEnvelopeOctaves);

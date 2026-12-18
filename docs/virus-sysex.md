@@ -1,0 +1,116 @@
+# Native Virus TI SysEx patches
+
+Virion loads native Access Virus single-patch dumps directly from `.syx` banks
+and Standard MIDI Files (`.mid`). It preserves every original parameter for
+lossless SysEx export and translates a documented subset to the native engine.
+
+**File compatibility is not sound compatibility.** Translated playback uses
+approximate Virion DSP and scales. HyperSaw, wavetables, grain/formant modes,
+unison, FM, hard sync and ring modulation are not synthesized. Unsupported modes
+and routes produce warnings. Real hardware sound matching remains unverified.
+
+## Usage
+
+```sh
+make all test
+./build/preset-tool list-virus /path/to/bank.syx
+./build/preset-tool report-virus /path/to/bank.mid 0
+./build/render-demo build/imported.wav /path/to/bank.mid 0
+./build/preset-tool extract-virus /path/to/bank.mid 0 build/original.syx
+./build/preset-tool convert-virus /path/to/bank.syx 0 build/translated.virion
+```
+
+Indices are zero-based file order, not the program byte. MIDI format 1 uses track
+order then event order. `extract-virus` exports one original single as raw SysEx;
+all parameters, names, device, bank and program are preserved. Unedited standard
+dumps round-trip byte-for-byte. Interleaved real-time transport bytes are removed.
+
+`convert-virus` saves mapped native controls only. Keep the source bank or an
+extracted `.syx` for unmapped parameters and future improvements. Native `.virion`
+settings do not store the SysEx payload, patch metadata or host tempo. Direct
+rendering uses the imported tempo, caps gain at 0.12 and prints warnings. Tools
+overwrite outputs but reject paths that refer to the source bank, including
+symlink/hardlink aliases. Parsing/translation performs allocation outside audio.
+
+## Supported formats and validation
+
+| Structure | Behavior |
+| --- | --- |
+| 267-byte classic single | Two parameter pages, one checksum |
+| 524-byte TI/TI2/Snow single | Four parameter pages, two checksums |
+| Raw concatenated SysEx | Loads valid singles; counts skipped non-single messages |
+| SMF format 0/1 | Reads F0 events and fragmented F7 continuations; skips channel/meta events |
+| Multi/arrangement | Extracts embedded single messages; ignores Multi settings |
+
+Manufacturer/family/command, device ID 0..16, 7-bit data, lengths, checksums and
+termination are checked. Corrupt singles fail the entire bank load atomically.
+Checksum-less dumps and MIDI format 2 are rejected. Standalone SMF F7 escape
+events are skipped. Normal MThd/MTrk chunks and end-of-track markers are required.
+Limits are 8 MiB per file, 4096 patches, 256 tracks and 4096 bytes per message.
+
+| TI message offset | Field |
+| --- | --- |
+| 0..4 | `F0 00 20 33 01` |
+| 5, 6, 7, 8 | Device, command `10`, bank, program |
+| 9..264 | 256 classic parameters (pages A/B) |
+| 265 | Sum of bytes 5..264 modulo 128 |
+| 266..521 | 256 TI parameters (pages 6E/6F) |
+| 522 | Sum of bytes 5..521 modulo 128, including the first checksum |
+| 523 | `F7` |
+
+Classic messages end at 266 with F7. `VirusSingle.parameters` removes embedded
+checksums and stores the 256 or 512 parameters in page order. The ten-byte name
+starts at parameter 240. Display sanitization leaves stored bytes untouched.
+These are noncryptographic MIDI error checks.
+
+## Initial playback mapping
+
+| Section | Native controls |
+| --- | --- |
+| Oscillators | Basic classic waveform anchors, mix, independent pitch/width, detune, sub/noise |
+| Filters | Cutoff/link, resonance, serial 4/6 and parallel, balance, modes, envelope/keyfollow depths |
+| Envelopes | Amplitude/filter ADSR and TI envelopes 3/4 |
+| LFOs | Two basic LFOs, rates/clocks, selected pitch/width/cutoff/pan depths |
+| Matrix | Six TI slots and extra destinations inspected; supported routes fill available native slots |
+| Effects | Approximate chorus, delay/sync/feedback, distortion and TI reverb controls |
+| Common | Name, device/bank/program, transpose, pan, volume and tempo |
+
+Supported matrix sources are wheel, pressure, amp/filter envelopes, bipolar LFO
+1/2, note-on velocity, key and envelopes 3/4. Destinations are amplitude, pan,
+common transpose, oscillator mix and cutoff 1/2. Dedicated filter/key/LFO routes
+use the eight native slots first; unsupported/overflow routes warn.
+
+Every report states that playback is approximate and counts unmapped bytes.
+This count includes reserved/inactive bytes and is not a missing-feature count.
+Warnings are not an exhaustive list of every unsupported control. All original
+bytes remain in `VirusImport.source`, regardless of translation coverage.
+
+Approximate scales for raw value `v` include cutoff `20*2^(10*v/127)` Hz, ADSR
+time `0.001*(2^(14*v/127)-1)` seconds, Q `0.5+9.5*(v/127)^2`, detune `100*v/127`
+cents, width `0.5+0.45*v/127` and LFO rate `0.01*4000^(v/127)` Hz. Linked cutoff 2
+uses cutoff 1 times `2^((v-64)/12)`. These are musical design choices, not recovered
+Virus transfer functions. FX sends become linear wet/dry fractions.
+
+Classic morphs use the nearest basic waveform. Unsupported oscillator modes use
+a saw fallback and warn. The sine sub differs from the Virus square/triangle sub.
+Analog modes, sustain slopes, serial crossfeed, keyfollow anchors, poly LFO phase,
+and effect algorithms are not reproduced. Split routing becomes parallel with a
+warning. Engine ranges still clamp the translated controls.
+
+## Verification and provenance
+
+Synthetic test vectors cover independent fixed checksums, all truncated lengths,
+corruption of both checksums, high bits, banks, MIDI fragments, exact round trips,
+translation reports and rendering. CLI tests compare direct MIDI import against
+native conversion and verify source overwrite guards. No commercial presets or
+firmware are bundled; validation with real hardware exports remains pending.
+
+Protocol facts and parameter encodings were checked against primary sources at
+gearmulator revision `f309d6754e9243e902181c74dc773a139732995c`:
+
+- [TI packet and parameter definitions](https://github.com/dsp56300/gearmulator/blob/f309d6754e9243e902181c74dc773a139732995c/source/axel/osTIrusJucePlugin/parameterDescriptions_TI.json).
+- [Single dump construction](https://github.com/dsp56300/gearmulator/blob/f309d6754e9243e902181c74dc773a139732995c/source/axel/virusLib/microcontroller.cpp), `createSingleDump`.
+- [Checksum defaults](https://github.com/dsp56300/gearmulator/blob/f309d6754e9243e902181c74dc773a139732995c/source/axel/virusLib/microcontroller.h), `calcChecksum`.
+
+The interoperability parser and translator are original implementations; no
+third-party implementation code or vendor DSP/waveform data is bundled.

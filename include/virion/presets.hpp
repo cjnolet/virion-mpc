@@ -22,7 +22,7 @@ inline Patch make(std::string_view name) {
         patch.modulation[1] = {ModSource::lfo2, ModDestination::pan, 0.45};
         patch.effects.chorusMix = 0.35; patch.effects.reverbMix = 0.3; patch.effects.reverbSize = 0.85;
     } else if (name == "bass") {
-        patch.oscillator2 = Waveform::pulse; patch.pulseWidth = 0.35;
+        patch.oscillator2 = Waveform::pulse; patch.pulseWidth = patch.pulseWidth2 = 0.35;
         patch.subLevel = 0.4; patch.detuneCents = 0; patch.cutoffHz = 180;
         patch.filter1Mode = FilterMode::lowpass24; patch.resonanceQ = 1.3;
         patch.filterEnvelopeOctaves = 4; patch.keyTracking = 0.5;

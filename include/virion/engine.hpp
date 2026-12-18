@@ -102,7 +102,7 @@ public:
                     voice.tick = (voice.tick + 1) % 16;
                     const double width = std::clamp(c[pulse] + mod.pulseWidth, 0.05, 0.95);
                     const double a = voice.osc1.process(patch_.oscillator1, voice.dt1, width);
-                    const double b = voice.osc2.process(patch_.oscillator2, voice.dt2, width);
+                    const double b = voice.osc2.process(patch_.oscillator2, voice.dt2, std::clamp(c[pulse2] + mod.pulseWidth, 0.05, 0.95));
                     const double sub = voice.sub.process(Waveform::sine, voice.dt1 * 0.5, 0.5);
                     const double mix = std::clamp(c[oscMix] + mod.oscillatorMix, 0.0, 1.0);
                     const double input = (a + mix * (b - a) + c[subLevel] * sub + c[noiseLevel] * voice.noise.next()) /
@@ -140,7 +140,7 @@ public:
         return true;
     }
 private:
-    enum Control : std::size_t { oscMix, detune, pulse, subLevel, noiseLevel, cutoff1, cutoff2, q1, q2,
+    enum Control : std::size_t { oscMix, detune, pulse, pulse2, pitch1, pitch2, subLevel, noiseLevel, cutoff1, cutoff2, q1, q2,
         gain, envAmount, keyTrack, velocityCutoff, balance, pan, lfoRate1, lfoRate2, bend, wheel, pressure, controlCount };
     struct Voice {
         Oscillator osc1, osc2, sub;
@@ -168,6 +168,7 @@ private:
             return lfo.tempoSync ? std::clamp(tempo_ / (60.0 * lfo.beatsPerCycle), 0.01, 40.0) : lfo.rateHz;
         };
         const std::array<double, bend> values{{patch_.oscillatorMix, patch_.detuneCents, patch_.pulseWidth,
+            patch_.pulseWidth2, patch_.oscillator1Semitones, patch_.oscillator2Semitones,
             patch_.subLevel, patch_.noiseLevel, patch_.cutoffHz, patch_.cutoff2Hz, patch_.resonanceQ,
             patch_.resonance2Q, patch_.gain, patch_.filterEnvelopeOctaves, patch_.keyTracking,
             patch_.velocityToCutoff, patch_.filterBalance, patch_.pan, rate(0), rate(1)}};
@@ -210,8 +211,9 @@ private:
         return result;
     }
     void updateVoice(Voice& voice, const std::array<double, controlCount>& c, const Modulation& mod, double filterEnv) {
-        voice.dt1 = voice.frequency * std::exp2((c[bend] + std::clamp(mod.pitch, -48.0, 48.0)) / 12.0) / sampleRate_;
-        voice.dt2 = voice.dt1 * std::exp2(c[detune] / 1200.0);
+        const double base = voice.frequency * std::exp2((c[bend] + std::clamp(mod.pitch, -48.0, 48.0)) / 12.0) / sampleRate_;
+        voice.dt1 = base * std::exp2(c[pitch1] / 12.0);
+        voice.dt2 = base * std::exp2(c[pitch2] / 12.0 + c[detune] / 1200.0);
         const double common = c[envAmount] * filterEnv + c[keyTrack] * (voice.note - 60.0) / 12.0 +
             c[velocityCutoff] * voice.velocity;
         const double hz1 = std::clamp(c[cutoff1] * std::exp2(std::clamp(common + mod.cutoff1, -16.0, 16.0)), 20.0, sampleRate_ * 0.45);

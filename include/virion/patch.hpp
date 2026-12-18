@@ -22,6 +22,7 @@ struct EffectsSettings {
 struct Patch {
     Waveform oscillator1 = Waveform::saw, oscillator2 = Waveform::saw;
     double oscillatorMix = 0.5, detuneCents = 7.0, pulseWidth = 0.5;
+    double oscillator1Semitones = 0.0, oscillator2Semitones = 0.0, pulseWidth2 = 0.5;
     double subLevel = 0.0, noiseLevel = 0.0;
     double cutoffHz = 5000.0, resonanceQ = 0.707, gain = 0.18;
     FilterMode filter1Mode = FilterMode::lowpass12;
@@ -65,6 +66,9 @@ inline Patch sanitized(Patch patch, double sampleRate) {
     patch.oscillatorMix = bounded(patch.oscillatorMix, 0.0, 1.0, 0.5);
     patch.detuneCents = bounded(patch.detuneCents, -100.0, 100.0, 0.0);
     patch.pulseWidth = bounded(patch.pulseWidth, 0.05, 0.95, 0.5);
+    patch.pulseWidth2 = bounded(patch.pulseWidth2, 0.05, 0.95, 0.5);
+    patch.oscillator1Semitones = bounded(patch.oscillator1Semitones, -96.0, 96.0, 0.0);
+    patch.oscillator2Semitones = bounded(patch.oscillator2Semitones, -96.0, 96.0, 0.0);
     patch.subLevel = bounded(patch.subLevel, 0.0, 1.0, 0.0);
     patch.noiseLevel = bounded(patch.noiseLevel, 0.0, 1.0, 0.0);
     patch.cutoffHz = bounded(patch.cutoffHz, 20.0, sampleRate * 0.45, 1000.0);

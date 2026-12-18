@@ -3,11 +3,11 @@
 Virion has an original C++17 subtractive synthesis engine with a complete signal
 path from note events through stereo effects. It renders without firmware or a
 plugin SDK. It is still a development engine: no installable MPC/VST3 adapter or
-production GUI is included, and Virus sound or preset compatibility is unverified.
+production GUI is included, and full Virus sound compatibility is unverified.
 
 ## Build, listen and save patches
 
-Requires Make and a C++17 compiler on Linux or macOS:
+Requires Make and a C++17 compiler on Linux or macOS, plus Python 3 for CLI tests:
 
 ```sh
 make all test demo
@@ -36,7 +36,7 @@ and lines longer than 255 bytes. Failure leaves the destination patch unchanged;
 finite continuous values are clamped to supported ranges. Serialization supports
 CRLF and uses a fixed decimal locale. It stores settings, not sounding voices,
 effect buffers, pedal, bend, host tempo or controller positions. These are native
-Virion presets; Virus SysEx imports are not implemented.
+Virion presets. Native Virus SysEx/MIDI banks also load through the separate [SysEx importer](virus-sysex.md), with partial playback mapping and lossless original export.
 
 ## Voice signal path
 
@@ -51,8 +51,9 @@ after the last voice releases. `panic()` clears voices and all effect buffers.
 | --- | --- | --- |
 | Oscillator 1/2 | Sine, saw, pulse | Saw/pulse use polynomial discontinuity correction to reduce aliasing. Sine is smooth. |
 | Oscillator mix | 0–1 | 0 selects oscillator 1, 1 selects oscillator 2; both always process. |
+| Oscillator 1/2 tuning | −96 to +96 semitones | Independent pitch offsets, including imported transpose. |
 | Detune | −100 to +100 cents | Offsets oscillator 2 and produces beating. |
-| Pulse width | 0.05–0.95 | Changes pulse harmonics; width is limited further near Nyquist and its analytic DC offset is removed. |
+| Pulse width 1/2 | 0.05–0.95 | Changes pulse harmonics; width is limited further near Nyquist and its analytic DC offset is removed. |
 | Sub/noise level | 0–1 each | Adds bass weight or noise. The mix is divided by `1 + subLevel + noiseLevel` for headroom. |
 | Pan | −1 to +1 | Equal-power law with unity gain per channel at center; extremes reach √2 in one channel. |
 | Gain | 0–1 | Scales the voice sum before effects. The final output clamps to ±1. |
@@ -193,5 +194,5 @@ environment uses ptrace; memory-access and undefined-behavior checks remain on.
 
 Remaining work includes MPC/VST3 SDK adapters, production UI and control mappings,
 target-device performance tests, oscillator expansion, smoother discrete changes,
-and Virus preset decoding/reference sound comparisons. The native engine's
+and expanded Virus parameter translation/reference sound comparisons. The native engine's
 complete signal path does not establish complete Virus TI feature compatibility.

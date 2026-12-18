@@ -2,11 +2,11 @@
 
 Virion is an early-stage project for a native synthesizer targeting standalone Akai MPC hardware and desktop VST3, with Virus TI/TI2 preset compatibility and sound matching as development goals.
 
-**There is no installable MPC or VST3 plugin yet.** The portable native engine now renders a complete subtractive signal path: 16 voices, dual oscillators plus sub/noise, two routable multimode filters, four ADSR envelopes per voice, two LFOs, eight modulation slots, and stereo distortion/chorus/delay/reverb. It also has sustain, pitch bend, sample-accurate events, control smoothing and native preset save/load. Virus preset compatibility, exact sound matching and reduced MPC CPU usage have not been demonstrated.
+**There is no installable MPC or VST3 plugin yet.** The portable native engine now renders a complete subtractive signal path: 16 voices, dual oscillators plus sub/noise, two routable multimode filters, four ADSR envelopes per voice, two LFOs, eight modulation slots, and stereo distortion/chorus/delay/reverb. It also has sustain, pitch bend, sample-accurate events, control smoothing, native preset save/load and Virus TI SysEx/MIDI bank import. Native SysEx playback maps a subset with approximations; full Virus sound compatibility and reduced MPC CPU usage have not been demonstrated.
 
 ## Build the synth prototype
 
-Requires Make and a C++17 compiler; no firmware or plugin SDK is needed:
+Requires Make, a C++17 compiler and Python 3 for CLI tests; no firmware or plugin SDK is needed:
 
 ```sh
 make all test demo
@@ -21,6 +21,17 @@ Factory patches: `init`, `pluck`, `pad`, `bass`, `brass`, `motion`.
 ./build/render-demo build/my-patch.wav build/my-patch.virion
 ```
 
+## Import native Virus TI patches
+
+```sh
+./build/preset-tool list-virus /path/to/bank.syx
+./build/preset-tool report-virus /path/to/bank.mid 0
+./build/render-demo build/imported.wav /path/to/bank.mid 0
+./build/preset-tool extract-virus /path/to/bank.mid 0 build/original.syx
+```
+
+Raw SysEx and MIDI banks load directly, with both TI checksums validated and all original parameters retained for lossless export. Playback is approximate and reports unsupported features. See [formats, mapping and limitations](docs/virus-sysex.md).
+
 ## Progress
 
 - Parsed the supplied TI, TI2, and Snow update containers and complete DSP boot command streams.
@@ -31,6 +42,7 @@ Factory patches: `init`, `pluck`, `pad`, `bass`, `brass`, `motion`.
 - Designed six desktop pages and standalone MPC touchscreen concepts using the **Virion** name.
 - Implemented an original native synth engine and deterministic offline WAV renderer, with automated audio and lifecycle checks.
 - Added multimode serial/parallel filters, filter/modulation envelopes, LFO/matrix modulation, stereo effects with post-release tails, native preset persistence and six factory patches.
+- Added native Virus single/bank parsing, MIDI extraction, lossless source export and partial native-engine translation.
 - Verified filter responses, sample-accurate events, effect impulses/decay, preset round trips, and zero render/event allocations.
 
 See the [DSP findings](docs/research/virion-dsp-findings.md) and [recorded verification](docs/research/verification.json). Interface concept images remain in the separately saved design files; no production GUI is included here.
@@ -73,6 +85,6 @@ The full check compares all 130 generated lookup entries with the supplied image
 2. Expand oscillators and improve discrete parameter transitions and voice-steal crossfades.
 3. Continue tracing Virus filter coefficient generation, scaling, rounding and oscillator parameter mappings.
 4. Compare single oscillator/filter patches with a running reference engine before claiming sound compatibility.
-5. Implement Virus preset import, remaining synthesis modes, modulation and effects incrementally.
+5. Expand Virus parameter translation and remaining synthesis modes, modulation and effects incrementally.
 
 Firmware, preset payloads, waveform dumps, raw disassembly, compiled binaries and downloaded vendor source are excluded from this repository. Generated interface images are mockups; MPC host framing remains illustrative until verified on a running device.

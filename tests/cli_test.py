@@ -1,0 +1,75 @@
+"""Exercise the actual patch and rendering tools with an original synthetic dump."""
+import pathlib
+import struct
+import subprocess
+import tempfile
+import wave
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+PRESET = ROOT / "build/preset-tool"
+RENDER = ROOT / "build/render-demo"
+
+
+def run(*args, success=True):
+    result = subprocess.run([str(arg) for arg in args], capture_output=True, text=True)
+    assert (result.returncode == 0) == success, result.stdout + result.stderr
+    return result
+
+
+def main():
+    with tempfile.TemporaryDirectory(prefix="virion-cli-") as folder:
+        work = pathlib.Path(folder)
+        parameters = bytearray(512)
+        values = {10: 64, 17: 64, 20: 76, 22: 127, 25: 64, 33: 64, 40: 90, 41: 64,
+                  44: 50, 45: 20, 46: 64, 47: 64, 48: 64, 53: 2, 55: 50, 58: 60,
+                  59: 10, 60: 70, 61: 100, 63: 40, 74: 64, 75: 64, 76: 64,
+                  88: 64, 89: 64, 90: 64, 91: 100, 93: 64, 144: 57, 158: 1,
+                  159: 1, 160: 1, 257: 1, 258: 20}
+        for offset, value in values.items():
+            parameters[offset] = value
+        parameters[240:250] = b"VirionTest"
+        message = bytearray([0xF0, 0, 0x20, 0x33, 1, 0x10, 0x10, 1, 2])
+        message += parameters[:256]
+        message.append(sum(message[5:]) & 127)
+        message += parameters[256:]
+        message.append(sum(message[5:]) & 127)
+        message.append(0xF7)
+        syx = work / "source.syx"
+        syx.write_bytes(message)
+        track = b"\x00\xf0\x84\x0b" + message[1:] + b"\x00\xff\x2f\x00"
+        midi = work / "source.mid"
+        midi.write_bytes(b"MThd" + struct.pack(">IHHH", 6, 0, 1, 480)
+                         + b"MTrk" + struct.pack(">I", len(track)) + track)
+        for source in (syx, midi):
+            assert "VirionTest" in run(PRESET, "list-virus", source).stdout
+            assert "Approximate playback" in run(PRESET, "report-virus", source, 0).stderr
+            extracted = work / "extracted.syx"
+            run(PRESET, "extract-virus", source, 0, extracted)
+            assert extracted.read_bytes() == message
+        native = work / "converted.virion"
+        run(PRESET, "convert-virus", syx, 0, native)
+        run(PRESET, "validate", native)
+        direct, converted = work / "direct.wav", work / "converted.wav"
+        assert "Approximate playback" in run(RENDER, direct, midi, 0).stderr
+        run(RENDER, converted, native)
+        assert direct.read_bytes() == converted.read_bytes()
+        with wave.open(str(direct)) as audio:
+            assert audio.getnchannels() == 2 and audio.getframerate() == 48000
+            assert audio.getnframes() == 11 * 48000
+        run(PRESET, "extract-virus", syx, 0, syx, success=False)
+        alias = work / "alias.syx"
+        alias.symlink_to(syx)
+        run(PRESET, "convert-virus", syx, 0, alias, success=False)
+        assert syx.read_bytes() == message
+        run(RENDER, work / "invalid.wav", syx, "-1", success=False)
+        run(RENDER, work / "invalid.wav", syx, 9999, success=False)
+        assert not (work / "invalid.wav").exists()
+        damaged = bytearray(message)
+        damaged[265] ^= 1
+        syx.write_bytes(damaged)
+        run(PRESET, "list-virus", syx, success=False)
+    print("PASS: SysEx/MIDI CLI, lossless extraction, conversion/render equivalence, output guards")
+
+
+if __name__ == "__main__":
+    main()
