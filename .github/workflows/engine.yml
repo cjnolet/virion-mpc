@@ -7,12 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: make test demo
+      - run: make all test demo
       - name: Sanitizers
         run: |
-          g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude tests/engine_test.cpp -o build/engine-test-sanitized
-          ./build/engine-test-sanitized
+          for source in tests/*_test.cpp; do
+            binary="build/$(basename "$source" .cpp)-sanitized"
+            g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude "$source" -o "$binary"
+            "$binary"
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: virion-prototype-audio
-          path: build/virion-demo.wav
+          name: virion-engine-audio
+          path: build/virion-engine-*.wav

@@ -2,18 +2,24 @@
 
 Virion is an early-stage project for a native synthesizer targeting standalone Akai MPC hardware and desktop VST3, with Virus TI/TI2 preset compatibility and sound matching as development goals.
 
-**There is no installable MPC or VST3 plugin yet.** A portable native synth prototype now renders audio offline. It includes 16 voices, two oscillators per voice, sine/saw/pulse waveforms, an ADSR amplitude envelope, a resonant lowpass, sustain and pitch bend. Virus preset compatibility, exact sound matching and reduced MPC CPU usage have not been demonstrated.
+**There is no installable MPC or VST3 plugin yet.** The portable native engine now renders a complete subtractive signal path: 16 voices, dual oscillators plus sub/noise, two routable multimode filters, four ADSR envelopes per voice, two LFOs, eight modulation slots, and stereo distortion/chorus/delay/reverb. It also has sustain, pitch bend, sample-accurate events, control smoothing and native preset save/load. Virus preset compatibility, exact sound matching and reduced MPC CPU usage have not been demonstrated.
 
 ## Build the synth prototype
 
 Requires Make and a C++17 compiler; no firmware or plugin SDK is needed:
 
 ```sh
-make test
-make demo
+make all test demo
 ```
 
-Listen to `build/virion-demo.wav`. See [engine controls, integration and limitations](docs/engine.md).
+Listen to `build/virion-engine-pad.wav`, `build/virion-engine-pluck.wav` and `build/virion-engine-motion.wav`. Each includes effect tails. See [engine controls, preset tools, CPU implications and integration](docs/engine.md).
+
+Factory patches: `init`, `pluck`, `pad`, `bass`, `brass`, `motion`.
+
+```sh
+./build/preset-tool save motion build/my-patch.virion
+./build/render-demo build/my-patch.wav build/my-patch.virion
+```
 
 ## Progress
 
@@ -24,6 +30,8 @@ Listen to `build/virion-demo.wav`. See [engine controls, integration and limitat
 - Added native interpolation/biquad reference code and analytic signal checks.
 - Designed six desktop pages and standalone MPC touchscreen concepts using the **Virion** name.
 - Implemented an original native synth engine and deterministic offline WAV renderer, with automated audio and lifecycle checks.
+- Added multimode serial/parallel filters, filter/modulation envelopes, LFO/matrix modulation, stereo effects with post-release tails, native preset persistence and six factory patches.
+- Verified filter responses, sample-accurate events, effect impulses/decay, preset round trips, and zero render/event allocations.
 
 See the [DSP findings](docs/research/virion-dsp-findings.md) and [recorded verification](docs/research/verification.json). Interface concept images remain in the separately saved design files; no production GUI is included here.
 
@@ -53,16 +61,16 @@ The full check compares all 130 generated lookup entries with the supplied image
 
 | Path | Contents |
 | --- | --- |
-| `include/virion/` | Portable synth engine, independent of firmware research |
-| `tests/`, `tools/` | Engine checks and WAV renderer |
+| `include/virion/` | Portable voice engine, DSP, effects, patch schema, native preset I/O and factory patches |
+| `tests/`, `tools/` | Signal/lifecycle/preset checks, WAV renderer and preset CLI |
 | `docs/engine.md` | Build, controls, CPU implications and host integration contract |
 | `research/` | Reproducible parsers, native reference components, validation, upstream source manifest |
 | `docs/research/` | Findings, initial inspection, loader metadata, validation results |
 
 ## Next milestones
 
-1. Add parameter smoothing, preset serialization and sample-accurate MIDI host adapters to the native engine.
-2. Integrate MPC/VST3 wrappers and the Virion interfaces; benchmark on actual MPC hardware.
+1. Integrate MPC/VST3 wrappers, parameter mappings and the Virion interfaces; benchmark on actual MPC hardware.
+2. Expand oscillators and improve discrete parameter transitions and voice-steal crossfades.
 3. Continue tracing Virus filter coefficient generation, scaling, rounding and oscillator parameter mappings.
 4. Compare single oscillator/filter patches with a running reference engine before claiming sound compatibility.
 5. Implement Virus preset import, remaining synthesis modes, modulation and effects incrementally.
