@@ -1,24 +1,13 @@
 #include "virion/engine.hpp"
+#include "allocation_probe.hpp"
 #include <cstdlib>
 #include <iostream>
 #include <limits>
 #include <new>
 #include <vector>
 
-namespace {
-bool trackAllocations = false;
-std::size_t allocations = 0;
-}
-void* operator new(std::size_t size) {
-    if (trackAllocations) ++allocations;
-    if (void* result = std::malloc(size ? size : 1)) return result;
-    throw std::bad_alloc{};
-}
-void* operator new[](std::size_t size) { return ::operator new(size); }
-void operator delete(void* pointer) noexcept { std::free(pointer); }
-void operator delete[](void* pointer) noexcept { std::free(pointer); }
-void operator delete(void* pointer, std::size_t) noexcept { std::free(pointer); }
-void operator delete[](void* pointer, std::size_t) noexcept { std::free(pointer); }
+using allocation_probe::trackAllocations;
+using allocation_probe::allocations;
 
 namespace {
 void check(bool ok, const char* message) {
@@ -187,6 +176,10 @@ int main() {
 
     Engine realtime; realtime.setPatch(fullPatch());
     std::array<float, 512> left{}, right{};
+    allocations = 0; trackAllocations = true;
+    void* probe = ::operator new(32); ::operator delete(probe);
+    trackAllocations = false;
+    check(allocations > 0, "allocation instrumentation detects an actual allocation");
     allocations = 0; trackAllocations = true;
     for (int i = 0; i < 48; ++i) {
         realtime.noteOn(40 + i % 40, 100); realtime.pitchBend(1.0); realtime.aftertouch(0.4);

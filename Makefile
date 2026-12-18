@@ -12,8 +12,8 @@ build:
 build/engine-test: tests/engine_test.cpp $(HEADERS) | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
 
-build/features-test: tests/features_test.cpp $(HEADERS) | build
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+build/features-test: tests/features_test.cpp tests/allocation_probe.cpp tests/allocation_probe.hpp $(HEADERS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< tests/allocation_probe.cpp -o $@
 
 build/preset-test: tests/preset_test.cpp $(HEADERS) | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
