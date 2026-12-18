@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-18",
+  "dsp56300_revision": "f0c3a00c85615a59af8d0b32f1927616b22f9dbd",
+  "files": [
+    {
+      "repository": "dsp56300/gearmulator",
+      "path": "source/axel/virusLib/romfile.cpp",
+      "blob_sha": "b35281de91654ebc7e8ad14af5c98abc00adfb58",
+      "url": "https://github.com/dsp56300/gearmulator/blob/main/source/axel/virusLib/romfile.cpp"
+    },
+    {
+      "repository": "dsp56300/gearmulator",
+      "path": "source/axel/virusLib/romfile.h",
+      "blob_sha": "c93fced0fb1ed83ed9661c0641520e92a46e8e73",
+      "url": "https://github.com/dsp56300/gearmulator/blob/main/source/axel/virusLib/romfile.h"
+    },
+    {
+      "repository": "dsp56300/gearmulator",
+      "path": "source/axel/virusLib/dspSingle.cpp",
+      "blob_sha": "88c81dbfe03354543cad6896ca24652b32cb5085",
+      "url": "https://github.com/dsp56300/gearmulator/blob/main/source/axel/virusLib/dspSingle.cpp"
+    },
+    {
+      "repository": "dsp56300/gearmulator",
+      "path": "source/axel/virusLib/unpacker.cpp",
+      "blob_sha": "710779ccbae7b858269f20890586315dfcede875",
+      "url": "https://github.com/dsp56300/gearmulator/blob/main/source/axel/virusLib/unpacker.cpp"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/disasm.cpp",
+      "blob_sha": "1f195e8c9867f7684bc3210b08499e7d0fb854ab",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/disasm.cpp"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/opcodes.cpp",
+      "blob_sha": "83d9e589544731eab0418fce64f1699db459f77d",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/opcodes.cpp"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/opcodes.h",
+      "blob_sha": "bbc749cf2ad83dbb5b3f73dbee3f883f42caf2eb",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/opcodes.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/opcodetypes.h",
+      "blob_sha": "31394f304e994621feb45f136b453a34717c6487",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/opcodetypes.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/types.h",
+      "blob_sha": "0c45f46a4b0d54a8a6a5217b01c595a7b0a41912",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/types.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/disasm.h",
+      "blob_sha": "4dfe0b907cd6613cd6eb29c872eea1555704f550",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/disasm.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/aar.h",
+      "blob_sha": "d73a2ddb6fff7d5cbf54357029c8d3a3c34303d4",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/aar.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/interrupts.h",
+      "blob_sha": "d9f04d021d983a39cda7573d750b969eac224703",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/interrupts.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kBase/logging.h",
+      "blob_sha": "560a3ee4481fb8064f22742e061ada8740a73ac5",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kBase/logging.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/memory.h",
+      "blob_sha": "ddaa078648074f5a014659a8ae82b0e9c95d9dfe",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/memory.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/peripherals.h",
+      "blob_sha": "05c8163c7a4951037453b0bdd43ca6e6055030c8",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/peripherals.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/registers.h",
+      "blob_sha": "f7450a3e486f2a801e88c268eb718ade289def22",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/registers.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/utils.h",
+      "blob_sha": "ba2df56e86c27e20966416a88190692dc972e68d",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/utils.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/opcodeanalysis.h",
+      "blob_sha": "ffbaf46ce0cb93d242c57ca602508fddcea075c9",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/opcodeanalysis.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/opcodefields.h",
+      "blob_sha": "dec5e611675f8457644477e3c21a280287e997a9",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/opcodefields.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/opcodeinfo.h",
+      "blob_sha": "641deff5fce5fbdf90dd652ede24338efece5ac8",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/opcodeinfo.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kBase/dspassert.h",
+      "blob_sha": "025d2eebf24499f53ea3c8f0bb18b1bf3f0d2c0e",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kBase/dspassert.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/memorybuffer.h",
+      "blob_sha": "0a32a2c4b982075183dca7e5d9957019b66ee2ff",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/memorybuffer.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/dma.h",
+      "blob_sha": "119caede37e58ed0529b6bc18b5f79271ed88923",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/dma.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/esai.h",
+      "blob_sha": "3cea11c4cd3040f6d7ff639c07e0708b3f2137de",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/esai.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/esaiclock.h",
+      "blob_sha": "de9e62965cf9d09bce1fb6371cbf91a4e496c89b",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/esaiclock.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/dax.h",
+      "blob_sha": "1c754dd6bbb5e7fe7d079b427d88ae823ccaf0f2",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/dax.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/shi.h",
+      "blob_sha": "57840b43d9765f2d4568130488392b9e8a496fb4",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/shi.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/essi.h",
+      "blob_sha": "dcbea50e9691097821dfa411c25adcea3673173c",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/essi.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/gpio.h",
+      "blob_sha": "47a6b8a59bc15a6794ed52f2d5424c7a0041bcba",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/gpio.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/hdi08.h",
+      "blob_sha": "e453adad67fc92f1838f932754bf51d1df8f1ba5",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/hdi08.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/timers.h",
+      "blob_sha": "b8721c7c9455838e3fe0ab204801808e31b3981a",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/timers.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kBase/bitfield.h",
+      "blob_sha": "101e1555c2514bd255b173a571deea8a902abf78",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kBase/bitfield.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kBase/mmuhelper.h",
+      "blob_sha": "b3ea3a6f88fb99b5a70ec33d79c3fba0f49b3717",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kBase/mmuhelper.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/esxi.h",
+      "blob_sha": "480ed873745012e852cb20a7710c2aadb3789b8d",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/esxi.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kBase/ringbuffer.h",
+      "blob_sha": "d6f4fc882a3940b7b2f0479b1fccbe33b22fd348",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kBase/ringbuffer.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kEmu/audio.h",
+      "blob_sha": "cedb3034d8e328a076c78ae2e8d8710324c1d7e7",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kEmu/audio.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kBase/semaphore.h",
+      "blob_sha": "bc99e5e35fb8fa406508007d58782050bcb3ee2f",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kBase/semaphore.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kBase/fastmath.h",
+      "blob_sha": "2bdb97a11383f37f4cee135f4fa433ac6812aa24",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kBase/fastmath.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kBase/conditionvariable.h",
+      "blob_sha": "707b2aec35443eb68ab44c206619f0ac79c0a3c3",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kBase/conditionvariable.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kBase/trigger.h",
+      "blob_sha": "defbb39496cc9d76532e28f2c80e93614528616f",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kBase/trigger.h"
+    },
+    {
+      "repository": "dsp56300/dsp56300",
+      "path": "source/dsp56kBase/buildconfig.h",
+      "blob_sha": "613f472822c9b56189028e98a5a72cdc4fa261ef",
+      "url": "https://github.com/dsp56300/dsp56300/blob/f0c3a00c85615a59af8d0b32f1927616b22f9dbd/source/dsp56kBase/buildconfig.h"
+    }
+  ]
+}

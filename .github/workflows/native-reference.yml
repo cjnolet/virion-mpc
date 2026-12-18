@@ -1,0 +1,20 @@
+name: Native reference checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile native reference checks
+        run: |
+          mkdir -p build
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic research/verify_native.cpp -o build/verify-native
+      - name: Check analytic signal behavior
+        run: ./build/verify-native > build/generated-tables.txt
+      - name: Check Python source syntax
+        run: python3 -m py_compile research/inspect_firmware.py research/reconstruct_dsp.py research/verify_analysis.py
