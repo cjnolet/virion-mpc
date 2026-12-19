@@ -115,3 +115,11 @@ evidence. Even a pass establishes only the recorded fixture.
 
 Firmware, extracted tables, instruction images, memory dumps, sampled wave
 libraries and rendered audio remain private.
+
+## Further oscillator recovery
+
+A separate [HyperSaw control boundary](ti2-hypersaw-controls.md) now has 256 exact
+raw setter words, 65,536 randomized working-control words and 128 live working
+pairs. It remains a standalone native component. The actual HyperSaw sample
+generator, density weighting, detune and phase laws are still missing; none of
+the audible-bank results above includes a HyperSaw implementation.
