@@ -23,6 +23,13 @@ int main(){
     auto maximum=tables;maximum.attack.fill(0x7fffff);
     check(attackCoefficient(maximum,0,0x4406f7)==0x7fffff,"data-word transfer saturates at faster rate scale");
     check(sustainTarget(tables,0)==256 && sustainTarget(tables,4)==137399,"expanded sustain coordinate and positive target floor");
+    auto version2=fixture();version2.replace(0,std::string("VirionEnvelopeTables 1 33").size(),"VirionEnvelopeTables 2 37");
+    version2.insert(version2.find("sustain\n"),"0 0 0 0\n");
+    EnvelopeTables extended;std::istringstream v2(version2);
+    check(loadEnvelopeTables(v2,extended)&&extended.hasSustainSlope,"extended slope resource loads");
+    check(sustainSlopeCoefficient(extended,64,0x400000)==0,"center slope holds");
+    check(sustainSlopeCoefficient(extended,0,0x400000)==-32 &&
+        sustainSlopeCoefficient(extended,127,0x400000)==15,"slope sign, mirroring and scale");
     const auto saved=tables;
     for(const auto& malformed:{std::string("VirionEnvelopeTables 2 33\n"),fixture()+"junk\n",fixture().substr(0,35)}){
         std::istringstream bad(malformed);check(!loadEnvelopeTables(bad,tables,&error)&&!error.empty(),"malformed resource rejected");

@@ -74,6 +74,22 @@ def main():
         assert events.read_text().startswith('0 note_on')
         run(SEQUENCE,syx,syx,events,48000,24000,256,success=False)
         assert syx.read_bytes()==message
+        resource=work/'envelopes.tables'
+        resource.write_text('VirionEnvelopeTables 2 37\nattack\n'+' '.join(['16384']*33)+
+            '\ndecay\n'+' '.join(['8192']*37)+'\nsustain\n'+
+            ' '.join(str(i*200000) for i in range(33))+'\n')
+        before_resource=resource.read_bytes()
+        recovered=work/'recovered.wav';recovered_native=work/'recovered-native.wav'
+        result=run(SEQUENCE,recovered,midi,events,48000,24000,256,'--ti2-envelopes',resource)
+        assert 'Native TI2 amplitude stages enabled' in result.stderr
+        run(SEQUENCE,recovered_native,native,events,48000,24000,37,'--ti2-envelopes',resource)
+        assert recovered.read_bytes()==recovered_native.read_bytes()
+        assert recovered.read_bytes()!=sequence_direct.read_bytes()
+        run(SEQUENCE,resource,native,events,48000,24000,256,'--ti2-envelopes',resource,success=False)
+        assert resource.read_bytes()==before_resource
+        unsupported=work/'unsupported-rate.wav'
+        run(SEQUENCE,unsupported,native,events,96000,24000,256,'--ti2-envelopes',resource,success=False)
+        assert not unsupported.exists()
         damaged = bytearray(message)
         damaged[265] ^= 1
         syx.write_bytes(damaged)

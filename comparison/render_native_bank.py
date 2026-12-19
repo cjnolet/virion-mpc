@@ -45,7 +45,7 @@ def render(args):
         'events_provenance': 'recorded_by_reference_renderer',
         'resource_sha256': {name: sha256(path) for name, path in [
             ('arp', args.arp_library), ('wavetable', args.wavetable_library),
-            ('classic', args.classic_library)] if path},
+            ('classic', args.classic_library), ('envelope', args.envelope_library)] if path},
         'normalization': 'none', 'candidate_offset_frames': args.offset_frames,
         'status': 'native_partial_mapping_not_sound_equivalent', 'patches': []}
     for patch in reference['patches']:
@@ -64,6 +64,7 @@ def render(args):
         command = [str(args.renderer.resolve()), str(target.resolve()), str(source.resolve()),
                    str(events.resolve()), str(reference['rate']), str(reference['frames']),
                    str(reference['block']), *resource_args]
+        if args.envelope_library:command += ['--ti2-envelopes',str(args.envelope_library.resolve())]
         rendered = subprocess.run(command, capture_output=True, text=True)
         (args.output / f'{identity}.log').write_text(rendered.stdout + rendered.stderr)
         entry = {'id': identity, 'name': patch['name'],
@@ -95,6 +96,7 @@ def main():
     parser.add_argument('--arp-library', type=Path)
     parser.add_argument('--wavetable-library', type=Path)
     parser.add_argument('--classic-library', type=Path)
+    parser.add_argument('--envelope-library', type=Path)
     parser.add_argument('--offset-frames', type=int, default=0)
     args = parser.parse_args()
     report = render(args)

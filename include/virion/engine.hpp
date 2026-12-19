@@ -2,6 +2,7 @@
 #include "effects.hpp"
 #include "arpeggiator.hpp"
 #include "wavetable.hpp"
+#include <stdexcept>
 
 namespace virion {
 enum class EventType { noteOn, noteOff, sustain, pitchBend, modWheel, aftertouch, allNotesOff, panic };
@@ -19,12 +20,32 @@ public:
     explicit Engine(double sampleRate = 48000.0) { prepare(sampleRate); }
     // Allocates effect storage. The host must stop rendering before calling.
     void prepare(double sampleRate) {
-        sampleRate_ = bounded(sampleRate, 8000.0, 192000.0, 48000.0);
+        const double requested=bounded(sampleRate,8000.0,192000.0,48000.0);
+        if(ti2TablesLoaded_ && requested!=48000 && requested!=44100)
+            throw std::invalid_argument("TI2 envelopes require 44100 or 48000 Hz");
+        sampleRate_ = requested;
         effects_.prepare(sampleRate_);
         for (auto& control : controls_) control.prepare(sampleRate_);
         tailDecay_ = std::exp(-1.0 / (0.003 * sampleRate_));
         patch_ = sanitized(patch_, sampleRate_);
-        refreshModulation(); panic(); setTargets(true);
+        refreshTI2Envelope(); refreshModulation(); panic(); setTargets(true);
+    }
+    // Setup only, while no notes/tails are sounding. Resource is copied, never
+    // accessed through a host-owned pointer during rendering.
+    bool setTI2EnvelopeTables(const ti2::EnvelopeTables& tables) {
+        if(activeVoices() || (sampleRate_!=44100 && sampleRate_!=48000))return false;
+        const auto valid=[](const auto& data,bool ascending) {
+            for(std::size_t i=0;i<data.size();++i) {
+                if(data[i]<0 || data[i]>0x7fffff)return false;
+                if(i && (ascending?data[i]<data[i-1]:data[i]>data[i-1]))return false;
+            }
+            return true;
+        };
+        if(!tables.hasSustainSlope || !valid(tables.attack,false) ||
+           !valid(tables.decay,false) || !valid(tables.sustain,true))return false;
+        // Nonzero coefficients are required to leave attack/release stages.
+        if(tables.attack.back()==0 || tables.decay[32]==0)return false;
+        ti2Tables_=tables;ti2TablesLoaded_=true;refreshTI2Envelope();return true;
     }
     bool setWavetables(const WavetableLibrary* library) {
         if (!waveResourcesReady(patch_, library, classicWaves_)) return false;
@@ -47,7 +68,11 @@ public:
         const bool arpChanged = patch.arpeggiator.mode != patch_.arpeggiator.mode;
         const bool modesChanged = patch.filter1Mode != patch_.filter1Mode ||
             patch.filter2Mode != patch_.filter2Mode || patch.filterRouting != patch_.filterRouting;
+        const bool envelopeChanged=patch.ti2Amplitude!=patch_.ti2Amplitude ||
+            patch.ti2AmplitudeControls!=patch_.ti2AmplitudeControls;
         patch_ = sanitized(patch, sampleRate_);
+        refreshTI2Envelope();
+        if(ti2TablesLoaded_ && envelopeChanged)panic();
         refreshModulation();
         if (modesChanged) for (auto& voice : voices_) {
             for (auto& lane : voice.lanes) { lane.filter1 = {}; lane.filter2 = {}; }
@@ -76,6 +101,13 @@ public:
         if (patch_.arpeggiator.mode == ArpMode::off || patch_.arpeggiator.mode == ArpMode::matrix) stopVoice(note);
     }
 private:
+    void refreshTI2Envelope() {
+        if(ti2TablesLoaded_)ti2Amplitude_=ti2::envelopeParameters(ti2Tables_,patch_.ti2AmplitudeControls,
+            sampleRate_==44100?0x4406f7:0x3e8000);
+    }
+    ti2::EnvelopeTables ti2Tables_{};
+    ti2::EnvelopeParameters ti2Amplitude_{};
+    bool ti2TablesLoaded_=false;
     void startVoice(int note, int velocity) {
         if (note < 0 || note > 127 || velocity < 0 || velocity > 127) return;
         if (velocity == 0) { noteOff(note); return; }
@@ -97,6 +129,7 @@ private:
             const double phase = std::fmod(lane * 0.6180339887498948, 1.0) * patch_.unisonPhaseSpread;
             state.osc1.reset(phase); state.osc2.reset(phase); state.osc3.reset(phase); state.sub.reset(phase);
         }
+        selected->envelope.configureTI2(ti2TablesLoaded_ && patch_.ti2Amplitude?&ti2Amplitude_:nullptr);
         selected->envelope.start(); selected->filterEnvelope.start();
         for (auto& env : selected->modEnvelopes) env.start();
     }

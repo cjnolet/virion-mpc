@@ -53,6 +53,10 @@ struct Patch {
     double filterEnvelopeOctaves = 0.0, keyTracking = 0.0, velocityToCutoff = 0.0;
     double pan = 0.0;
     EnvelopeSettings amplitude;
+    // Imported raw amplitude controls: attack, decay, sustain, slope, release.
+    // Used when the host installs the user's TI2 envelope resource.
+    bool ti2Amplitude=false;
+    std::array<std::uint8_t,5> ti2AmplitudeControls{{0,0,127,64,0}};
     EnvelopeSettings filterEnvelope{0.005, 0.25, 0.0, 0.2};
     std::array<EnvelopeSettings, 2> modulationEnvelopes{};
     std::array<LfoSettings, 2> lfos{};
@@ -116,6 +120,7 @@ inline Patch sanitized(Patch patch, double sampleRate) {
     patch.velocityToCutoff = bounded(patch.velocityToCutoff, -8.0, 8.0, 0.0);
     patch.filterBalance = bounded(patch.filterBalance, 0.0, 1.0, 0.5);
     patch.pan = bounded(patch.pan, -1.0, 1.0, 0.0);
+    for(auto& raw:patch.ti2AmplitudeControls)raw=std::min(raw,std::uint8_t{127});
     sanitize(patch.amplitude); sanitize(patch.filterEnvelope);
     for (auto& env : patch.modulationEnvelopes) sanitize(env);
     for (auto& lfo : patch.lfos) {

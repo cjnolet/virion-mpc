@@ -255,3 +255,11 @@ The missing parameter conversion, TI-specific oscillator transformations and
 filter/envelope/effect equivalence prevent that claim. No firmware backend is
 used by the native engine. The direct TI2 core is confined to optional reference
 tools. Matching-sound CPU savings and MPC performance remain unverified.
+
+## Recovered amplitude integration
+
+The ordinary fixed-point amplitude stages now drive an optional native audio
+path, including sustain slopes. The existing approximations remain available
+for controlled comparison. See [the integration report](research/ti2-envelope-integration.md)
+for all-bank measurements, firmware evidence, activation and remaining limits.
+Full EDM sound matching and CPU savings at equivalent sound remain unverified.

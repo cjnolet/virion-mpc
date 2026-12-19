@@ -96,6 +96,9 @@ inline VirusImport importVirusSingle(const VirusSingle& source) {
     patch.pan = bipolar(get(10)); patch.gain = virusPatchVolume(get(91));
     patch.amplitudeVelocityAmount = bipolar(get(188));
     if(patch.amplitudeVelocityAmount!=0) warn("Nonzero Virus amp-velocity depth uses a native linear sensitivity curve; TI depth law remains uncalibrated.");
+    patch.ti2Amplitude=true;
+    for(std::size_t i=0;i<5;++i)patch.ti2AmplitudeControls[i]=static_cast<std::uint8_t>(get(59+i));
+    warn("TI2 amplitude controls retained; installing the private envelope resource enables recovered native amplitude stages (full voice matching remains unverified).");
     patch.amplitude = envelope(59); patch.filterEnvelope = envelope(54);
     if (source.parameters[57] != 64 || source.parameters[62] != 64)
         warn("Envelope sustain-time/slope is not reproduced.");

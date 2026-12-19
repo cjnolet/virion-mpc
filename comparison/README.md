@@ -289,3 +289,10 @@ position/seek behavior against the DSP.
 The experimental Pedalboard adapters require the separate optional dependency
 file `comparison/requirements-plugin-host.txt`; the tested direct-core tools do
 not require Pedalboard or an installed plugin.
+
+## Recovered native amplitude stages
+
+`render-sequence` accepts `--ti2-envelopes PRIVATE_RESOURCE` after its positional
+arguments. `render_native_bank.py` accepts `--envelope-library PRIVATE_RESOURCE`
+and records its hash. Both require the user's version 2 extracted resource and
+44.1/48 kHz. See [implementation and validation limits](../docs/research/ti2-envelope-integration.md).

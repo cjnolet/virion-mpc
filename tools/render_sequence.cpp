@@ -25,8 +25,12 @@ std::size_t integer(const char* text, std::size_t low, std::size_t high) {
 }
 int main(int argc, char** argv) {
     try {
+        std::string envelopePath;
+        if(argc>=3 && std::string(argv[argc-2])=="--ti2-envelopes") {
+            envelopePath=argv[argc-1];argc-=2;
+        }
         if (argc < 6 || argc > 11) throw std::runtime_error(
-            "Usage: render-sequence output.wav factory-name|preset|bank events.tsv rate frames [block-size] [arp-library|-] [wavetable-library|-] [classic-library|-] [patch-index]");
+            "Usage: render-sequence output.wav factory-name|preset|bank events.tsv rate frames [block-size] [arp-library|-] [wavetable-library|-] [classic-library|-] [patch-index] [--ti2-envelopes private-resource]");
         const auto rate = integer(argv[4], 8000, 192000);
         const auto frames = integer(argv[5], 1, 192000 * 600);
         const auto blockSize = argc >= 7 ? integer(argv[6], 1, 65536) : 256;
@@ -92,6 +96,13 @@ int main(int argc, char** argv) {
             std::ifstream library(argv[9], std::ios::binary); std::string error;
             if (!virion::loadClassicWaveforms(library, classicWaves, &error) || !engine.setClassicWaveforms(&classicWaves))
                 throw std::runtime_error("Classic library: " + error);
+        }
+        if(!envelopePath.empty()) {
+            if(!cli::distinct(envelopePath,argv[1]))throw std::runtime_error("Output must differ from envelope resource");
+            std::ifstream resource(envelopePath);virion::ti2::EnvelopeTables tables;std::string error;
+            if(!virion::ti2::loadEnvelopeTables(resource,tables,&error)||!engine.setTI2EnvelopeTables(tables))
+                throw std::runtime_error("TI2 envelope resource: "+error+" (requires version 2 tables and 44.1/48 kHz)");
+            std::cerr<<"Native TI2 amplitude stages enabled; interpolation/event phase and complete voice matching remain unverified.\n";
         }
         if (!engine.setPatch(patch)) throw std::runtime_error("Required arp/wavetable data is missing or invalid");
         engine.setTempo(tempo);

@@ -116,3 +116,7 @@ C++ without Python. These components do not yet make all EDM patches play with
 correct TI2 sound: complete parameter conversion and several oscillator/effect
 models remain unfinished. Sampled wave resources stay local under their
 personal-use terms. See [sample archive findings](docs/research/sampled-wavetables.md).
+
+The [optional recovered TI2 amplitude adapter](docs/research/ti2-envelope-integration.md)
+now drives native audio using user-extracted resources. Full EDM sound parity
+remains unfinished.

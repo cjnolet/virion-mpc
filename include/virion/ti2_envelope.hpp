@@ -1,0 +1,63 @@
+#pragma once
+#include "ti2_envelope_tables.hpp"
+#include "ti2_kernels.hpp"
+
+namespace virion::ti2 {
+struct EnvelopeParameters {
+    std::int32_t attack=1, decay=-1, sustain=0, slope=0, release=-1;
+};
+inline EnvelopeParameters envelopeParameters(const EnvelopeTables& tables,
+    const std::array<std::uint8_t,5>& raw,std::int32_t rateScale) {
+    return {attackCoefficient(tables,raw[0],rateScale),fallingCoefficient(tables,raw[1],rateScale),
+        sustainTarget(tables,raw[2]),sustainSlopeCoefficient(tables,raw[3],rateScale),
+        fallingCoefficient(tables,raw[4],rateScale)};
+}
+
+// Native audible adapter for the observed ordinary TI2 amplitude stages.
+// The measured live voice uses 16-sample batches with shift 2, independently
+// of host buffer size. Linear interpolation between controls is a native adapter;
+// full firmware gain routing, marker stages and event-grid phase remain unproved.
+class AudibleEnvelope {
+public:
+    void configure(EnvelopeParameters parameters) { parameters_=parameters; }
+    void start() { state_={}; slopeFinished_=false; stage_=0; remaining_=0; output_=increment_=0; }
+    void stop() { if(stage_<4)stage_=3; }
+    double process() {
+        if(stage_==5)return 0;
+        if(!remaining_) {
+            if(stage_==4){stage_=5;output_=0;return 0;}
+            const auto previousStage=state_.stage;
+            switch(stage_) {
+            case 0: stepEnvelope(state_,parameters_.attack,0x7f0000,2);break;
+            case 1: stepEnvelope(state_,parameters_.decay,parameters_.sustain,2);break;
+            case 2:
+                if(!slopeFinished_ && parameters_.slope)
+                    stepEnvelope(state_,parameters_.slope,parameters_.slope<0?0x100:0x7f0000,2);
+                break;
+            case 3: stepEnvelope(state_,parameters_.release,0,2);break;
+            }
+            if(state_.stage!=previousStage) {
+                if(stage_<2)++stage_;
+                else if(stage_==2)slopeFinished_=true;
+            }
+            // A fractional residue with high word zero is inaudible and cannot
+            // decrease further in this kernel; retire it after the output ramp.
+            const auto high=state_.level48/(std::int64_t{1}<<24);
+            if(stage_==3 && high==0){state_.level48=0;stage_=4;}
+            const double target=static_cast<double>(high)/8388608.0;
+            increment_=(target-output_)/16.0;remaining_=16;
+        }
+        output_+=increment_;--remaining_;
+        return output_;
+    }
+    bool active() const { return stage_!=5; }
+    bool releasing() const { return stage_==3 || stage_==4; }
+    double level() const { return output_; }
+private:
+    EnvelopeParameters parameters_{};
+    EnvelopeState state_{};
+    unsigned stage_=5,remaining_=0;
+    bool slopeFinished_=false;
+    double output_=0,increment_=0;
+};
+} // namespace virion::ti2

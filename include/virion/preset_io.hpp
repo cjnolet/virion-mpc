@@ -16,6 +16,8 @@ namespace detail {
 template<class Visitor> void visitPatch(Patch& patch, Visitor visit, bool advanced = true) {
 #define VIRION_FIELD(field) visit(#field, patch.field)
     if (advanced) {
+        VIRION_FIELD(ti2Amplitude);
+        for(std::size_t i=0;i<5;++i)visit("ti2Amplitude"+std::to_string(i),patch.ti2AmplitudeControls[i]);
         VIRION_FIELD(subWaveform);
         VIRION_FIELD(amplitudeVelocityAmount);
         for (std::size_t i = 0; i < 3; ++i) {
@@ -164,6 +166,8 @@ inline bool loadPreset(std::istream& input, Patch& destination, std::string* err
         if (!seen.count("oscillator1Semitones")) --expected;
         if (!seen.count("oscillator2Semitones")) --expected;
     }
+    if(advanced && !seen.count("ti2Amplitude") &&
+       std::none_of(seen.begin(),seen.end(),[](const auto& key){return key.rfind("ti2Amplitude",0)==0;}))expected-=6;
     if (seen.size() != expected) return fail("Incomplete preset");
     destination = sanitized(candidate, 192000.0);
     if (error) error->clear();

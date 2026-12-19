@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include "ti2_envelope.hpp"
 
 // Original portable prototype. No firmware, waveform dumps or Virus DSP emulation.
 namespace virion {
@@ -21,13 +22,19 @@ struct EnvelopeSettings {
 class Envelope {
 public:
     enum class Stage { idle, attack, decay, sustain, release };
-    void start() { level_ = 0.0; stage_ = Stage::attack; }
+    void configureTI2(const ti2::EnvelopeParameters* parameters) {
+        ti2Enabled_=parameters!=nullptr;
+        if(parameters)ti2Envelope_.configure(*parameters);
+    }
+    void start() { if(ti2Enabled_){ti2Envelope_.start();return;} level_ = 0.0; stage_ = Stage::attack; }
     void stop(double seconds, double sampleRate) {
+        if(ti2Enabled_){ti2Envelope_.stop();return;}
         if (stage_ == Stage::idle || stage_ == Stage::release) return;
         releaseStep_ = level_ / std::max(1.0, seconds * sampleRate);
         stage_ = Stage::release;
     }
     double process(const EnvelopeSettings& settings, double sampleRate) {
+        if(ti2Enabled_)return ti2Envelope_.process();
         switch (stage_) {
         case Stage::idle: return 0.0;
         case Stage::attack:
@@ -47,10 +54,12 @@ public:
         }
         return level_;
     }
-    bool active() const { return stage_ != Stage::idle; }
-    bool releasing() const { return stage_ == Stage::release; }
-    double level() const { return level_; }
+    bool active() const { return ti2Enabled_?ti2Envelope_.active():stage_ != Stage::idle; }
+    bool releasing() const { return ti2Enabled_?ti2Envelope_.releasing():stage_ == Stage::release; }
+    double level() const { return ti2Enabled_?ti2Envelope_.level():level_; }
 private:
+    bool ti2Enabled_=false;
+    ti2::AudibleEnvelope ti2Envelope_;
     Stage stage_ = Stage::idle;
     double level_ = 0.0, releaseStep_ = 0.0;
 };

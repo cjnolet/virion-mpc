@@ -4,8 +4,8 @@
 #include <cstdint>
 
 // Original native ports of identified TI2 firmware arithmetic kernels.
-// These are NOT wired into the synth: live scaling modes, coefficient creation,
-// envelope dispatch/timing and full-patch sound matching still need validation.
+// The ordinary envelope kernel is used by the optional native audible adapter.
+// Filter coefficients/routing and full-patch sound matching remain unverified.
 // Inputs must satisfy the explicit signed-word/state preconditions below.
 // Optional pinned-core differential drivers live in comparison/reference/.
 namespace virion::ti2 {

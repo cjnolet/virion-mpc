@@ -18,7 +18,7 @@ def extract(words):
         raise ValueError('Unrecognized TI2 envelope instruction anchors')
     shared=memory['EXTERNAL'];result={}
     for name,address in [('attack',0x4694c),('decay',0x4696d),('sustain',0x46d05)]:
-        data=[shared[address+i] for i in range(33)]
+        data=[shared[address+i] for i in range(37 if name=='decay' else 33)]
         if any(not 0<=word<=0x7fffff for word in data):raise ValueError('Invalid envelope table word')
         if any(a>b if name=='sustain' else a<b for a,b in zip(data,data[1:])):
             raise ValueError('Unexpected envelope table ordering')
@@ -30,10 +30,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command_words',type=Path);parser.add_argument('output',type=Path)
     args=parser.parse_args();tables=extract([int(word,16) for word in args.command_words.read_text().split()])
-    lines=['VirionEnvelopeTables 1 33']
+    lines=['VirionEnvelopeTables 2 37']
     for name,data in tables.items():lines += [name,' '.join(map(str,data))]
     args.output.write_text('\n'.join(lines)+'\n')
-    print('Prepared three private 33-word envelope-control tables; native algorithms remain original')
+    print('Prepared private envelope-control tables including the sustain-slope extension; native algorithms remain original')
 
 
 if __name__=='__main__':main()

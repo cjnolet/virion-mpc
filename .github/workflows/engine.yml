@@ -22,7 +22,7 @@ jobs:
           for source in tests/*_test.cpp; do
             binary="build/$(basename "$source" .cpp)-sanitized"
             extra=()
-            if [ "$source" = "tests/features_test.cpp" ]; then extra+=(tests/allocation_probe.cpp); fi
+            if [ "$source" = "tests/features_test.cpp" ] || [ "$source" = "tests/ti2_envelope_engine_test.cpp" ]; then extra+=(tests/allocation_probe.cpp); fi
             g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude "$source" "${extra[@]}" -o "$binary"
             "$binary"
           done

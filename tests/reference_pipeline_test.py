@@ -45,7 +45,7 @@ class ReferencePipelineTests(unittest.TestCase):
                       'patches':[identity]}
             path=reference/'reference-manifest.json';path.write_text(json.dumps(manifest))
             args=SimpleNamespace(reference=path,bank=bank,renderer=renderer,output=root/'out',
-                                 arp_library=None,wavetable_library=None,classic_library=None,offset_frames=0)
+                                 arp_library=None,wavetable_library=None,classic_library=None,envelope_library=None,offset_frames=0)
             def copy_audio(command,**kwargs):
                 shutil.copyfile(original,command[1])
                 return SimpleNamespace(returncode=0,stdout='',stderr='Import: test approximation warning\n')
@@ -55,6 +55,10 @@ class ReferencePipelineTests(unittest.TestCase):
                 self.assertEqual(entry['metrics']['residual_rms_dbfs'],-240)
                 self.assertEqual(entry['native_playback'],'pending_validation')
                 self.assertIn('test approximation warning',entry['import_warnings'][0])
+                args.envelope_library=root/'envelope.tables';args.envelope_library.write_text('synthetic resource')
+                result=render_native_bank.render(args)
+                self.assertEqual(result['resource_sha256']['envelope'],render_native_bank.sha256(args.envelope_library))
+                self.assertEqual(result['patches'][0]['command'][-2:],['--ti2-envelopes',str(args.envelope_library.resolve())])
                 source.write_bytes(source.read_bytes()+b'broken')
                 with self.assertRaisesRegex(ValueError,'Source patch hash'):render_native_bank.render(args)
             manifest['calibration']['passed']=False;path.write_text(json.dumps(manifest))

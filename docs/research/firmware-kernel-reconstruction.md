@@ -6,8 +6,10 @@ The TI2 image SHA-256 is
 Fresh reconstruction of `vti_2.bin` confirms all 4,684 initially loaded internal
 program words match the instruction image used in the differential checks.
 
-**These components are not yet integrated into the audible synth.** They provide
-checked native arithmetic and concrete parameter-to-state data flow. Live DSP
+**The ordinary amplitude kernel now has an optional native audible adapter.** See
+[the integration report](ti2-envelope-integration.md). The filter kernel remains
+standalone. The components provide checked native arithmetic and concrete
+parameter-to-state data flow. Live DSP
 mode settings, processing cadence, stage markers, routing, coefficient laws and
 the complete signal path still need validation before replacing the current DSP.
 Full EDM sound equivalence has not been established.
