@@ -1,0 +1,2525 @@
+{
+  "presets": [
+    {
+      "name": "1:001 Cut KS",
+      "categories": [
+        9,
+        21
+      ]
+    },
+    {
+      "name": "1:002 DirtyBitKS",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "1:003 Plugged KS",
+      "categories": [
+        5,
+        4
+      ]
+    },
+    {
+      "name": "1:004 ES Groovy",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:005 Modern UXS",
+      "categories": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "1:006 Squashy",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "1:007 BaliaRp BB",
+      "categories": [
+        8,
+        5
+      ]
+    },
+    {
+      "name": "1:008 Disco KS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:009 Elevate",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "1:010 Milano KS",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:011 Membrane",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:012 MwaveLd BB",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "1:013 Console KS",
+      "categories": [
+        3,
+        2
+      ]
+    },
+    {
+      "name": "1:014 ELEFO KS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:015 ES Polar",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:016 HappyLd BB",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "1:017 PlukSwl1BC",
+      "categories": [
+        5,
+        9
+      ]
+    },
+    {
+      "name": "1:018 PlukSwl2BC",
+      "categories": [
+        5,
+        9
+      ]
+    },
+    {
+      "name": "1:019 Pacific KS",
+      "categories": [
+        8,
+        1
+      ]
+    },
+    {
+      "name": "1:020 StcatoBsBC",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:021 DirtyLd BC",
+      "categories": [
+        1,
+        21
+      ]
+    },
+    {
+      "name": "1:022 ES Perc Ar",
+      "categories": [
+        11,
+        10
+      ]
+    },
+    {
+      "name": "1:023 ElectricKS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:024 DarksideKS",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:025 Kill KS",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "1:026 Time KS",
+      "categories": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "1:027 Legacy KS",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:028 ES LoVerb",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "1:029 Dogwood HS",
+      "categories": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "1:030 FatAnn  BC",
+      "categories": [
+        7,
+        2
+      ]
+    },
+    {
+      "name": "1:031 Cherie KS",
+      "categories": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "1:032 WhinePadBB",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "1:033 Offline KS",
+      "categories": [
+        2,
+        9
+      ]
+    },
+    {
+      "name": "1:034 Padza   BB",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "1:035 Wobble KS",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:036 E-Bass11BB",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:037 Uno2SoftBB",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "1:038 BassLeadBB",
+      "categories": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "1:039 HousemenKS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:040 DarksideKS",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:041 Terminated",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "1:042 Beam KS",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "1:043 MiniLeadBC",
+      "categories": [
+        7,
+        1
+      ]
+    },
+    {
+      "name": "1:044 PD Bass BC",
+      "categories": [
+        21,
+        2
+      ]
+    },
+    {
+      "name": "1:045 Pensive KS",
+      "categories": [
+        5,
+        1
+      ]
+    },
+    {
+      "name": "1:046 DanceFloor",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "1:047 Chippy7 BC",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "1:048 Opener1 BB",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "1:049 Killer KS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:050 DreamnPdBB",
+      "categories": [
+        3,
+        1
+      ]
+    },
+    {
+      "name": "1:051 ES MoogWar",
+      "categories": [
+        2,
+        7
+      ]
+    },
+    {
+      "name": "1:052 GaceBs  BB",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:053 Beam KS",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "1:054 UltimateKS",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "1:055 Landing BB",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "1:056 AerosyncBC",
+      "categories": [
+        9,
+        3
+      ]
+    },
+    {
+      "name": "1:057 PressureKS",
+      "categories": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "1:058 Polytix HS",
+      "categories": [
+        7,
+        1
+      ]
+    },
+    {
+      "name": "1:059 Chief KS",
+      "categories": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "1:060 AhJo KS",
+      "categories": [
+        3,
+        21
+      ]
+    },
+    {
+      "name": "1:061 EleasticKS",
+      "categories": [
+        2,
+        21
+      ]
+    },
+    {
+      "name": "1:062 Dee Pad BC",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:063 Kiss Me KS",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "1:064 VeloRingBC",
+      "categories": [
+        10,
+        11
+      ]
+    },
+    {
+      "name": "1:065 FrmCmp1 BB",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "1:066 AlarmingBC",
+      "categories": [
+        9,
+        20
+      ]
+    },
+    {
+      "name": "1:067 FMLikeBsBB",
+      "categories": [
+        2,
+        20
+      ]
+    },
+    {
+      "name": "1:068 Tron KS",
+      "categories": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "1:069 RotationKS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:070 E-Bass  BB",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:071 Phloid  HS",
+      "categories": [
+        18,
+        9
+      ]
+    },
+    {
+      "name": "1:072 Freaks KS",
+      "categories": [
+        5,
+        4
+      ]
+    },
+    {
+      "name": "1:073 Rollin' BC",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:074 FibocadeBC",
+      "categories": [
+        21,
+        4
+      ]
+    },
+    {
+      "name": "1:075 Beatbox KS",
+      "categories": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "1:076 Yesman",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "1:077 AquarionKS",
+      "categories": [
+        8,
+        5
+      ]
+    },
+    {
+      "name": "1:078 TekSlap BC",
+      "categories": [
+        2,
+        7
+      ]
+    },
+    {
+      "name": "1:079 Skull KS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:080 FmPrcKt2BC",
+      "categories": [
+        10,
+        11
+      ]
+    },
+    {
+      "name": "1:081 SurPad  BB",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "1:082 Quarry",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "1:083 HypnoDrnBC",
+      "categories": [
+        6,
+        0
+      ]
+    },
+    {
+      "name": "1:084 Pine",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "1:085 Clubing KS",
+      "categories": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "1:086 PhatBassBB",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:087 FutrHeliBB",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "1:088 ES Bass Up",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "1:089 Werkish2",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "1:090 Opener3 BB",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "1:091 NghtTme JL",
+      "categories": [
+        5,
+        4
+      ]
+    },
+    {
+      "name": "1:092 Modern KS",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:093 FutzLd  BB",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "1:094 BadWasp  b",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "1:095 MutasticBC",
+      "categories": [
+        5,
+        4
+      ]
+    },
+    {
+      "name": "1:096 Padder  BB",
+      "categories": [
+        3,
+        9
+      ]
+    },
+    {
+      "name": "1:097 FM-SEQ",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:098 Voxid   BC",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "1:099 Flood",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:100 Smasher",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:101 SomeCordKS",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "1:102 Werkish1",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "1:103 Uhm     BB",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "1:104 Callip",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "1:105 DgtlPlk BC",
+      "categories": [
+        5,
+        4
+      ]
+    },
+    {
+      "name": "1:106 Oddity KS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "1:107 Cream",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "1:108 SinSquarBB",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "1:109 Hemmend JS",
+      "categories": [
+        17,
+        1
+      ]
+    },
+    {
+      "name": "1:110 Basssss",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:111 SizeMtrsBC",
+      "categories": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "1:112 Bassic",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "1:113 Arabia",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "1:114 Aiyn",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "1:115 Windown BC",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "1:116 Pheonix",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "1:117 Theory",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "1:118 ES Very Lo",
+      "categories": [
+        2,
+        7
+      ]
+    },
+    {
+      "name": "1:119 UnoSixtyBB",
+      "categories": [
+        2,
+        8
+      ]
+    },
+    {
+      "name": "1:120 DystanceBE",
+      "categories": [
+        15,
+        6
+      ]
+    },
+    {
+      "name": "1:121 PressureKS",
+      "categories": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "1:122 BassdrumBB",
+      "categories": [
+        10,
+        0
+      ]
+    },
+    {
+      "name": "1:123 Crash   BB",
+      "categories": [
+        11,
+        10
+      ]
+    },
+    {
+      "name": "1:124 WoodblckBB",
+      "categories": [
+        11,
+        10
+      ]
+    },
+    {
+      "name": "1:125 KiKk    BC",
+      "categories": [
+        10,
+        11
+      ]
+    },
+    {
+      "name": "1:126 Clap    BB",
+      "categories": [
+        10,
+        0
+      ]
+    },
+    {
+      "name": "1:127 Clap$(- BC",
+      "categories": [
+        11,
+        10
+      ]
+    },
+    {
+      "name": "1:128 FunkyhatBC",
+      "categories": [
+        8,
+        10
+      ]
+    },
+    {
+      "name": "2:001 ES Clasynt",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:002 ChampionKS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:003 Chip KS",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "2:004 ES Highpas",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "2:005 303Friends",
+      "categories": [
+        6,
+        8
+      ]
+    },
+    {
+      "name": "2:006 Airwave",
+      "categories": [
+        8,
+        3
+      ]
+    },
+    {
+      "name": "2:007 Clubing KS",
+      "categories": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "2:008 Overtones",
+      "categories": [
+        21,
+        0
+      ]
+    },
+    {
+      "name": "2:009 Android",
+      "categories": [
+        1,
+        9
+      ]
+    },
+    {
+      "name": "2:010 Sadness",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "2:011 Heave   HS",
+      "categories": [
+        8,
+        10
+      ]
+    },
+    {
+      "name": "2:012 RETRO XM",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:013 BASE 06 XM",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:014 BsDo3Notes",
+      "categories": [
+        2,
+        8
+      ]
+    },
+    {
+      "name": "2:015 IcefieldMH",
+      "categories": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "2:016 T-X BassMH",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:017 ES DTheate",
+      "categories": [
+        8,
+        2
+      ]
+    },
+    {
+      "name": "2:018 Zen     QR",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:019 Thalium",
+      "categories": [
+        2,
+        20
+      ]
+    },
+    {
+      "name": "2:020 SEBTRANCXM",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:021 HyperLd QR",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:022 Nik'Robots",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "2:023 VerbPad BC",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:024 PVDChordQR",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "2:025 LA BASS4FZ",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:026 DisasterMH",
+      "categories": [
+        21,
+        4
+      ]
+    },
+    {
+      "name": "2:027 Frippz  MH",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "2:028 Wedding",
+      "categories": [
+        3,
+        17
+      ]
+    },
+    {
+      "name": "2:029 PVDLead QR",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:030 ESQbass MH",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:031 TriChordQR",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "2:032 bsDamnHot@",
+      "categories": [
+        2,
+        8
+      ]
+    },
+    {
+      "name": "2:033 Shaven",
+      "categories": [
+        2,
+        21
+      ]
+    },
+    {
+      "name": "2:034 BASE 15 XM",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:035 Scream Att",
+      "categories": [
+        1,
+        21
+      ]
+    },
+    {
+      "name": "2:036 ES Emotion",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:037 DigiForm",
+      "categories": [
+        2,
+        21
+      ]
+    },
+    {
+      "name": "2:038 Leader",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:039 Plastio",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:040 StarWind",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "2:041 BloopChat",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:042 KM Bass2",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:043 Droplet",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "2:044 Heligo",
+      "categories": [
+        3,
+        5
+      ]
+    },
+    {
+      "name": "2:045 DayZero TU",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:046 Paradigm",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "2:047 KM Plk2",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "2:048 BUILD UP 2",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:049 7th Sin QR",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "2:050 Blub",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:051 SkyObserve",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "2:052 BASSLINE9",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:053 SimmFill @",
+      "categories": [
+        10,
+        0
+      ]
+    },
+    {
+      "name": "2:054 BodyROX",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:055 SEAPAD3 FZ",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:056 EZPluck dt",
+      "categories": [
+        5,
+        0
+      ]
+    },
+    {
+      "name": "2:057 StrNewW@ve",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:058 ChillEP dt",
+      "categories": [
+        18,
+        5
+      ]
+    },
+    {
+      "name": "2:059 Hymn",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "2:060 JB TriLead",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:061 SW_HseChrd",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:062 Gr@ceWheel",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "2:063 E-GUIT. FZ",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:064 Arkhis UXS",
+      "categories": [
+        21,
+        0
+      ]
+    },
+    {
+      "name": "2:065 MachineUXS",
+      "categories": [
+        5,
+        8
+      ]
+    },
+    {
+      "name": "2:066 ExoDecay",
+      "categories": [
+        1,
+        9
+      ]
+    },
+    {
+      "name": "2:067 NoiseArpQR",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "2:068 Time   UXS",
+      "categories": [
+        5,
+        0
+      ]
+    },
+    {
+      "name": "2:069 ED209",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:070 E.D.M  UXS",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:071 The Matrix",
+      "categories": [
+        8,
+        21
+      ]
+    },
+    {
+      "name": "2:072 Brutal UXS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:073 Atom",
+      "categories": [
+        2,
+        21
+      ]
+    },
+    {
+      "name": "2:074 OblivioUXS",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:075 SpaceLift",
+      "categories": [
+        3,
+        9
+      ]
+    },
+    {
+      "name": "2:076 A-Bass UXS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:077 Energy UXS",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:078 OverdrveQR",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:079 Arnold UXS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:080 NuMoog UXS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:081 Zeno Space",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "2:082 DLAY SAW",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:083 HERE I AM",
+      "categories": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "2:084 Paradigm",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "2:085 CHUNK O'",
+      "categories": [
+        2,
+        2
+      ]
+    },
+    {
+      "name": "2:086 CYCLE",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "2:087 Tech   UXS",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:088 SPOON  UXS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:089 Thelepathy",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "2:090 BoomBA UXS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:091 Trance UXS",
+      "categories": [
+        5,
+        1
+      ]
+    },
+    {
+      "name": "2:092 3RD RUMBLE",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:093 Indonesia",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "2:094 Mini   UXS",
+      "categories": [
+        5,
+        0
+      ]
+    },
+    {
+      "name": "2:095 Hard 1 UXS",
+      "categories": [
+        1,
+        8
+      ]
+    },
+    {
+      "name": "2:096 Mafia  UXS",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:097 ME LOW",
+      "categories": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "2:098 Spacious 1",
+      "categories": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "2:099 Lift   UXS",
+      "categories": [
+        5,
+        0
+      ]
+    },
+    {
+      "name": "2:100 Minoris LD",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:101 EUROlead",
+      "categories": [
+        1,
+        7
+      ]
+    },
+    {
+      "name": "2:102 Vortex",
+      "categories": [
+        16,
+        9
+      ]
+    },
+    {
+      "name": "2:103 CXS JP900",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:104 Kraft  UXS",
+      "categories": [
+        5,
+        0
+      ]
+    },
+    {
+      "name": "2:105 CXS Blure",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:106 CXS Vintag",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:107 Beuford",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:108 Titan  UXS",
+      "categories": [
+        1,
+        8
+      ]
+    },
+    {
+      "name": "2:109 CLASSICARP",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:110 <(\" \")>UXS",
+      "categories": [
+        8,
+        1
+      ]
+    },
+    {
+      "name": "2:111 FullonTB",
+      "categories": [
+        6,
+        0
+      ]
+    },
+    {
+      "name": "2:112 Osyth   MI",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:113 CXS BASS11",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:114 Diva   UXS",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:115 CXS Narrow",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:116 HousemenKS",
+      "categories": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "2:117 CXS SQ2",
+      "categories": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "2:118 Pheonix",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "2:119 DRY DRUM",
+      "categories": [
+        10,
+        0
+      ]
+    },
+    {
+      "name": "2:120 HARD DRUM",
+      "categories": [
+        10,
+        0
+      ]
+    },
+    {
+      "name": "2:121 HAT1",
+      "categories": [
+        10,
+        10
+      ]
+    },
+    {
+      "name": "2:122 HAT2",
+      "categories": [
+        10,
+        10
+      ]
+    },
+    {
+      "name": "2:123 TrncHat QR",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "2:124 TrncKickQR",
+      "categories": [
+        9,
+        0
+      ]
+    },
+    {
+      "name": "2:125 KICK 01 XM",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:126 KICK 02 XM",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:127 KICK 03 XM",
+      "categories": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "2:128 ELHIHAT XM",
+      "categories": [
+        0,
+        0
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "name": "All",
+      "programs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255
+      ]
+    },
+    {
+      "name": "User Files",
+      "programs": []
+    },
+    {
+      "name": "Uncategorized",
+      "programs": [
+        27,
+        31,
+        47,
+        54,
+        80,
+        86,
+        89,
+        100,
+        102,
+        128,
+        139,
+        140,
+        147,
+        150,
+        152,
+        161,
+        165,
+        182,
+        188,
+        190,
+        252,
+        253,
+        254,
+        255
+      ]
+    },
+    {
+      "name": "Lead",
+      "programs": [
+        4,
+        11,
+        15,
+        18,
+        20,
+        28,
+        30,
+        36,
+        37,
+        42,
+        44,
+        45,
+        49,
+        53,
+        56,
+        57,
+        58,
+        62,
+        67,
+        92,
+        97,
+        107,
+        108,
+        110,
+        120,
+        136,
+        145,
+        148,
+        156,
+        162,
+        163,
+        172,
+        175,
+        184,
+        187,
+        193,
+        197,
+        201,
+        204,
+        205,
+        209,
+        214,
+        218,
+        219,
+        222,
+        223,
+        227,
+        228,
+        230,
+        232,
+        233,
+        235,
+        237,
+        239,
+        241,
+        244
+      ]
+    },
+    {
+      "name": "Bass",
+      "programs": [
+        3,
+        7,
+        9,
+        10,
+        12,
+        13,
+        14,
+        19,
+        22,
+        23,
+        25,
+        26,
+        28,
+        29,
+        30,
+        32,
+        34,
+        35,
+        37,
+        38,
+        39,
+        43,
+        48,
+        50,
+        51,
+        56,
+        58,
+        60,
+        61,
+        66,
+        67,
+        68,
+        69,
+        72,
+        74,
+        77,
+        78,
+        84,
+        85,
+        91,
+        96,
+        98,
+        99,
+        105,
+        109,
+        110,
+        111,
+        117,
+        118,
+        120,
+        129,
+        130,
+        134,
+        141,
+        143,
+        144,
+        146,
+        157,
+        159,
+        160,
+        164,
+        166,
+        168,
+        169,
+        177,
+        179,
+        181,
+        196,
+        199,
+        200,
+        203,
+        206,
+        207,
+        212,
+        215,
+        217,
+        224,
+        234,
+        236,
+        240,
+        242,
+        243
+      ]
+    },
+    {
+      "name": "Pad",
+      "programs": [
+        12,
+        33,
+        49,
+        55,
+        59,
+        64,
+        88,
+        93,
+        95,
+        113,
+        131,
+        133,
+        142,
+        155,
+        167,
+        171,
+        176,
+        178,
+        189,
+        202,
+        208,
+        213,
+        216,
+        224,
+        225
+      ]
+    },
+    {
+      "name": "Decay",
+      "programs": [
+        2,
+        25,
+        71,
+        73,
+        74,
+        84,
+        90,
+        94,
+        104,
+        134,
+        142,
+        153
+      ]
+    },
+    {
+      "name": "Pluck",
+      "programs": [
+        2,
+        6,
+        16,
+        17,
+        44,
+        71,
+        76,
+        90,
+        94,
+        104,
+        171,
+        183,
+        185,
+        192,
+        195,
+        218,
+        221,
+        226,
+        231
+      ]
+    },
+    {
+      "name": "Acid",
+      "programs": [
+        82,
+        119,
+        132,
+        238
+      ]
+    },
+    {
+      "name": "Classic",
+      "programs": [
+        29,
+        42,
+        50,
+        57,
+        77,
+        117,
+        228
+      ]
+    },
+    {
+      "name": "Arpeggiator",
+      "programs": [
+        1,
+        5,
+        6,
+        8,
+        9,
+        10,
+        18,
+        23,
+        26,
+        34,
+        39,
+        72,
+        75,
+        76,
+        81,
+        83,
+        87,
+        91,
+        96,
+        98,
+        99,
+        101,
+        103,
+        106,
+        109,
+        111,
+        112,
+        116,
+        118,
+        127,
+        130,
+        132,
+        133,
+        137,
+        138,
+        141,
+        144,
+        149,
+        151,
+        154,
+        158,
+        159,
+        174,
+        186,
+        192,
+        194,
+        198,
+        210,
+        222,
+        235,
+        237
+      ]
+    },
+    {
+      "name": "Effects",
+      "programs": [
+        0,
+        16,
+        17,
+        24,
+        32,
+        40,
+        41,
+        46,
+        52,
+        55,
+        65,
+        70,
+        95,
+        114,
+        115,
+        136,
+        170,
+        173,
+        193,
+        202,
+        211,
+        220,
+        229,
+        245,
+        250,
+        251
+      ]
+    },
+    {
+      "name": "Drums",
+      "programs": [
+        21,
+        63,
+        79,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        138,
+        180,
+        246,
+        247,
+        248,
+        249
+      ]
+    },
+    {
+      "name": "Percussion",
+      "programs": [
+        21,
+        63,
+        79,
+        122,
+        123,
+        124,
+        126
+      ]
+    },
+    {
+      "name": "Input",
+      "programs": []
+    },
+    {
+      "name": "Vocoder",
+      "programs": []
+    },
+    {
+      "name": "Favourite 1",
+      "programs": []
+    },
+    {
+      "name": "Favourite 2",
+      "programs": [
+        119
+      ]
+    },
+    {
+      "name": "Favourite 3",
+      "programs": [
+        229
+      ]
+    },
+    {
+      "name": "Organ",
+      "programs": [
+        108,
+        155
+      ]
+    },
+    {
+      "name": "Piano",
+      "programs": [
+        70,
+        185
+      ]
+    },
+    {
+      "name": "String",
+      "programs": []
+    },
+    {
+      "name": "FM",
+      "programs": [
+        65,
+        66,
+        146
+      ]
+    },
+    {
+      "name": "Digital",
+      "programs": [
+        0,
+        20,
+        43,
+        59,
+        60,
+        73,
+        135,
+        153,
+        160,
+        162,
+        164,
+        191,
+        198,
+        200
+      ]
+    },
+    {
+      "name": "Atomizer",
+      "programs": []
+    }
+  ]
+}

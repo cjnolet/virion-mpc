@@ -17,7 +17,8 @@ double energy(const float* input,size_t count){double sum=0;for(size_t i=0;i<cou
 
 int main() {
     auto plugin=std::make_unique<Virion>();
-    check(plugin->numParams()==kParamCount && plugin->numPrograms()==6,"stable parameter and factory program counts");
+    check(plugin->numParams()==kParamCount && plugin->numPrograms()==256,"stable parameters and all 256 EDM programs");
+    const auto init=[](Virion& p){for(int i=0;i<virion_visual::editableCount;++i)p.set(i,p.param(i).def);p.reset();};
     check(plugin->param(0).id=="gain","parameter 0 is safe master gain");
     // All native fields survive direct bindings; float host storage has float precision.
     auto native=virion::presets::make("motion");native.arpeggiator.pattern=0;
@@ -39,7 +40,7 @@ int main() {
     // Zero-ms stages and full FM amount are reachable through the adapter.
     check(plugin->param(indexOf(*plugin,"amplitude.attack")).min==0,"instant attack remains reachable");
     check(plugin->param(indexOf(*plugin,"fmAmount")).max==48,"full native FM range exposed");
-    auto split=std::make_unique<Virion>();plugin->setProgram(0);split->setProgram(0);
+    auto split=std::make_unique<Virion>();init(*plugin);init(*split);
     plugin->prepare(48000,256);split->prepare(48000,256);
     std::array<float,256> left{},right{},sl{},sr{};float* outputs[]{left.data(),right.data()};
     const auto note=mpc::MidiEvent::noteOn(0,60,100,100);
@@ -63,7 +64,7 @@ int main() {
     // Exercise every parameter change and native patch rebuild under an allocation probe.
     ctx.midi=nullptr;ctx.numMidiEvents=0;ctx.numFrames=128;
     for(int i=0;i<kParamCount;++i) {
-        plugin->setProgram(0);
+        init(*plugin);
         plugin->setNormalised(i,.73f);
         allocation_probe::allocations=0;allocation_probe::trackAllocations=true;
         plugin->process(ctx);

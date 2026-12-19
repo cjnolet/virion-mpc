@@ -1,5 +1,7 @@
 // Build-time inspection only: enumerate every serializable native patch field.
 #include "../include/virion/preset_io.hpp"
+#include "../include/virion/virus_sysex.hpp"
+#include <fstream>
 #include <iostream>
 #include <iomanip>
 #include <type_traits>
@@ -18,7 +20,20 @@ template<class T> const char* choices() {
     if constexpr(std::is_same_v<T,ModDestination>)return "Pitch|Cutoff 1|Cutoff 2|Pulse Width|Osc Mix|Amplitude|Pan|WT Position 1|WT Position 2|WT Position 3|Classic Shape 1|Classic Shape 2|Classic Shape 3";
     return "";
 }
-int main() {
+int main(int argc,char** argv) {
+    if(argc==3 && std::string(argv[1])=="--presets") {
+        std::cout<<"[";bool first=true;
+        for(int bank=1;bank<=2;++bank) {
+            std::ifstream input(std::string(argv[2])+"/EDM-Soundbank-"+std::to_string(bank)+".mid",std::ios::binary);
+            virion::VirusBank data;if(!virion::loadVirusBank(input,data)||data.patches.size()!=128)return 1;
+            for(size_t i=0;i<data.patches.size();++i) {
+                if(!first)std::cout<<',';first=false;
+                char prefix[16];std::snprintf(prefix,sizeof(prefix),"%d:%03u ",bank,unsigned(i+1));
+                std::cout<<"{\"name\":"<<std::quoted(std::string(prefix)+data.patches[i].name())<<",\"categories\":["<<int(data.patches[i].parameters[251])<<','<<int(data.patches[i].parameters[252])<<"]}";
+            }
+        }
+        std::cout<<"]\n";return 0;
+    }
     virion::Patch patch;patch.arpeggiator.pattern=0;
     std::cout << "[\n";bool first=true;
     virion::detail::visitPatch(patch,[&](const auto& name,const auto& field) {
