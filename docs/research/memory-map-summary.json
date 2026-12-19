@@ -1,0 +1,434 @@
+{
+  "vti": {
+    "records": [
+      {
+        "stream_word": 0,
+        "command": 2,
+        "area": "Y",
+        "address": 262144,
+        "input_words": 130,
+        "output_words": 130
+      },
+      {
+        "stream_word": 133,
+        "command": 3,
+        "area": "Y",
+        "address": 262274,
+        "input_words": 10654,
+        "output_words": 21308
+      },
+      {
+        "stream_word": 10790,
+        "command": 1,
+        "area": "X",
+        "address": 283616,
+        "input_words": 2179,
+        "output_words": 2179
+      },
+      {
+        "stream_word": 12972,
+        "command": 0,
+        "area": "P",
+        "address": 0,
+        "input_words": 4684,
+        "output_words": 4684
+      },
+      {
+        "stream_word": 17659,
+        "command": 1,
+        "area": "X",
+        "address": 80,
+        "input_words": 50,
+        "output_words": 50
+      },
+      {
+        "stream_word": 17712,
+        "command": 2,
+        "area": "Y",
+        "address": 80,
+        "input_words": 50,
+        "output_words": 50
+      },
+      {
+        "stream_word": 17765,
+        "command": 1,
+        "area": "X",
+        "address": 3072,
+        "input_words": 361,
+        "output_words": 361
+      },
+      {
+        "stream_word": 18129,
+        "command": 2,
+        "area": "Y",
+        "address": 3072,
+        "input_words": 361,
+        "output_words": 361
+      },
+      {
+        "stream_word": 18493,
+        "command": 1,
+        "area": "X",
+        "address": 285824,
+        "input_words": 59,
+        "output_words": 59
+      },
+      {
+        "stream_word": 18555,
+        "command": 1,
+        "area": "X",
+        "address": 2830,
+        "input_words": 125,
+        "output_words": 125
+      },
+      {
+        "stream_word": 18683,
+        "command": 2,
+        "area": "Y",
+        "address": 2830,
+        "input_words": 125,
+        "output_words": 125
+      },
+      {
+        "stream_word": 18811,
+        "command": 1,
+        "area": "X",
+        "address": 289069,
+        "input_words": 10516,
+        "output_words": 10516
+      },
+      {
+        "stream_word": 29330,
+        "command": 2,
+        "area": "Y",
+        "address": 22,
+        "input_words": 58,
+        "output_words": 58
+      },
+      {
+        "stream_word": 29391,
+        "command": 1,
+        "area": "X",
+        "address": 22,
+        "input_words": 58,
+        "output_words": 58
+      },
+      {
+        "stream_word": 29452,
+        "command": 1,
+        "area": "X",
+        "address": 7792,
+        "input_words": 327,
+        "output_words": 327
+      },
+      {
+        "stream_word": 29782,
+        "command": 1,
+        "area": "X",
+        "address": 323584,
+        "input_words": 133309,
+        "output_words": 133309
+      },
+      {
+        "stream_word": 163094,
+        "command": 4,
+        "jump": 3340,
+        "loop_count": 3340
+      }
+    ],
+    "memory_words": {
+      "P": 4684,
+      "X": 921,
+      "Y": 594,
+      "EXTERNAL": 167501
+    }
+  },
+  "vti_2": {
+    "records": [
+      {
+        "stream_word": 0,
+        "command": 2,
+        "area": "Y",
+        "address": 262144,
+        "input_words": 130,
+        "output_words": 130
+      },
+      {
+        "stream_word": 133,
+        "command": 3,
+        "area": "Y",
+        "address": 262274,
+        "input_words": 10654,
+        "output_words": 21308
+      },
+      {
+        "stream_word": 10790,
+        "command": 1,
+        "area": "X",
+        "address": 283616,
+        "input_words": 2179,
+        "output_words": 2179
+      },
+      {
+        "stream_word": 12972,
+        "command": 0,
+        "area": "P",
+        "address": 0,
+        "input_words": 4684,
+        "output_words": 4684
+      },
+      {
+        "stream_word": 17659,
+        "command": 1,
+        "area": "X",
+        "address": 80,
+        "input_words": 50,
+        "output_words": 50
+      },
+      {
+        "stream_word": 17712,
+        "command": 2,
+        "area": "Y",
+        "address": 80,
+        "input_words": 50,
+        "output_words": 50
+      },
+      {
+        "stream_word": 17765,
+        "command": 1,
+        "area": "X",
+        "address": 3072,
+        "input_words": 361,
+        "output_words": 361
+      },
+      {
+        "stream_word": 18129,
+        "command": 2,
+        "area": "Y",
+        "address": 3072,
+        "input_words": 361,
+        "output_words": 361
+      },
+      {
+        "stream_word": 18493,
+        "command": 1,
+        "area": "X",
+        "address": 285824,
+        "input_words": 59,
+        "output_words": 59
+      },
+      {
+        "stream_word": 18555,
+        "command": 1,
+        "area": "X",
+        "address": 2830,
+        "input_words": 125,
+        "output_words": 125
+      },
+      {
+        "stream_word": 18683,
+        "command": 2,
+        "area": "Y",
+        "address": 2830,
+        "input_words": 125,
+        "output_words": 125
+      },
+      {
+        "stream_word": 18811,
+        "command": 1,
+        "area": "X",
+        "address": 289069,
+        "input_words": 10516,
+        "output_words": 10516
+      },
+      {
+        "stream_word": 29330,
+        "command": 2,
+        "area": "Y",
+        "address": 22,
+        "input_words": 58,
+        "output_words": 58
+      },
+      {
+        "stream_word": 29391,
+        "command": 1,
+        "area": "X",
+        "address": 22,
+        "input_words": 58,
+        "output_words": 58
+      },
+      {
+        "stream_word": 29452,
+        "command": 1,
+        "area": "X",
+        "address": 7792,
+        "input_words": 327,
+        "output_words": 327
+      },
+      {
+        "stream_word": 29782,
+        "command": 1,
+        "area": "X",
+        "address": 323584,
+        "input_words": 133309,
+        "output_words": 133309
+      },
+      {
+        "stream_word": 163094,
+        "command": 4,
+        "jump": 3340,
+        "loop_count": 3340
+      }
+    ],
+    "memory_words": {
+      "P": 4684,
+      "X": 921,
+      "Y": 594,
+      "EXTERNAL": 167501
+    }
+  },
+  "vti_snow": {
+    "records": [
+      {
+        "stream_word": 0,
+        "command": 2,
+        "area": "Y",
+        "address": 262144,
+        "input_words": 130,
+        "output_words": 130
+      },
+      {
+        "stream_word": 133,
+        "command": 3,
+        "area": "Y",
+        "address": 262274,
+        "input_words": 10654,
+        "output_words": 21308
+      },
+      {
+        "stream_word": 10790,
+        "command": 1,
+        "area": "X",
+        "address": 283616,
+        "input_words": 2179,
+        "output_words": 2179
+      },
+      {
+        "stream_word": 12972,
+        "command": 0,
+        "area": "P",
+        "address": 0,
+        "input_words": 4690,
+        "output_words": 4690
+      },
+      {
+        "stream_word": 17665,
+        "command": 1,
+        "area": "X",
+        "address": 80,
+        "input_words": 50,
+        "output_words": 50
+      },
+      {
+        "stream_word": 17718,
+        "command": 2,
+        "area": "Y",
+        "address": 80,
+        "input_words": 50,
+        "output_words": 50
+      },
+      {
+        "stream_word": 17771,
+        "command": 1,
+        "area": "X",
+        "address": 3072,
+        "input_words": 361,
+        "output_words": 361
+      },
+      {
+        "stream_word": 18135,
+        "command": 2,
+        "area": "Y",
+        "address": 3072,
+        "input_words": 361,
+        "output_words": 361
+      },
+      {
+        "stream_word": 18499,
+        "command": 1,
+        "area": "X",
+        "address": 285824,
+        "input_words": 59,
+        "output_words": 59
+      },
+      {
+        "stream_word": 18561,
+        "command": 1,
+        "area": "X",
+        "address": 2830,
+        "input_words": 125,
+        "output_words": 125
+      },
+      {
+        "stream_word": 18689,
+        "command": 2,
+        "area": "Y",
+        "address": 2830,
+        "input_words": 125,
+        "output_words": 125
+      },
+      {
+        "stream_word": 18817,
+        "command": 1,
+        "area": "X",
+        "address": 289069,
+        "input_words": 10516,
+        "output_words": 10516
+      },
+      {
+        "stream_word": 29336,
+        "command": 2,
+        "area": "Y",
+        "address": 22,
+        "input_words": 58,
+        "output_words": 58
+      },
+      {
+        "stream_word": 29397,
+        "command": 1,
+        "area": "X",
+        "address": 22,
+        "input_words": 58,
+        "output_words": 58
+      },
+      {
+        "stream_word": 29458,
+        "command": 1,
+        "area": "X",
+        "address": 7792,
+        "input_words": 327,
+        "output_words": 327
+      },
+      {
+        "stream_word": 29788,
+        "command": 1,
+        "area": "X",
+        "address": 323584,
+        "input_words": 133246,
+        "output_words": 133246
+      },
+      {
+        "stream_word": 163037,
+        "command": 4,
+        "jump": 3340,
+        "loop_count": 3340
+      }
+    ],
+    "memory_words": {
+      "P": 4690,
+      "X": 921,
+      "Y": 594,
+      "EXTERNAL": 167438
+    }
+  }
+}

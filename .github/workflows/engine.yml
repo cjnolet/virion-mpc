@@ -1,0 +1,23 @@
+name: Native engine
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make all test demo
+      - name: Sanitizers
+        run: |
+          for source in tests/*_test.cpp; do
+            binary="build/$(basename "$source" .cpp)-sanitized"
+            extra=()
+            if [ "$source" = "tests/features_test.cpp" ]; then extra+=(tests/allocation_probe.cpp); fi
+            g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude "$source" "${extra[@]}" -o "$binary"
+            "$binary"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: virion-engine-audio
+          path: build/virion-engine-*.wav

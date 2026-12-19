@@ -1,0 +1,345 @@
+{
+  "input_bytes": 8569757,
+  "models": {
+    "vti.bin": {
+      "container_offset": 28872,
+      "container_bytes": 3083108,
+      "chunk_prefix_counts": {
+        "F": 32,
+        "P": 54
+      },
+      "unpacked_bytes": {
+        "F": 1048576,
+        "S": 0,
+        "P": 1769472
+      },
+      "dsp_slots": [
+        {
+          "id": 14,
+          "offset": 458752,
+          "words": 10921
+        },
+        {
+          "id": 13,
+          "offset": 491520,
+          "words": 10921
+        },
+        {
+          "id": 12,
+          "offset": 524288,
+          "words": 10921
+        },
+        {
+          "id": 11,
+          "offset": 557056,
+          "words": 10921
+        },
+        {
+          "id": 10,
+          "offset": 589824,
+          "words": 10921
+        },
+        {
+          "id": 9,
+          "offset": 622592,
+          "words": 10921
+        },
+        {
+          "id": 8,
+          "offset": 655360,
+          "words": 10921
+        },
+        {
+          "id": 7,
+          "offset": 688128,
+          "words": 10921
+        },
+        {
+          "id": 6,
+          "offset": 720896,
+          "words": 10921
+        },
+        {
+          "id": 5,
+          "offset": 753664,
+          "words": 10921
+        },
+        {
+          "id": 4,
+          "offset": 786432,
+          "words": 10921
+        },
+        {
+          "id": 3,
+          "offset": 819200,
+          "words": 10921
+        },
+        {
+          "id": 2,
+          "offset": 851968,
+          "words": 10921
+        },
+        {
+          "id": 1,
+          "offset": 884736,
+          "words": 10921
+        },
+        {
+          "id": 0,
+          "offset": 917504,
+          "words": 10276
+        }
+      ],
+      "bootstrap_address": 256,
+      "bootstrap_words": 71,
+      "command_words": 163097,
+      "S_512byte_record_count": 0,
+      "S_preview_names": [],
+      "P_512byte_record_count": 3456,
+      "P_preview_names": [
+        "  T  I  BC",
+        "Alead   BC",
+        "AoilioA BC",
+        "BadmouthBC",
+        "BassSoupBC",
+        "BelisimoBC",
+        "BellfireBC",
+        "BigPipe BC"
+      ]
+    },
+    "vti_2.bin": {
+      "container_offset": 3111988,
+      "container_bytes": 3369804,
+      "chunk_prefix_counts": {
+        "S": 8,
+        "F": 32,
+        "P": 54
+      },
+      "unpacked_bytes": {
+        "F": 1048576,
+        "S": 262144,
+        "P": 1769472
+      },
+      "dsp_slots": [
+        {
+          "id": 14,
+          "offset": 458752,
+          "words": 10921
+        },
+        {
+          "id": 13,
+          "offset": 491520,
+          "words": 10921
+        },
+        {
+          "id": 12,
+          "offset": 524288,
+          "words": 10921
+        },
+        {
+          "id": 11,
+          "offset": 557056,
+          "words": 10921
+        },
+        {
+          "id": 10,
+          "offset": 589824,
+          "words": 10921
+        },
+        {
+          "id": 9,
+          "offset": 622592,
+          "words": 10921
+        },
+        {
+          "id": 8,
+          "offset": 655360,
+          "words": 10921
+        },
+        {
+          "id": 7,
+          "offset": 688128,
+          "words": 10921
+        },
+        {
+          "id": 6,
+          "offset": 720896,
+          "words": 10921
+        },
+        {
+          "id": 5,
+          "offset": 753664,
+          "words": 10921
+        },
+        {
+          "id": 4,
+          "offset": 786432,
+          "words": 10921
+        },
+        {
+          "id": 3,
+          "offset": 819200,
+          "words": 10921
+        },
+        {
+          "id": 2,
+          "offset": 851968,
+          "words": 10921
+        },
+        {
+          "id": 1,
+          "offset": 884736,
+          "words": 10921
+        },
+        {
+          "id": 0,
+          "offset": 917504,
+          "words": 10276
+        }
+      ],
+      "bootstrap_address": 256,
+      "bootstrap_words": 71,
+      "command_words": 163097,
+      "S_512byte_record_count": 512,
+      "S_preview_names": [
+        "HyprNochBC",
+        "Fimplex HS",
+        "Veldisa BC",
+        "Trib@lGruv",
+        "TuchAcidBC",
+        "PhatlandBC",
+        "TrntBassBC",
+        "SnowfallBC"
+      ],
+      "P_512byte_record_count": 3456,
+      "P_preview_names": [
+        "3-Dumm  HS",
+        "AsiaVoizAV",
+        "Atx BassMS",
+        "Bad Pop MS",
+        "BassLeadBB",
+        "Beast   AV",
+        "BeautiflJL",
+        "BigBass AV"
+      ]
+    },
+    "vti_snow.bin": {
+      "container_offset": 6481800,
+      "container_bytes": 1900058,
+      "chunk_prefix_counts": {
+        "S": 13,
+        "F": 32,
+        "P": 8
+      },
+      "unpacked_bytes": {
+        "F": 1048576,
+        "S": 425984,
+        "P": 262144
+      },
+      "dsp_slots": [
+        {
+          "id": 14,
+          "offset": 458752,
+          "words": 10921
+        },
+        {
+          "id": 13,
+          "offset": 491520,
+          "words": 10921
+        },
+        {
+          "id": 12,
+          "offset": 524288,
+          "words": 10921
+        },
+        {
+          "id": 11,
+          "offset": 557056,
+          "words": 10921
+        },
+        {
+          "id": 10,
+          "offset": 589824,
+          "words": 10921
+        },
+        {
+          "id": 9,
+          "offset": 622592,
+          "words": 10921
+        },
+        {
+          "id": 8,
+          "offset": 655360,
+          "words": 10921
+        },
+        {
+          "id": 7,
+          "offset": 688128,
+          "words": 10921
+        },
+        {
+          "id": 6,
+          "offset": 720896,
+          "words": 10921
+        },
+        {
+          "id": 5,
+          "offset": 753664,
+          "words": 10921
+        },
+        {
+          "id": 4,
+          "offset": 786432,
+          "words": 10921
+        },
+        {
+          "id": 3,
+          "offset": 819200,
+          "words": 10921
+        },
+        {
+          "id": 2,
+          "offset": 851968,
+          "words": 10921
+        },
+        {
+          "id": 1,
+          "offset": 884736,
+          "words": 10921
+        },
+        {
+          "id": 0,
+          "offset": 917504,
+          "words": 10219
+        }
+      ],
+      "bootstrap_address": 256,
+      "bootstrap_words": 71,
+      "command_words": 163040,
+      "S_512byte_record_count": 832,
+      "S_preview_names": [
+        "SnowfallBC",
+        "Veldisa BC",
+        "ComboBazAV",
+        "Lofibrk NM",
+        "SqrBass XM",
+        "FunkTripMS",
+        "TrntBassBC",
+        "ScratchyPS"
+      ],
+      "P_512byte_record_count": 512,
+      "P_preview_names": [
+        "AllRoundXM",
+        "AnaBass BC",
+        "ArpIn7   @",
+        "Asfo    NM",
+        "B-SquareBC",
+        "BasemineHS",
+        "BeniBeniBC",
+        "BombTraxMS"
+      ]
+    }
+  },
+  "source": "https://github.com/dsp56300/gearmulator/tree/main/source/axel/virusLib",
+  "scope": "Container and loader interpretation; algorithm identities unproven"
+}

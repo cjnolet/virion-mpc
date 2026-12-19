@@ -1,0 +1,194 @@
+#pragma once
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+
+// Original portable prototype. No firmware, waveform dumps or Virus DSP emulation.
+namespace virion {
+constexpr double pi = 3.14159265358979323846;
+inline double bounded(double value, double low, double high, double fallback) {
+    return std::isfinite(value) ? std::clamp(value, low, high) : fallback;
+}
+
+enum class Waveform { sine, saw, pulse };
+struct EnvelopeSettings {
+    double attack = 0.01, decay = 0.15, sustain = 0.65, release = 0.25;
+};
+
+class Envelope {
+public:
+    enum class Stage { idle, attack, decay, sustain, release };
+    void start() { level_ = 0.0; stage_ = Stage::attack; }
+    void stop(double seconds, double sampleRate) {
+        if (stage_ == Stage::idle || stage_ == Stage::release) return;
+        releaseStep_ = level_ / std::max(1.0, seconds * sampleRate);
+        stage_ = Stage::release;
+    }
+    double process(const EnvelopeSettings& settings, double sampleRate) {
+        switch (stage_) {
+        case Stage::idle: return 0.0;
+        case Stage::attack:
+            level_ = std::min(1.0, level_ + 1.0 / std::max(1.0, settings.attack * sampleRate));
+            if (level_ >= 1.0) stage_ = Stage::decay;
+            break;
+        case Stage::decay:
+            level_ = std::max(settings.sustain, level_ -
+                (1.0 - settings.sustain) / std::max(1.0, settings.decay * sampleRate));
+            if (level_ <= settings.sustain) stage_ = Stage::sustain;
+            break;
+        case Stage::sustain: level_ = settings.sustain; break;
+        case Stage::release:
+            level_ = std::max(0.0, level_ - releaseStep_);
+            if (level_ < 1e-12) { level_ = 0.0; stage_ = Stage::idle; }
+            break;
+        }
+        return level_;
+    }
+    bool active() const { return stage_ != Stage::idle; }
+    bool releasing() const { return stage_ == Stage::release; }
+    double level() const { return level_; }
+private:
+    Stage stage_ = Stage::idle;
+    double level_ = 0.0, releaseStep_ = 0.0;
+};
+
+class Oscillator {
+public:
+    double process(Waveform waveform, double increment, double pulseWidth) {
+        // Two-sample polynomial discontinuity correction, not a perfect bandlimit.
+        const double dt = std::clamp(increment, 1e-9, 0.45);
+        double value = 0.0;
+        if (waveform == Waveform::saw) {
+            value = 2.0 * phase_ - 1.0 - blep(phase_, dt);
+        } else if (waveform == Waveform::pulse) {
+            const double width = std::clamp(pulseWidth, dt, 1.0 - dt);
+            double shifted = phase_ - width;
+            if (shifted < 0.0) shifted += 1.0;
+            value = (phase_ < width ? 1.0 : -1.0) + blep(phase_, dt) - blep(shifted, dt);
+            // Remove the pulse's analytic DC offset for asymmetric widths.
+            value -= 2.0 * width - 1.0;
+        } else value = std::sin(2.0 * pi * phase_);
+        phase_ += dt;
+        if (phase_ >= 1.0) phase_ -= 1.0;
+        return value;
+    }
+private:
+    static double blep(double phase, double dt) {
+        if (phase < dt) { const double t = phase / dt; return 2.0*t - t*t - 1.0; }
+        if (phase > 1.0 - dt) { const double t = (phase - 1.0) / dt; return t*t + 2.0*t + 1.0; }
+        return 0.0;
+    }
+    double phase_ = 0.0;
+};
+
+enum class FilterMode { lowpass12, lowpass24, highpass12, highpass24, bandpass, notch, bypass };
+
+class FilterStage {
+public:
+    void configure(double cutoff, double q, double sampleRate) {
+        const double g = std::tan(pi * bounded(cutoff, 20.0, sampleRate * 0.45, 1000.0) / sampleRate);
+        k_ = 1.0 / bounded(q, 0.5, 10.0, 0.707);
+        a1_ = 1.0 / (1.0 + g * (g + k_));
+        a2_ = g * a1_; a3_ = g * a2_;
+    }
+    double process(double input, FilterMode mode = FilterMode::lowpass12) {
+        // Topology-preserving state-variable lowpass, two integrator states.
+        const double v3 = input - state2_;
+        const double v1 = a1_ * state1_ + a2_ * v3;
+        const double v2 = state2_ + a2_ * state1_ + a3_ * v3;
+        state1_ = 2.0 * v1 - state1_;
+        state2_ = 2.0 * v2 - state2_;
+        if (std::abs(state1_) < 1e-20) state1_ = 0.0;
+        if (std::abs(state2_) < 1e-20) state2_ = 0.0;
+        const double high = input - k_ * v1 - v2;
+        switch (mode) {
+        case FilterMode::highpass12: case FilterMode::highpass24: return high;
+        case FilterMode::bandpass: return k_ * v1;
+        case FilterMode::notch: return high + v2;
+        case FilterMode::bypass: return input;
+        default: return v2;
+        }
+    }
+private:
+    double k_ = 1.0;
+    double a1_ = 1.0, a2_ = 0.0, a3_ = 0.0;
+    double state1_ = 0.0, state2_ = 0.0;
+};
+
+
+class Filter {
+public:
+    void configure(double cutoff, double q, double rate) {
+        for (auto& stage : stages_) stage.configure(cutoff, q, rate);
+    }
+    double process(double input, FilterMode mode = FilterMode::lowpass12) {
+        if (mode == FilterMode::bypass) return input;
+        const double first = stages_[0].process(input, mode);
+        if (mode == FilterMode::lowpass24 || mode == FilterMode::highpass24)
+            return stages_[1].process(first, mode);
+        return first;
+    }
+private:
+    std::array<FilterStage, 2> stages_{};
+};
+using Lowpass = Filter;
+
+class Smoother {
+public:
+    void prepare(double rate, double milliseconds = 5.0) {
+        coefficient_ = 1.0 - std::exp(-1.0 / (rate * milliseconds * 0.001));
+    }
+    void reset(double value) { current_ = target_ = value; }
+    void target(double value) { target_ = value; }
+    double next() {
+        current_ += coefficient_ * (target_ - current_);
+        if (std::abs(target_ - current_) < 1e-12) current_ = target_;
+        return current_;
+    }
+private:
+    double current_ = 0.0, target_ = 0.0, coefficient_ = 1.0;
+};
+
+class Noise {
+public:
+    Noise() = default;
+    explicit Noise(std::uint32_t seed) : state_(seed ? seed : 1) {}
+    double next() {
+        // Deterministic audio noise, not a cryptographic random generator.
+        state_ ^= state_ << 13; state_ ^= state_ >> 17; state_ ^= state_ << 5;
+        return static_cast<double>(state_) / 2147483648.0 - 1.0;
+    }
+private:
+    std::uint32_t state_ = 1;
+};
+
+enum class LfoWave { sine, triangle, saw, square, sampleHold };
+struct LfoSettings {
+    LfoWave waveform = LfoWave::sine;
+    double rateHz = 1.0;
+    bool tempoSync = false;
+    double beatsPerCycle = 1.0;
+};
+class Lfo {
+public:
+    double process(LfoWave wave, double hz, double sampleRate) {
+        double output = 0.0;
+        switch (wave) {
+        case LfoWave::triangle: output = 1.0 - 4.0 * std::abs(phase_ - 0.5); break;
+        case LfoWave::saw: output = 2.0 * phase_ - 1.0; break;
+        case LfoWave::square: output = phase_ < 0.5 ? 1.0 : -1.0; break;
+        case LfoWave::sampleHold: output = held_; break;
+        default: output = std::sin(2.0 * pi * phase_); break;
+        }
+        phase_ += hz / sampleRate;
+        if (phase_ >= 1.0) { phase_ -= 1.0; held_ = noise_.next(); }
+        return output;
+    }
+private:
+    double phase_ = 0.0, held_ = 0.0;
+    Noise noise_;
+};
+} // namespace virion

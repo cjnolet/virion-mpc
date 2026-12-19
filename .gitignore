@@ -1,0 +1,20 @@
+# Local analysis and build output
+build/
+work/
+private/
+vendor/
+__pycache__/
+*.py[cod]
+verify_native
+verify-native
+disassemble
+
+# Firmware, preset payloads and reconstructed dumps
+*.bin
+*.syx
+*.mid
+*.vti
+*.words
+*.asm
+*-memory.json
+*.zip

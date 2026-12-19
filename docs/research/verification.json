@@ -1,0 +1,53 @@
+{
+  "native_analytic_checks": "PASS: interpolation, clamping, recursive impulse, two-stage impulse, reset",
+  "native_table_comparison": {
+    "exp2": {
+      "entries": 65,
+      "exact_matches": 65,
+      "max_integer_error": 0,
+      "dsp_word_address": "0x5ba8a"
+    },
+    "sqrt": {
+      "entries": 65,
+      "exact_matches": 65,
+      "max_integer_error": 0,
+      "dsp_word_address": "0x5bacb"
+    }
+  },
+  "all_model_maps_match": {
+    "vti": {
+      "command_records": 17,
+      "entry_address": "0xd0c",
+      "words_by_area": {
+        "P": 4684,
+        "X": 921,
+        "Y": 594,
+        "EXTERNAL": 167501
+      }
+    },
+    "vti_2": {
+      "command_records": 17,
+      "entry_address": "0xd0c",
+      "words_by_area": {
+        "P": 4684,
+        "X": 921,
+        "Y": 594,
+        "EXTERNAL": 167501
+      }
+    },
+    "vti_snow": {
+      "command_records": 17,
+      "entry_address": "0xd0c",
+      "words_by_area": {
+        "P": 4690,
+        "X": 921,
+        "Y": 594,
+        "EXTERNAL": 167438
+      }
+    }
+  },
+  "TI_TI2_command_streams_identical": true,
+  "malformed_input_rejections": 6,
+  "hardware_audio_equivalence": "NOT TESTED",
+  "MPC_performance": "NOT TESTED"
+}
