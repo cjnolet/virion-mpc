@@ -72,8 +72,12 @@ int main() {
     for(unsigned i=0;i<32;++i) check(arp.steps[i].length==i+16 && arp.steps[i].velocity==i+70 && arp.steps[i].enabled==(i%2!=0),"user steps retained");
     raw=source();raw.parameters[504]=7;raw.parameters[505]=64;raw.parameters[506]=127;raw.parameters[28]=1;raw.parameters[50]=83;
     imported=importVirusSingle(raw);
-    check(imported.patch.unison==UnisonCount::eight && imported.patch.unisonStereoSpread==1 &&
+    check(imported.patch.unison==UnisonCount::six && imported.patch.unisonStereoSpread==1 &&
         imported.patch.oscillatorSync && imported.patch.ringModLevel==83.0/127,"unison/sync/ring activate native paths");
+    for(unsigned rawMode=5;rawMode<8;++rawMode) {
+        raw.parameters[504]=static_cast<std::uint8_t>(rawMode);
+        check(importVirusSingle(raw).patch.unison==UnisonCount::six,"TI2 OS 5.1.7 upper unison settings share six-lane reference path");
+    }
     for(unsigned mode=1;mode<=67;++mode) {
         raw.parameters[169]=static_cast<std::uint8_t>(mode);raw.parameters[170]=90;raw.parameters[171]=76;raw.parameters[172]=32;
         imported=importVirusSingle(raw);

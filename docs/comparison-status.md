@@ -1,5 +1,28 @@
 # TI2 comparison checkpoint
 
+## Firmware-internal 100-agent campaign
+
+All 100 distinct experiment workers completed 20 DSP families at five settings each,
+using the exact Downloads firmware with TI2 selected. All 100 render pairs are
+nonsilent and unclipped; none establishes full sound compatibility. The campaign
+uses authored probes alongside the existing twelve actual EDM-patch comparisons.
+
+Instruction/data-flow tracing produced original native filter and envelope-stage
+arithmetic: 8,096 samples and 160,512 updates respectively agree with actual
+instruction execution under explicitly tested DSP modes. Three envelope-control
+converters agree with all 768 captured setting values across 44.1/48 kHz. These
+math components remain standalone until live modes, timing and voice integration
+are validated. A live import fix follows separately: the observed OS5.1.7 TI2 path
+clamps high unison settings to six allocated records; raw5/6/7 also produce
+byte-identical reference audio in the controlled test. Native-authored presets
+still support eight lanes.
+
+See [campaign results](research/edm-experiment-campaign.md) and
+[kernel evidence](research/firmware-kernel-reconstruction.md). The campaign's
+frozen baseline predates the count fix. All 256 default patches remain pending
+validation; HyperSaw/grain/formant/Wave PWM, full modulation, filters, envelope
+integration and effects parity still prevent complete native EDM playback.
+
 ## Native EDM mapping and calibrated reference update
 
 **Full EDM sound matching is unfinished.** All 256 default patches now pass

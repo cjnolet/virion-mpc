@@ -5,7 +5,7 @@ PYTHON ?= python3
 
 .PHONY: all test demo clean comparison-test comparison-suite
 HEADERS := $(wildcard include/virion/*.hpp)
-all: build/virus-import-test build/sysex-test build/wave-tool build/wavetable-test build/arpeggiator-test build/virus-bank-test build/oscillator-stack-test build/benchmark build/triangle-test build/engine-test build/features-test build/preset-test build/render-demo build/preset-tool build/render-sequence
+all: build/ti2-kernel-test build/ti2-envelope-tables-test build/virus-import-test build/sysex-test build/wave-tool build/wavetable-test build/arpeggiator-test build/virus-bank-test build/oscillator-stack-test build/benchmark build/triangle-test build/engine-test build/features-test build/preset-test build/render-demo build/preset-tool build/render-sequence
 
 build:
 	mkdir -p $@
@@ -52,7 +52,9 @@ build/preset-tool: tools/preset_tool.cpp tools/patch_files.hpp $(HEADERS) | buil
 build/sysex-test: tests/sysex_test.cpp $(HEADERS) | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
 
-test: build/render-sequence build/virus-import-test build/sysex-test build/render-demo build/preset-tool build/wavetable-test build/arpeggiator-test build/virus-bank-test build/oscillator-stack-test build/triangle-test build/engine-test build/features-test build/preset-test
+test: build/ti2-kernel-test build/ti2-envelope-tables-test build/render-sequence build/virus-import-test build/sysex-test build/render-demo build/preset-tool build/wavetable-test build/arpeggiator-test build/virus-bank-test build/oscillator-stack-test build/triangle-test build/engine-test build/features-test build/preset-test
+	./build/ti2-kernel-test
+	./build/ti2-envelope-tables-test
 	./build/wavetable-test
 	./build/arpeggiator-test
 	./build/virus-bank-test
@@ -78,9 +80,16 @@ comparison-test: all
 	$(PYTHON) tests/bank_test.py
 	$(PYTHON) tests/wave_import_test.py
 	$(PYTHON) tests/reference_pipeline_test.py
+	$(PYTHON) tests/experiment_campaign_test.py
 
 comparison-suite: all
 	$(PYTHON) comparison/suite.py build/comparison
 
 build/virus-import-test: tests/virus_import_test.cpp $(HEADERS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+
+build/ti2-kernel-test: tests/ti2_kernel_test.cpp $(HEADERS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+
+build/ti2-envelope-tables-test: tests/ti2_envelope_tables_test.cpp $(HEADERS) | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@

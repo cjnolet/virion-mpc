@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "source_archive": "Access-Virus-Ti.zip",
+  "firmware_sha256": "8e3daea8552f9ecb1b7205bb5f81e7391dcf406e86af81fc7124dba00fb5cd6a",
+  "internal_word_image_sha256": "684fe54fb4ca8f842337bee2bec2b2388776fc9519c08494626f30a8348893cd",
+  "internal_loaded_words_verified": 4684,
+  "all_loaded_internal_words_match_downloads_ti2": true,
+  "native_headers_sha256": {
+    "include/virion/ti2_kernels.hpp": "f45513e0dbbb093586022923efad172054e4455deda08688d253b3d335587169",
+    "include/virion/ti2_envelope_tables.hpp": "a6a828e29657a21d4ce48936c7bed6f5eadb1e8ee55529cf0396ab745b4bc120"
+  },
+  "checks": [
+    {
+      "component": "two-section fixed-point filter kernel",
+      "passed": true,
+      "compared_samples": 8096,
+      "coefficient_state_cases": 1012,
+      "mode": "initial SR=0x800: S1=1; S0=RM=SA=SM=DM=0",
+      "scope": "output words and six history states; live routing/coefficient law unverified"
+    },
+    {
+      "component": "ordinary external envelope stage",
+      "passed": true,
+      "compared_updates": 160512,
+      "coefficient_state_cases": 10032,
+      "stage_advances": 126008,
+      "mode": "S0=S1=SA=SM=DM=0; shifts0..7",
+      "scope": "48-bit state/output/stage pointer; negative-target markers and internal exceptions excluded"
+    },
+    {
+      "component": "envelope control conversion",
+      "passed": true,
+      "compared_values": 768,
+      "raw_settings_per_control": 128,
+      "scope": "attack/falling coefficient/sustain target; 128 settings each at two rates, private extracted data, no voice timing or full integration claim",
+      "rates": [
+        44100,
+        48000
+      ]
+    }
+  ],
+  "engine_integration": "not_integrated_pending_live_modes_and_timing",
+  "full_edm_sound_equivalence": false
+}

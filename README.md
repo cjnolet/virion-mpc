@@ -1,6 +1,6 @@
 # FreqHeads Virion
 
-Virion is a faithful recreation of the Virus TI DSP for native CPU platforms on x86 and ARM architectures, targeting standalone Akai MPC hardware and desktop VST3. Its goal is to provide the same level of sonic closeness as DSP emulators like OSTirus at a fraction of the CPU cost. Virion can also read and write Virus TI patches.
+Virion aims to recreate the Virus TI DSP for native CPU platforms on x86 and ARM architectures, targeting standalone Akai MPC hardware and desktop VST3. Its goal is to provide the same level of sonic closeness as DSP emulators like OSTirus at a fraction of the CPU cost. Virion can also read and write Virus TI patches.
 
 **There is no installable MPC or VST3 plugin yet.** The portable native engine now renders a complete subtractive signal path: 16 voices, dual oscillators plus sub/noise, two routable multimode filters, four ADSR envelopes per voice, two LFOs, 32 modulation slots, and stereo distortion/chorus/delay/reverb. It also has sustain, pitch bend, sample-accurate events, control smoothing, native preset save/load and Virus TI SysEx/MIDI bank import. Native SysEx playback maps a subset with approximations; full Virus sound compatibility and reduced MPC CPU usage have not been demonstrated.
 
@@ -99,6 +99,12 @@ equivalent sound. Firmware and downloaded reference software remain local.
 
 Current validation, CPU baselines and outstanding compatibility work are recorded
 in [the comparison checkpoint](docs/comparison-status.md).
+
+The [100-agent firmware experiment campaign](docs/research/edm-experiment-campaign.md)
+records actual TI2 instruction/data-flow findings, checked native fixed-point
+kernels and a verified unison import correction. The standalone recovered math
+is not yet integrated into complete native voices; full EDM sound matching remains
+unfinished.
 
 The [default preset library](presets/README.md) now contains both TI EDM banks
 and an index of all 256 patches. Native playback remains pending validation.

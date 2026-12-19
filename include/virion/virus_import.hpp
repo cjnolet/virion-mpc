@@ -232,8 +232,13 @@ inline VirusImport importVirusSingle(const VirusSingle& source) {
         const auto mode = get(257); fx.reverbMix = mode ? normal(get(258)) : 0.0;
         fx.reverbSize = normal(get(260)); fx.reverbDamping = 0.95 * normal(get(261));
         if (fx.reverbMix > 0.0) warn("Virus reverb type, predelay, feedback and send law are approximated by native reverb.");
-        const auto unison = std::min(get(504),7u);
+        // OS 5.1.7.00's observed TI2 handler P:$05368F clamps to five,
+        // then the allocator adds one. Independent raw5/6/7 reference renders
+        // are byte-identical. Native-authored presets still support eight lanes.
+        const auto unisonRaw = get(504);
+        const auto unison = std::min(unisonRaw,5u);
         patch.unison = static_cast<UnisonCount>(unison+1);
+        if(unisonRaw>5) warn("TI2 OS 5.1.7 reference unison path clamps this setting to six lanes; other firmware profiles are unvalidated.");
         patch.unisonDetuneCents = 100.0*normal(get(505));patch.unisonStereoSpread = normal(get(506));
         if(unison) warn("Unison uses native detune/pan distributions; TI tuning, free oscillator phase and LFO-phase offsets remain uncalibrated.");
         if (source.parameters[508] || source.parameters[510]) warn("External input/Atomizer modes are not synthesized.");

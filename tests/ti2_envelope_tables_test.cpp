@@ -1,0 +1,34 @@
+#include "virion/ti2_envelope_tables.hpp"
+#include <cstdlib>
+#include <iostream>
+#include <sstream>
+
+namespace {
+void check(bool ok,const char* message){if(!ok){std::cerr<<"FAIL: "<<message<<'\n';std::exit(1);}}
+std::string fixture(){
+    std::ostringstream out;out<<"VirionEnvelopeTables 1 33\nattack\n";
+    for(int i=0;i<33;++i)out<<128-4*i<<' ';
+    out<<"\ndecay\n";for(int i=0;i<33;++i)out<<64-2*i<<' ';
+    out<<"\nsustain\n";for(int i=0;i<33;++i)out<<10000*i<<' ';
+    return out.str()+"\n";
+}
+}
+int main(){
+    using namespace virion::ti2;
+    EnvelopeTables tables;std::string error;std::istringstream source(fixture());
+    check(loadEnvelopeTables(source,tables,&error)&&error.empty(),"synthetic tables load");
+    check(attackCoefficient(tables,4,0x400000)==124 && attackCoefficient(tables,5,0x400000)==123,
+        "quarter-index interpolation and identity rate scale");
+    check(fallingCoefficient(tables,5,0x3e8000)==-60,"negative coefficient floors after negation");
+    auto maximum=tables;maximum.attack.fill(0x7fffff);
+    check(attackCoefficient(maximum,0,0x4406f7)==0x7fffff,"data-word transfer saturates at faster rate scale");
+    check(sustainTarget(tables,0)==256 && sustainTarget(tables,4)==137399,"expanded sustain coordinate and positive target floor");
+    const auto saved=tables;
+    for(const auto& malformed:{std::string("VirionEnvelopeTables 2 33\n"),fixture()+"junk\n",fixture().substr(0,35)}){
+        std::istringstream bad(malformed);check(!loadEnvelopeTables(bad,tables,&error)&&!error.empty(),"malformed resource rejected");
+        check(tables.attack==saved.attack&&tables.decay==saved.decay&&tables.sustain==saved.sustain,"failed resource load is atomic");
+    }
+    auto nonmonotonic=fixture();nonmonotonic.replace(nonmonotonic.find("128 124"),7,"128 129");
+    std::istringstream bad(nonmonotonic);check(!loadEnvelopeTables(bad,tables),"nonmonotonic control data rejected");
+    std::cout<<"PASS: private envelope resource parsing, integer interpolation and signed conversion ordering\n";
+}

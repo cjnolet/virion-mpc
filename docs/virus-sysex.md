@@ -107,6 +107,11 @@ This replaces the previous linear gain approximation. Amp velocity raw 64 is
 disabled as observed in the reference; nonzero depths use a native linear curve.
 These changes do not establish full envelope/gain/filter equivalence.
 
+For the tested TI2 OS5.1.7 path, unison raw5/6/7 clamps to six native lanes, matching
+the traced setter/allocator and byte-identical reference endpoint renders. Other
+firmware profiles remain unvalidated; native-authored presets still support eight
+lanes. [Evidence](research/ti2-unison-count-verification.json).
+
 ## Verification and provenance
 
 Synthetic test vectors cover independent fixed checksums, all truncated lengths,

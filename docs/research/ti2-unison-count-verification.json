@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "firmware_sha256": "8e3daea8552f9ecb1b7205bb5f81e7391dcf406e86af81fc7124dba00fb5cd6a",
+  "reference_binary_sha256": "d94c5bf11d8df44e873d26944b98f4e3c78bfe8783c257bcc228414113d17b9b",
+  "model": "TI2",
+  "firmware_release": "5.1.7.00",
+  "rate": 48000,
+  "frames": 144000,
+  "block": 256,
+  "only_parameter_changed": 504,
+  "fixed_source_name": "Probe e075",
+  "results": [
+    {
+      "raw": 5,
+      "wav_sha256": "a1109493ebc86604492264abe376f1a88b5c671827c2b38d78767b68e719c2ff",
+      "rms": 0.03576909762921586
+    },
+    {
+      "raw": 6,
+      "wav_sha256": "a1109493ebc86604492264abe376f1a88b5c671827c2b38d78767b68e719c2ff",
+      "rms": 0.03576909762921586
+    },
+    {
+      "raw": 7,
+      "wav_sha256": "a1109493ebc86604492264abe376f1a88b5c671827c2b38d78767b68e719c2ff",
+      "rms": 0.03576909762921586
+    }
+  ],
+  "audio_byte_identical": true,
+  "runtime_evidence": {
+    "descriptor_raw7": 458752,
+    "handler_entry": 341647,
+    "clamped_state": 327680,
+    "allocated_records": 6,
+    "raw5_control_same_count": true
+  },
+  "scope": "Observed TI2 path and controlled authored probe only; not a claim about every firmware/model or complete unison DSP equivalence",
+  "native_change": "TI import caps at six lanes; native-authored presets retain 1\u20138 lanes"
+}
