@@ -13,8 +13,31 @@
 // use them outside the audio callback, then hand a Patch to the audio thread.
 namespace virion {
 namespace detail {
-template<class Visitor> void visitPatch(Patch& patch, Visitor visit) {
+template<class Visitor> void visitPatch(Patch& patch, Visitor visit, bool advanced = true) {
 #define VIRION_FIELD(field) visit(#field, patch.field)
+    if (advanced) {
+        for (std::size_t i = 0; i < 3; ++i) {
+            const auto key = "wavetable" + std::to_string(i);
+            visit(key + ".id", patch.wavetableIds[i]); visit(key + ".position", patch.wavetablePositions[i]);
+            visit(key + ".interpolate", patch.wavetableInterpolation[i]);
+            const auto classic = "classic" + std::to_string(i);
+            visit(classic + ".id", patch.classicWaveIds[i]); visit(classic + ".shape", patch.classicShapes[i]);
+        }
+        VIRION_FIELD(oscillator3); VIRION_FIELD(oscillator3Level);
+        VIRION_FIELD(oscillator3Semitones); VIRION_FIELD(oscillator3DetuneCents);
+        VIRION_FIELD(oscillator1Semitones); VIRION_FIELD(oscillator2Semitones); VIRION_FIELD(ringModLevel); VIRION_FIELD(oscillator12Level);
+        VIRION_FIELD(fmMode); VIRION_FIELD(fmAmount); VIRION_FIELD(oscillatorSync);
+        VIRION_FIELD(arpeggiator.mode); VIRION_FIELD(arpeggiator.pattern); VIRION_FIELD(arpeggiator.octaves);
+        VIRION_FIELD(arpeggiator.clock); VIRION_FIELD(arpeggiator.noteLength); VIRION_FIELD(arpeggiator.swing);
+        VIRION_FIELD(arpeggiator.userLength); VIRION_FIELD(arpeggiator.hold); VIRION_FIELD(arpeggiator.tempoSync);
+        VIRION_FIELD(arpeggiator.tempo);
+        for (std::size_t i = 0; i < patch.arpeggiator.steps.size(); ++i) {
+            auto& step = patch.arpeggiator.steps[i]; const auto key = "arpStep" + std::to_string(i);
+            visit(key + ".length", step.length); visit(key + ".velocity", step.velocity); visit(key + ".enabled", step.enabled);
+        }
+        VIRION_FIELD(unison); VIRION_FIELD(unisonDetuneCents);
+        VIRION_FIELD(unisonStereoSpread); VIRION_FIELD(unisonPhaseSpread);
+    }
     VIRION_FIELD(oscillator1); VIRION_FIELD(oscillator2); VIRION_FIELD(oscillatorMix);
     VIRION_FIELD(detuneCents); VIRION_FIELD(pulseWidth); VIRION_FIELD(subLevel); VIRION_FIELD(noiseLevel);
     VIRION_FIELD(cutoffHz); VIRION_FIELD(resonanceQ); VIRION_FIELD(gain);
@@ -40,20 +63,34 @@ template<class Visitor> void visitPatch(Patch& patch, Visitor visit) {
         visit(prefix + ".waveform", lfo.waveform); visit(prefix + ".rateHz", lfo.rateHz);
         visit(prefix + ".tempoSync", lfo.tempoSync); visit(prefix + ".beatsPerCycle", lfo.beatsPerCycle);
     }
-    for (std::size_t i = 0; i < patch.modulation.size(); ++i) {
+    for (std::size_t i = 0; i < (advanced ? patch.modulation.size() : 8); ++i) {
         const auto prefix = "mod" + std::to_string(i);
         auto& slot = patch.modulation[i];
         visit(prefix + ".source", slot.source); visit(prefix + ".destination", slot.destination);
         visit(prefix + ".amount", slot.amount);
     }
 }
+inline bool validDiscreteField(const std::string& name, double value) {
+    if (name.compare(0, 9, "wavetable") == 0 && name.size() >= 3 && name.substr(name.size()-3) == ".id")
+        return value >= 0 && value <= 99 && std::floor(value) == value;
+    if (name.compare(0, 7, "classic") == 0 && name.size() >= 3 && name.substr(name.size()-3) == ".id")
+        return value >= 0 && value <= 63 && std::floor(value) == value;
+    if (name == "arpeggiator.pattern") return value >= 0 && value <= 63;
+    if (name == "arpeggiator.octaves") return value >= 1 && value <= 4;
+    if (name == "arpeggiator.clock") return value >= 0 && value <= 17;
+    if (name == "arpeggiator.userLength") return value >= 1 && value <= 32;
+    return true;
+}
 template<class T> constexpr int enumMaximum() {
-    if constexpr (std::is_same_v<T, Waveform>) return static_cast<int>(Waveform::pulse);
+    if constexpr (std::is_same_v<T, Waveform>) return static_cast<int>(Waveform::classic);
+    else if constexpr (std::is_same_v<T, ArpMode>) return static_cast<int>(ArpMode::matrix);
+    else if constexpr (std::is_same_v<T, FmMode>) return static_cast<int>(FmMode::exponential);
+    else if constexpr (std::is_same_v<T, UnisonCount>) return 8;
     else if constexpr (std::is_same_v<T, FilterMode>) return static_cast<int>(FilterMode::bypass);
     else if constexpr (std::is_same_v<T, FilterRouting>) return static_cast<int>(FilterRouting::parallel);
     else if constexpr (std::is_same_v<T, LfoWave>) return static_cast<int>(LfoWave::sampleHold);
-    else if constexpr (std::is_same_v<T, ModSource>) return static_cast<int>(ModSource::amplitudeEnvelope);
-    else return static_cast<int>(ModDestination::pan);
+    else if constexpr (std::is_same_v<T, ModSource>) return static_cast<int>(ModSource::arpeggiator);
+    else return static_cast<int>(ModDestination::classicShape3);
 }
 template<class T> bool assign(T& target, double value) {
     if (!std::isfinite(value)) return false;
@@ -61,8 +98,11 @@ template<class T> bool assign(T& target, double value) {
     else if constexpr (std::is_same_v<T, bool>) {
         if (value != 0.0 && value != 1.0) return false;
         target = value != 0.0;
+    } else if constexpr (std::is_integral_v<T>) {
+        if (value < 0 || value > 127 || std::floor(value) != value) return false;
+        target = static_cast<T>(value);
     } else {
-        if (value < 0.0 || value > enumMaximum<T>() || std::floor(value) != value) return false;
+        if (value < (std::is_same_v<T, UnisonCount> ? 1.0 : 0.0) || value > enumMaximum<T>() || std::floor(value) != value) return false;
         target = static_cast<T>(static_cast<int>(value));
     }
     return true;
@@ -70,6 +110,12 @@ template<class T> bool assign(T& target, double value) {
 }
 
 inline bool savePreset(std::ostream& output, Patch patch) {
+    if (static_cast<int>(patch.unison) < 1 || static_cast<int>(patch.unison) > 8) return false;
+    bool discreteValid = true;
+    detail::visitPatch(patch, [&discreteValid](const auto& name, auto& field) {
+        if (!detail::validDiscreteField(name, static_cast<double>(field))) discreteValid = false;
+    });
+    if (!discreteValid) return false;
     patch = sanitized(patch, 192000.0);
     bool valid = true;
     detail::visitPatch(patch, [&valid](const auto&, auto& field) {
@@ -77,7 +123,7 @@ inline bool savePreset(std::ostream& output, Patch patch) {
     });
     if (!valid) return false;
     std::ostringstream text;
-    text.imbue(std::locale::classic()); text << "VirionPatch 1\n" << std::setprecision(17);
+    text.imbue(std::locale::classic()); text << "VirionPatch 2\n" << std::setprecision(17);
     detail::visitPatch(patch, [&text](const auto& name, auto& field) { text << name << ' ' << static_cast<double>(field) << '\n'; });
     output << text.str(); return static_cast<bool>(output);
 }
@@ -87,10 +133,11 @@ inline bool loadPreset(std::istream& input, Patch& destination, std::string* err
     char line[256]{};
     if (!input.getline(line, sizeof(line))) return fail("Missing preset header");
     std::string header(line); if (!header.empty() && header.back() == '\r') header.pop_back();
-    if (header != "VirionPatch 1") return fail("Unsupported preset format or version");
+    if (header != "VirionPatch 1" && header != "VirionPatch 2") return fail("Unsupported preset format or version");
+    const bool advanced = header == "VirionPatch 2";
     Patch candidate;
     std::size_t expected = 0;
-    detail::visitPatch(candidate, [&expected](const auto&, auto&) { ++expected; });
+    detail::visitPatch(candidate, [&expected](const auto&, auto&) { ++expected; }, advanced);
     std::set<std::string> seen;
     while (input.getline(line, sizeof(line))) {
         std::istringstream row(line); row.imbue(std::locale::classic());
@@ -99,8 +146,8 @@ inline bool loadPreset(std::istream& input, Patch& destination, std::string* err
         if (!seen.insert(key).second) return fail("Duplicate preset field");
         bool found = false, valid = true;
         detail::visitPatch(candidate, [&](const auto& name, auto& field) {
-            if (name == key) { found = true; valid = detail::assign(field, value); }
-        });
+            if (name == key) { found = true; valid = detail::validDiscreteField(name, value) && detail::assign(field, value); }
+        }, advanced);
         if (!found || !valid) return fail("Unknown field or invalid value");
     }
     if (input.bad() || (!input.eof() && input.fail())) return fail("Preset read failed or line too long");

@@ -1,15 +1,37 @@
 CXX ?= c++
 CXXFLAGS ?= -O2 -std=c++17 -Wall -Wextra -Werror -pedantic
 CPPFLAGS += -Iinclude
+PYTHON ?= python3
 
-.PHONY: all test demo clean
+.PHONY: all test demo clean comparison-test comparison-suite
 HEADERS := $(wildcard include/virion/*.hpp)
-all: build/engine-test build/features-test build/preset-test build/render-demo build/preset-tool
+all: build/wave-tool build/wavetable-test build/arpeggiator-test build/virus-bank-test build/oscillator-stack-test build/benchmark build/triangle-test build/engine-test build/features-test build/preset-test build/render-demo build/preset-tool build/render-sequence
 
 build:
 	mkdir -p $@
 
 build/engine-test: tests/engine_test.cpp $(HEADERS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+
+build/benchmark: tools/benchmark.cpp $(HEADERS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+
+build/wave-tool: tools/wave_tool.cpp $(HEADERS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+
+build/wavetable-test: tests/wavetable_test.cpp $(HEADERS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+
+build/arpeggiator-test: tests/arpeggiator_test.cpp $(HEADERS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+
+build/virus-bank-test: tests/virus_bank_test.cpp $(HEADERS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+
+build/oscillator-stack-test: tests/oscillator_stack_test.cpp $(HEADERS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+
+build/triangle-test: tests/triangle_test.cpp $(HEADERS) | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
 
 build/features-test: tests/features_test.cpp $(HEADERS) | build
@@ -21,10 +43,18 @@ build/preset-test: tests/preset_test.cpp $(HEADERS) | build
 build/render-demo: tools/render_demo.cpp $(HEADERS) | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
 
+build/render-sequence: tools/render_sequence.cpp $(HEADERS) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+
 build/preset-tool: tools/preset_tool.cpp $(HEADERS) | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
 
-test: build/engine-test build/features-test build/preset-test
+test: build/wavetable-test build/arpeggiator-test build/virus-bank-test build/oscillator-stack-test build/triangle-test build/engine-test build/features-test build/preset-test
+	./build/wavetable-test
+	./build/arpeggiator-test
+	./build/virus-bank-test
+	./build/oscillator-stack-test
+	./build/triangle-test
 	./build/engine-test
 	./build/features-test
 	./build/preset-test
@@ -36,3 +66,11 @@ demo: build/render-demo
 
 clean:
 	rm -rf build
+
+comparison-test: all
+	$(PYTHON) tests/comparison_test.py
+	$(PYTHON) tests/bank_test.py
+	$(PYTHON) tests/wave_import_test.py
+
+comparison-suite: all
+	$(PYTHON) comparison/suite.py build/comparison

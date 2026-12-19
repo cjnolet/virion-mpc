@@ -1,0 +1,609 @@
+{
+  "format": 1,
+  "source": "Adam-Szabo-Virus-Waves.zip; user-supplied local archive",
+  "sample_data_in_repository": false,
+  "sample_terms": "personal use only; not for bundling or re-upload",
+  "dsp_equivalence": "not established for sampled captures",
+  "tables": [
+    {
+      "id": 0,
+      "name": "Sine",
+      "frames": 1,
+      "source": "analytic"
+    },
+    {
+      "id": 1,
+      "name": "HarmncSweep",
+      "frames": 12,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 2,
+      "name": "Glass Sweep",
+      "frames": 7,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 3,
+      "name": "Draw Bars",
+      "frames": 9,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 4,
+      "name": "Clusters",
+      "frames": 5,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 5,
+      "name": "Inside Out",
+      "frames": 16,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 6,
+      "name": "Landing",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 7,
+      "name": "Liquid Metal",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 8,
+      "name": "Opposition",
+      "frames": 10,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 9,
+      "name": "Overtunes 1",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 10,
+      "name": "Overtunes 2",
+      "frames": 5,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 11,
+      "name": "Scale Trix",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 12,
+      "name": "Sine Rider",
+      "frames": 32,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 13,
+      "name": "Sqr Series",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 14,
+      "name": "Upsine Down",
+      "frames": 12,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 15,
+      "name": "Thumbs Up",
+      "frames": 13,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 16,
+      "name": "Waterphone",
+      "frames": 10,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 17,
+      "name": "E-Chime",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 18,
+      "name": "Tinkabell",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 19,
+      "name": "Bellfizz",
+      "frames": 5,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 20,
+      "name": "Bellentine",
+      "frames": 4,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 21,
+      "name": "Robot Wars",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 22,
+      "name": "Alternator",
+      "frames": 9,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 23,
+      "name": "Finger Bass",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 24,
+      "name": "Fizzybar",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 25,
+      "name": "Flutes",
+      "frames": 4,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 26,
+      "name": "HP Love",
+      "frames": 9,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 27,
+      "name": "Majestix",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 28,
+      "name": "Hotch Potch",
+      "frames": 13,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 29,
+      "name": "Resynater",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 30,
+      "name": "Smooth Rough",
+      "frames": 4,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 31,
+      "name": "Sawsalito",
+      "frames": 5,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 32,
+      "name": "Bells 1",
+      "frames": 7,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 33,
+      "name": "Bells 2",
+      "frames": 4,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 34,
+      "name": "SportReport",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 35,
+      "name": "Metal Guru",
+      "frames": 11,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 36,
+      "name": "Bat Cave",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 37,
+      "name": "Acetate",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 38,
+      "name": "Buzzbizz",
+      "frames": 10,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 39,
+      "name": "Buzzpartout",
+      "frames": 7,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 40,
+      "name": "Vanish",
+      "frames": 10,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 41,
+      "name": "Overbones",
+      "frames": 10,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 42,
+      "name": "Pulsechecker",
+      "frames": 7,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 43,
+      "name": "Stratosfear",
+      "frames": 7,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 44,
+      "name": "Sooty Sweep",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 45,
+      "name": "Throaty",
+      "frames": 7,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 46,
+      "name": "Didgitalis",
+      "frames": 10,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 47,
+      "name": "Evil",
+      "frames": 15,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 48,
+      "name": "Chords",
+      "frames": 2,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 49,
+      "name": "FM Grit",
+      "frames": 10,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 50,
+      "name": "Bellsarnie",
+      "frames": 4,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 51,
+      "name": "Octavius",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 52,
+      "name": "Eat Pulse",
+      "frames": 15,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 53,
+      "name": "Sinzin",
+      "frames": 15,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 54,
+      "name": "Sine System",
+      "frames": 10,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 55,
+      "name": "Clip Sweep",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 56,
+      "name": "Roughhage",
+      "frames": 44,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 57,
+      "name": "Waving",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 58,
+      "name": "Pling Saw",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 59,
+      "name": "E-Peas",
+      "frames": 10,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 60,
+      "name": "Bump Sweep",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 61,
+      "name": "Filter Sqr",
+      "frames": 31,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 62,
+      "name": "Fourmant",
+      "frames": 33,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 63,
+      "name": "Formantera",
+      "frames": 12,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 64,
+      "name": "Sundial 1",
+      "frames": 12,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 65,
+      "name": "Sundial 2",
+      "frames": 12,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 66,
+      "name": "Sundial 3",
+      "frames": 16,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 67,
+      "name": "Clipdial 1",
+      "frames": 14,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 68,
+      "name": "Clipdial 2",
+      "frames": 9,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 69,
+      "name": "Voxonix",
+      "frames": 11,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 70,
+      "name": "Solenoid",
+      "frames": 4,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 71,
+      "name": "KlingKlang",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 72,
+      "name": "Violator",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 73,
+      "name": "Potassium",
+      "frames": 4,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 74,
+      "name": "Pile Up",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 75,
+      "name": "Tincanali",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 76,
+      "name": "Sniper",
+      "frames": 16,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 77,
+      "name": "Squeezy",
+      "frames": 32,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 78,
+      "name": "Decomposer",
+      "frames": 34,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 79,
+      "name": "Morfants",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 80,
+      "name": "Pingvox",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 81,
+      "name": "Adenoids",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 82,
+      "name": "Nasal",
+      "frames": 11,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 83,
+      "name": "Partialism",
+      "frames": 13,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 84,
+      "name": "TableDance",
+      "frames": 16,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 85,
+      "name": "Cascade",
+      "frames": 10,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 86,
+      "name": "Prismism",
+      "frames": 9,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 87,
+      "name": "Friction",
+      "frames": 11,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 88,
+      "name": "Robotix",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 89,
+      "name": "Whizzfizz",
+      "frames": 8,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 90,
+      "name": "Spangly",
+      "frames": 15,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 91,
+      "name": "Fluxbin",
+      "frames": 7,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 92,
+      "name": "Fiboglide",
+      "frames": 12,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 93,
+      "name": "Fibonice",
+      "frames": 11,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 94,
+      "name": "Fibonasty",
+      "frames": 11,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 95,
+      "name": "Penetrator",
+      "frames": 3,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 96,
+      "name": "Blinder",
+      "frames": 7,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 97,
+      "name": "Element 5",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 98,
+      "name": "Bad Signs",
+      "frames": 6,
+      "source": "local sampled archive"
+    },
+    {
+      "id": 99,
+      "name": "Domina7rix",
+      "frames": 7,
+      "source": "local sampled archive"
+    }
+  ]
+}

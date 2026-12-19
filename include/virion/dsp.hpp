@@ -13,7 +13,7 @@ inline double bounded(double value, double low, double high, double fallback) {
     return std::isfinite(value) ? std::clamp(value, low, high) : fallback;
 }
 
-enum class Waveform { sine, saw, pulse };
+enum class Waveform { sine, saw, pulse, triangle, wavetable, classic };
 struct EnvelopeSettings {
     double attack = 0.01, decay = 0.15, sustain = 0.65, release = 0.25;
 };
@@ -57,9 +57,27 @@ private:
 
 class Oscillator {
 public:
+    void reset(double phase = 0.0) {
+        if (!std::isfinite(phase)) phase = 0.0;
+        phase_ = phase - std::floor(phase);
+    }
+    static double raw(Waveform waveform, double phase, double pulseWidth) {
+        phase -= std::floor(phase);
+        if (waveform == Waveform::saw) return 2.0 * phase - 1.0;
+        if (waveform == Waveform::pulse) return (phase < pulseWidth ? 1.0 : -1.0) - (2.0 * pulseWidth - 1.0);
+        if (waveform == Waveform::triangle) return 4.0 * std::abs(phase - 0.5) - 1.0;
+        return std::sin(2.0 * pi * phase);
+    }
+    double phase() const { return phase_; }
+    void advance(double increment) {
+        phase_ += bounded(increment, -0.45, 0.45, 0.0);
+        if (phase_ >= 1.0) phase_ -= 1.0;
+        if (phase_ < 0.0) phase_ += 1.0;
+    }
     double process(Waveform waveform, double increment, double pulseWidth) {
         // Two-sample polynomial discontinuity correction, not a perfect bandlimit.
-        const double dt = std::clamp(increment, 1e-9, 0.45);
+        const double step = bounded(increment, -0.45, 0.45, 0.0);
+        const double dt = std::abs(step);
         double value = 0.0;
         if (waveform == Waveform::saw) {
             value = 2.0 * phase_ - 1.0 - blep(phase_, dt);
@@ -70,12 +88,22 @@ public:
             value = (phase_ < width ? 1.0 : -1.0) + blep(phase_, dt) - blep(shifted, dt);
             // Remove the pulse's analytic DC offset for asymmetric widths.
             value -= 2.0 * width - 1.0;
-        } else value = std::sin(2.0 * pi * phase_);
-        phase_ += dt;
-        if (phase_ >= 1.0) phase_ -= 1.0;
+        } else if (waveform == Waveform::triangle) {
+            double shifted = phase_ + 0.5;
+            if (shifted >= 1.0) shifted -= 1.0;
+            // Integrated discontinuity correction smooths the two slope corners.
+            value = 4.0 * std::abs(phase_ - 0.5) - 1.0 +
+                4.0 * dt * (blamp(shifted, dt) - blamp(phase_, dt));
+        } else if (waveform == Waveform::sine) value = std::sin(2.0 * pi * phase_);
+        advance(step);
         return value;
     }
 private:
+    static double blamp(double phase, double dt) {
+        if (phase < dt) { const double t = 1.0 - phase / dt; return t*t*t / 3.0; }
+        if (phase > 1.0 - dt) { const double t = 1.0 + (phase - 1.0) / dt; return t*t*t / 3.0; }
+        return 0.0;
+    }
     static double blep(double phase, double dt) {
         if (phase < dt) { const double t = phase / dt; return 2.0*t - t*t - 1.0; }
         if (phase > 1.0 - dt) { const double t = (phase - 1.0) / dt; return t*t + 2.0*t + 1.0; }

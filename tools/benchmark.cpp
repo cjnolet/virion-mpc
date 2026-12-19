@@ -1,0 +1,93 @@
+#include "virion/engine.hpp"
+#include "virion/preset_io.hpp"
+#include "virion/presets.hpp"
+#include <chrono>
+#include <ctime>
+#include <fstream>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+int main(int argc, char** argv) {
+    if (argc < 7 || argc > 10) {
+        std::cerr << "Usage: benchmark factory-name|preset rate block voices seconds trials [arp-library|-] [wavetable-library|-] [classic-library|-]\n"; return 1;
+    }
+    try {
+        const auto number = [](const char* value, int low, int high) {
+            const std::string text(value);
+            if (text.empty() || text.find_first_not_of("0123456789") != std::string::npos)
+                throw std::runtime_error("Expected integer");
+            const int result = std::stoi(text);
+            if (result < low || result > high) throw std::runtime_error("Argument outside range");
+            return result;
+        };
+        const int rate = number(argv[2], 8000, 192000), block = number(argv[3], 1, 65536);
+        const int voices = number(argv[4], 0, 16), seconds = number(argv[5], 1, 600), trials = number(argv[6], 1, 30);
+        virion::Patch patch;
+        const std::string name(argv[1]);
+        if (std::find(virion::presets::names.begin(), virion::presets::names.end(), name) != virion::presets::names.end())
+            patch = virion::presets::make(name);
+        else {
+            std::ifstream preset(name); std::string error;
+            if (!virion::loadPreset(preset, patch, &error)) throw std::runtime_error(error);
+        }
+        virion::ArpPatternLibrary arpPatterns; virion::WavetableLibrary wavetables; virion::ClassicWaveLibrary classicWaves;
+        bool haveArp = false, haveWaves = false, haveClassic = false;
+        if (argc >= 8 && std::string(argv[7]) != "-") {
+            std::ifstream library(argv[7]); std::string error;
+            if (!virion::loadArpPatterns(library, arpPatterns, &error)) throw std::runtime_error(error);
+            haveArp = true;
+        }
+        if (argc >= 9 && std::string(argv[8]) != "-") {
+            std::ifstream library(argv[8], std::ios::binary); std::string error;
+            if (!virion::loadWavetables(library, wavetables, &error)) throw std::runtime_error(error);
+            haveWaves = true;
+        }
+        if (argc >= 10 && std::string(argv[9]) != "-") {
+            std::ifstream library(argv[9], std::ios::binary); std::string error;
+            if (!virion::loadClassicWaveforms(library, classicWaves, &error)) throw std::runtime_error(error);
+            haveClassic = true;
+        }
+        std::vector<float> left(static_cast<std::size_t>(block)), right(static_cast<std::size_t>(block));
+        std::cout << "{\"engine\":\"virion\",\"rate\":" << rate << ",\"block\":" << block
+                  << ",\"unison_lanes_per_note\":" << static_cast<int>(patch.unison) << ",\"voices\":" << voices << ",\"audio_seconds\":" << seconds << ",\"trials\":[";
+        for (int trial = 0; trial < trials; ++trial) {
+            virion::Engine engine(static_cast<double>(rate));
+            if (haveArp) engine.setArpPatterns(&arpPatterns);
+            if (haveWaves) engine.setWavetables(&wavetables);
+            if (haveClassic) engine.setClassicWaveforms(&classicWaves);
+            if (!engine.setPatch(patch)) throw std::runtime_error("Required patch resource missing");
+            engine.prepare(static_cast<double>(rate));
+            for (int i = 0; i < voices; ++i) engine.noteOn(48 + i, 100);
+            // One second of sounding warmup outside the measured region.
+            for (int frame = 0; frame < rate;) {
+                const int count = std::min(block, rate - frame);
+                engine.render(left.data(), right.data(), static_cast<std::size_t>(count)); frame += count;
+            }
+            const auto cpuStart = std::clock();
+            const auto wallStart = std::chrono::steady_clock::now();
+            double checksum = 0;
+            for (int frame = 0; frame < rate * seconds;) {
+                const int count = std::min(block, rate * seconds - frame);
+                engine.render(left.data(), right.data(), static_cast<std::size_t>(count));
+                checksum += left[0] + right[static_cast<std::size_t>(count - 1)]; frame += count;
+            }
+            const auto wallEnd = std::chrono::steady_clock::now();
+            const auto cpuEnd = std::clock();
+            const double wall = std::chrono::duration<double>(wallEnd - wallStart).count();
+            const double cpu = static_cast<double>(cpuEnd - cpuStart) / CLOCKS_PER_SEC;
+            double peak = 0.0;
+            for (const auto* channel : {&left, &right})
+                for (const auto value : *channel) peak = std::max(peak, std::abs(static_cast<double>(value)));
+            if (voices && peak < 1e-8) throw std::runtime_error("Silent native benchmark; use a sustaining patch");
+            if (!std::isfinite(checksum)) throw std::runtime_error("Nonfinite benchmark output");
+            if (trial) std::cout << ',';
+            std::cout << "{\"wall_seconds\":" << wall << ",\"cpu_seconds\":" << cpu
+                      << ",\"core_percent\":" << cpu / seconds * 100 << ",\"realtime_load_percent\":"
+                      << wall / seconds * 100 << ",\"active_voices\":" << engine.activeVoices()
+                      << ",\"peak_final_block\":" << peak << ",\"checksum\":" << checksum << '}';
+        }
+        std::cout << "]}\n";
+    } catch (const std::exception& error) { std::cerr << error.what() << '\n'; return 1; }
+}

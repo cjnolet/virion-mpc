@@ -1,0 +1,115 @@
+#include "virion/engine.hpp"
+#include "virion/preset_io.hpp"
+#include "virion/presets.hpp"
+#include <fstream>
+#include <iostream>
+#include <locale>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+namespace {
+void little(std::ostream& out, std::uint32_t value, int bytes) {
+    for (int i = 0; i < bytes; ++i) out.put(static_cast<char>((value >> (i * 8)) & 255U));
+}
+std::size_t integer(const char* text, std::size_t low, std::size_t high) {
+    const std::string value(text);
+    if (value.empty() || value.find_first_not_of("0123456789") != std::string::npos)
+        throw std::runtime_error("Expected unsigned integer");
+    const auto result = std::stoull(value);
+    if (result < low || result > high) throw std::runtime_error("Integer outside supported range");
+    return static_cast<std::size_t>(result);
+}
+}
+int main(int argc, char** argv) {
+    try {
+        if (argc < 6 || argc > 10) throw std::runtime_error(
+            "Usage: render-sequence output.wav factory-name|preset events.tsv rate frames [block-size] [arp-library|-] [wavetable-library|-] [classic-library|-]");
+        const auto rate = integer(argv[4], 8000, 192000);
+        const auto frames = integer(argv[5], 1, 192000 * 600);
+        const auto blockSize = argc >= 7 ? integer(argv[6], 1, 65536) : 256;
+        const std::string name(argv[2]);
+        virion::Patch patch;
+        if (std::find(virion::presets::names.begin(), virion::presets::names.end(), name) != virion::presets::names.end())
+            patch = virion::presets::make(name);
+        else {
+            std::ifstream preset(name); std::string error;
+            if (!virion::loadPreset(preset, patch, &error)) throw std::runtime_error("Preset: " + error);
+        }
+        std::ifstream input(argv[3]);
+        if (!input) throw std::runtime_error("Cannot open events");
+        std::vector<virion::Event> events;
+        std::string line;
+        while (std::getline(input, line)) {
+            if (line.empty() || line[0] == '#') continue;
+            std::istringstream row(line); row.imbue(std::locale::classic());
+            std::string offsetText, kind, extra; int note; double value;
+            if (!(row >> offsetText >> kind >> note >> value) || (row >> extra) || !std::isfinite(value))
+                throw std::runtime_error("Malformed event row");
+            virion::Event event; event.offset = integer(offsetText.c_str(), 0, frames);
+            event.note = note; event.value = value;
+            if (kind == "note_on" || kind == "note_off") {
+                if (note < 0 || note > 127 || value < 0 || value > 127 || std::floor(value) != value)
+                    throw std::runtime_error("Invalid note or velocity");
+                event.type = kind == "note_on" ? virion::EventType::noteOn : virion::EventType::noteOff;
+            } else if (kind == "wheel" || kind == "pressure" || kind == "sustain") {
+                if (value < 0 || value > 1) throw std::runtime_error("Controller outside 0..1");
+                event.type = kind == "wheel" ? virion::EventType::modWheel :
+                    kind == "pressure" ? virion::EventType::aftertouch : virion::EventType::sustain;
+            } else if (kind == "bend") {
+                if (value < -24 || value > 24) throw std::runtime_error("Bend outside -24..24 semitones");
+                event.type = virion::EventType::pitchBend;
+            } else throw std::runtime_error("Unknown event type");
+            if (!events.empty() && event.offset < events.back().offset) throw std::runtime_error("Unsorted events");
+            events.push_back(event);
+        }
+        if (input.bad()) throw std::runtime_error("Event read failed");
+        // Initialize targets to this patch before rendering so setup smoothing does
+        // not depend on arbitrary preroll. No output fade or gain override is applied.
+        virion::ArpPatternLibrary arpPatterns; virion::WavetableLibrary wavetables; virion::ClassicWaveLibrary classicWaves;
+        virion::Engine engine(static_cast<double>(rate));
+        if (argc >= 8 && std::string(argv[7]) != "-") {
+            std::ifstream library(argv[7]); std::string error;
+            if (!virion::loadArpPatterns(library, arpPatterns, &error) || !engine.setArpPatterns(&arpPatterns))
+                throw std::runtime_error("Arp library: " + error);
+        }
+        if (argc >= 9 && std::string(argv[8]) != "-") {
+            std::ifstream library(argv[8], std::ios::binary); std::string error;
+            if (!virion::loadWavetables(library, wavetables, &error) || !engine.setWavetables(&wavetables))
+                throw std::runtime_error("Wavetable library: " + error);
+        }
+        if (argc >= 10 && std::string(argv[9]) != "-") {
+            std::ifstream library(argv[9], std::ios::binary); std::string error;
+            if (!virion::loadClassicWaveforms(library, classicWaves, &error) || !engine.setClassicWaveforms(&classicWaves))
+                throw std::runtime_error("Classic library: " + error);
+        }
+        if (!engine.setPatch(patch)) throw std::runtime_error("Required arp/wavetable data is missing or invalid");
+        engine.prepare(static_cast<double>(rate));
+        std::vector<float> left(blockSize), right(blockSize);
+        const auto dataBytes = static_cast<std::uint32_t>(frames * 6);
+        std::ofstream out(argv[1], std::ios::binary | std::ios::trunc);
+        if (!out) throw std::runtime_error("Cannot create WAV");
+        out.write("RIFF", 4); little(out, 36 + dataBytes, 4); out.write("WAVEfmt ", 8);
+        little(out, 16, 4); little(out, 1, 2); little(out, 2, 2); little(out, static_cast<std::uint32_t>(rate), 4);
+        little(out, static_cast<std::uint32_t>(rate * 6), 4); little(out, 6, 2); little(out, 24, 2);
+        out.write("data", 4); little(out, dataBytes, 4);
+        std::size_t next = 0;
+        for (std::size_t position = 0; position < frames;) {
+            const auto count = std::min(blockSize, frames - position);
+            std::vector<virion::Event> blockEvents;
+            while (next < events.size() && events[next].offset <= position + count) {
+                auto event = events[next++]; event.offset -= position; blockEvents.push_back(event);
+            }
+            if (!engine.renderEvents(left.data(), right.data(), count, blockEvents.data(), blockEvents.size()))
+                throw std::runtime_error("Invalid event block");
+            for (std::size_t i = 0; i < count; ++i) for (const float sample : {left[i], right[i]}) {
+                if (!std::isfinite(sample)) throw std::runtime_error("Nonfinite engine output");
+                little(out, static_cast<std::uint32_t>(static_cast<std::int32_t>(std::lrint(sample * 8388607.0))), 3);
+            }
+            position += count;
+        }
+        out.close(); if (!out) throw std::runtime_error("WAV write failed");
+        std::cout << "Rendered " << frames << " frames at " << rate << " Hz\n";
+    } catch (const std::exception& error) { std::cerr << error.what() << '\n'; return 1; }
+}

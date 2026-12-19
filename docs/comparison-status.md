@@ -1,0 +1,170 @@
+# TI2 comparison checkpoint
+
+The current branch extends `codex/native-engine-prototype`; `main` contained only
+the progress README when cloned. This is a comparison-development checkpoint,
+not completion of the Virus TI2 feature set.
+
+Implemented in this checkpoint:
+
+- Triangle oscillator with polynomial slope correction, harmonic/DC/range checks,
+  and native preset support preserving existing oscillator enum values.
+- Sample-offset sequence renderer with strict event validation, configurable
+  sample rate/buffer size, and unnormalized stereo 24-bit PCM exports.
+- Twelve shared MIDI/native fixtures and manifests for oscillator, filter-envelope,
+  velocity and controller probes.
+- PCM difference reports with explicit alignment, gain and spectral/envelope
+  metrics; identity, attenuation, inversion, latency and malformed-audio tests.
+- Ostirus offline host adapter with explicit parameter mappings, macOS message
+  servicing, nonfinite/silent-output rejection and parameter provenance.
+- Native and Ostirus repeated CPU benchmarks with startup/warmup/file I/O excluded.
+  Host overhead and unequal feature coverage are identified in reports.
+
+Validation on 2026-12-18:
+
+- Native engine, feature, preset and triangle tests pass.
+- Native tests also pass with AddressSanitizer and UndefinedBehaviorSanitizer.
+- Five Python comparison tests pass, including identical exported samples at
+  buffer sizes 1/64/257/8192 and matching native/MIDI event times.
+- The user-supplied `Access-Virus-Ti.zip` passes firmware verification: all 130
+  formula-generated lookup entries match; three model command streams parse;
+  six malformed inputs are rejected. This is not an audio equivalence test.
+- Official Ostirus 2.2.30 test console produces non-silent TI2 audio with the
+  supplied firmware. The offline VST3 path initially returned silence and is
+  not used as evidence of CPU savings.
+
+## Initial native CPU baseline (before oscillator/arp/wavetable expansion)
+
+Apple Silicon arm64, macOS, optimized C++17 build. Stereo 48 kHz, single saw per
+voice, filters bypassed, effects dry, gain 0.12, sustain 1. Five trials per cell;
+each trial renders ten seconds after one second of sounding warmup. Pitches are
+consecutive MIDI notes beginning at 48, velocity 100. Values below are median
+process CPU time / audio duration, as percent of one core; 100% is one full core.
+
+| Notes | 64 frames | 256 frames | 1024 frames |
+| --- | ---: | ---: | ---: |
+| 0 | 0.567% | 0.564% | 0.563% |
+| 1 | 0.701% | 0.703% | 0.703% |
+| 8 | 1.707% | 1.698% | 1.702% |
+| 16 | 2.896% | 2.905% | 2.894% |
+
+Full trials and binary provenance are local in
+`build/comparison/native-cpu-matrix.json`. These are average offline CPU costs,
+not peak callback timings or MPC results. A calibrated matching native patch
+is required before claiming a sound-matched reduction. CPU differences at the current
+unequal feature sets do not establish lower CPU at the same sound.
+
+## Still required for TI2 compatibility
+
+Reference parameter/time/gain calibration and repeatable matching-patch audio
+comparisons are unfinished. Firmware-compatible filter coefficients, nonlinear
+behavior, scaling/rounding/saturation and envelope curves are not implemented.
+HyperSaw, grain/formant/Wave PWM oscillator transformations, vocoder, complete
+modulation and effects parity, multitimbral operation, and accurate Virus-to-native
+parameter conversion remain development work. Native FM/sync/unison and a wavetable
+player now exist, but their TI transfer functions remain unverified. Native effects are original
+algorithms, not verified TI models. MPC/VST3 adapters and target hardware
+measurements are also outstanding.
+
+See [comparison instructions](../comparison/README.md) for reproduction.
+
+## Initial sounding Ostirus CPU result using the requested EDM bank
+
+`Virus_TI_EDM_Soundbank_2015.zip` contains two banks of 128 patches. All 256
+TI single dumps pass framing, name and both checksum checks. The original MIDI
+banks are included as requested; extracted edit-buffer SysEx stays local. The catalog records
+unsupported synthesis modes rather than substituting other sounds.
+
+A renderer linked directly to the Ostirus 2.2.30 TI2 core successfully loads
+these patches. This avoids the failing plugin hosts: VST3 returned silence;
+the approved out-of-sandbox Audio Unit run crashed during initialization.
+The direct core runs with offline processing enabled and the original patch
+settings. It excludes plugin GUI/host/resampler overhead.
+
+At 48 kHz and 256 frames, five three-second trials with eight held notes
+(MIDI 48–55, velocity 100) gave:
+
+| Current implementation/workload | Median CPU, one core | Trial range |
+| --- | ---: | ---: |
+| Virion single-saw baseline, bypassed filters, dry effects | 1.706% | 1.696–1.716% |
+| Ostirus TI2 core, EDM bank 1 patch 008, “Elevate” | 45.045% | 44.568–45.346% |
+
+The observed ratio is 26.40× (96.21% less CPU for the current Virion baseline).
+**These are different patches and synthesis/effect paths. This is not evidence
+of lower CPU at matching sound or complete TI2 feature parity.** A native Virus
+preset decoder and calibrated implementations are still missing, so the EDM
+patch has not been rendered faithfully in Virion. No matched-patch CPU claim or
+MPC extrapolation is supported. Full measurements and this limitation are saved
+in `build/comparison/cpu-comparison.json`.
+
+The source renderer pins Gearmulator commit
+`451e71abb1bd4c7edb35d7fc7d514456270c7218`, DSP core
+`8b731966f9792789adc39fe180a8cf68508f816a`, and its pinned AsmJit dependency.
+Startup, preset load, one second of sounding warmup and file I/O are excluded
+from timed regions. Each reference trial constructs a fresh device; all engine
+threads contribute to process CPU. The native/reference build options are
+-O2/-O3 respectively, with NDEBUG for the reference. This is observed separation
+of trial ranges, not a statistical significance test.
+
+## Latest native development checkpoint
+
+The two requested EDM banks are committed as default-library assets, with all
+256 names/program numbers indexed. The native C++ SMF/SysEx reader validates all
+256 presets, including both legacy/extended checksums, split SysEx and running
+status. The original MIDI bytes are retained. Preset catalog entries remain
+`pending_validation`; parsing is not equivalent to correct native playback.
+
+Added native oscillator 3, independent transposition, ring modulation,
+linear/exponential FM, fractional hard sync and eight stereo unison lanes per
+note, retaining 16 note slots. There are now 32 modulation routes, including
+wavetable position and classic-shape destinations. Functional audio tests cover
+third-oscillator tuning, ring/FM sidebands, sync locking, coherent/stereo unison,
+voice lifecycle and legacy preset loading. Native settings now serialize as
+version 2; version 1 remains readable.
+
+The original native arp compiles all 63 factory patterns extracted locally from
+the user's firmware and the patch-defined 32-step user pattern. It implements
+all six note-order modes, hold, octave range, 18 clock values, swing, note length,
+velocity/rest fields and the TI2 growing lead with delayed event emission.
+Optional reference-scheduler checks pass **105 scenarios for bank 1 and 116 for
+bank 2**, with note/velocity counts matching and event times within one sample.
+These include every factory pattern/clock and dynamic key/hold cases. This
+compares with Ostirus's established C++ TI scheduler, not a new direct proof
+against every DSP firmware instruction. Arp>Matrix's transfer function, dynamic
+host PPQ/seek handling and further controller cases remain unverified.
+
+The sampled archive has been analyzed and converted to local resources. All
+100 TI slots (99 sampled tables plus analytic sine) and all 64 classic slots
+load in C++; the TI resource contains 1,011 frames including sine. Harmonic-limited
+levels are prepared outside rendering. HarmncSweep and a classic sampled wave
+have been rendered natively. Source captures and derived resources stay local
+under the archive's personal-use terms. See [the findings](research/sampled-wavetables.md).
+
+Eight native C++ test executables pass, including ASan/UBSan runs. Eleven Python
+tests pass. Zero-allocation tests include native wavetable rendering and the
+expanded unison/FM/sync/arp path. The older CPU numbers above describe an earlier
+prototype and must not be treated as measurements of every added feature.
+
+### Current native wavetable CPU probes
+
+Rebuilt native benchmark, Apple Silicon arm64, 48 kHz/256 frames, eight held
+notes (MIDI 48–55, velocity 100), five three-second trials after one second of
+sounding warmup. Filters are bypassed and effects dry. Resource loading and
+harmonic-limit preparation occur before timing. CPU is process CPU time divided
+by rendered duration, expressed as percent of one core.
+
+| Native workload | Median CPU | Trial range |
+| --- | ---: | ---: |
+| Single saw, one lane per note | 1.631% | 1.593–1.810% |
+| Sampled TI table 1, position 0.5, one lane per note | 2.067% | 2.056–2.090% |
+| Same sampled table, eight unison lanes per note | 10.586% | 10.503–10.761% |
+
+Full trials, commands and binary/preset hashes are saved locally in
+`build/comparison/current-native-wave-cpu.json`. These measure the expanded native
+engine, but still do not represent matched TI2 patches. The earlier Ostirus
+numbers cannot establish a matching-sound CPU advantage for these workloads.
+
+**The request for proper native playback of the entire bank is not complete.**
+The missing parameter conversion, TI-specific oscillator transformations and
+filter/envelope/effect equivalence prevent that claim. No firmware backend is
+used by the native engine. The direct TI2 core is confined to optional reference
+tools. Matching-sound CPU savings and MPC performance remain unverified.
