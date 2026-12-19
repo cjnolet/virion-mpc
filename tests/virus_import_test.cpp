@@ -1,0 +1,108 @@
+#include "virion/engine.hpp"
+#include "virion/preset_io.hpp"
+#include "virion/virus_import.hpp"
+#include <cstdlib>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+
+namespace {
+void check(bool value,const char* message) {
+    if(!value) { std::cerr << "FAIL: " << message << '\n';std::exit(1); }
+}
+virion::VirusSingle source() {
+    virion::VirusSingle patch;
+    patch.parameters[17]=patch.parameters[22]=64;
+    patch.parameters[20]=patch.parameters[25]=patch.parameters[93]=64;
+    patch.parameters[130]=1;patch.parameters[133]=64;
+    patch.parameters[145]=4;patch.parameters[144]=57;patch.parameters[383]=31;
+    return patch;
+}
+}
+int main() {
+    using namespace virion;
+    auto raw=source();raw.parameters[286]=2;raw.parameters[19]=99;raw.parameters[17]=100;
+    raw.parameters[300]=127;raw.parameters[291]=2;raw.parameters[24]=58;raw.parameters[320]=0;
+    auto imported=importVirusSingle(raw);
+    check(imported.patch.oscillator1==Waveform::wavetable && imported.patch.oscillator2==Waveform::wavetable,"both TI wavetable modes mapped");
+    check(imported.patch.wavetableIds[0]==99 && imported.patch.wavetableIds[1]==58 && imported.patch.wavetablePositions[0]==100.0/127,
+        "independent table identity and position preserved");
+    check(imported.patch.wavetableInterpolation[0] && !imported.patch.wavetableInterpolation[1],"independent interpolation choices mapped");
+    raw=source();raw.parameters[17]=20;raw.parameters[19]=63;
+    imported=importVirusSingle(raw);
+    check(imported.patch.oscillator1==Waveform::classic && imported.patch.classicWaveIds[0]==63 &&
+        imported.patch.classicShapes[0]==20.0/127,"classic spectral wave and continuous morph retained");
+    for(unsigned shape=0;shape<2;++shape) {
+        raw.parameters[35]=static_cast<std::uint8_t>(shape);
+        check(importVirusSingle(raw).patch.subWaveform==(shape?SubWaveform::triangle:SubWaveform::square),"Virus sub shapes mapped");
+    }
+    // Independent anchors from separate reference renders, not the swept table.
+    // Compare output amplitude with the hardware velocity sensitivity disabled.
+    for(const auto anchor: {std::pair<unsigned,double>{32,.009717}, {64,.046467}, {100,.132075}, {127,.288741}}) {
+        auto probe=source();probe.parameters[17]=probe.parameters[22]=0;
+        for(unsigned offset:{10u,46u,47u,48u,74u,75u,76u,88u,89u,90u})probe.parameters[offset]=64;
+        probe.parameters[40]=probe.parameters[41]=127;probe.parameters[53]=2;probe.parameters[61]=127;
+        probe.parameters[188]=64;probe.parameters[91]=static_cast<std::uint8_t>(anchor.first);
+        const auto converted=importVirusSingle(probe);
+        check(converted.patch.amplitudeVelocityAmount==0,"center amp-velocity depth disables velocity loudness response");
+        double first=0;
+        for(int velocity:{64,100,127}) {
+            Engine synth;check(synth.setPatch(converted.patch),"calibration probe loads");synth.prepare(48000);synth.noteOn(69,velocity);
+            std::vector<float> left(48000),right(48000);synth.render(left.data(),right.data(),left.size());
+            double real=0,imaginary=0;
+            for(unsigned i=24000;i<48000;++i) {
+                real+=left[i]*std::cos(2*pi*440*i/48000);imaginary+=left[i]*std::sin(2*pi*440*i/48000);
+            }
+            const double peak=2*std::hypot(real,imaginary)/24000;
+            check(std::abs(peak/anchor.second-1)<.005,"native neutral-sine output agrees with independent TI2 volume probes within 0.5 percent");
+            if(velocity==64)first=peak;else check(peak==first,"disabled amp-velocity gives identical levels across velocities");
+        }
+    }
+    raw=source();raw.parameters[129]=3;raw.parameters[143]=0;raw.parameters[130]=0;
+    raw.parameters[131]=3;raw.parameters[132]=1;raw.parameters[133]=37;raw.parameters[134]=61;
+    raw.parameters[145]=17;raw.parameters[144]=80;raw.parameters[383]=15;
+    for(unsigned i=0;i<32;++i) {
+        raw.parameters[384+3*i]=static_cast<std::uint8_t>(i+16);
+        raw.parameters[385+3*i]=static_cast<std::uint8_t>(i+70);
+        raw.parameters[386+3*i]=static_cast<std::uint8_t>(i%2);
+    }
+    imported=importVirusSingle(raw);const auto& arp=imported.patch.arpeggiator;
+    check(arp.mode==ArpMode::upDown && arp.pattern==0 && arp.octaves==4 && arp.hold,"stored arp mode uses B:1");
+    check(arp.clock==17 && arp.noteLength==37 && arp.swing==61 && arp.tempo==143 && !arp.tempoSync && arp.userLength==16,"arp timing mapped");
+    for(unsigned i=0;i<32;++i) check(arp.steps[i].length==i+16 && arp.steps[i].velocity==i+70 && arp.steps[i].enabled==(i%2!=0),"user steps retained");
+    raw=source();raw.parameters[504]=7;raw.parameters[505]=64;raw.parameters[506]=127;raw.parameters[28]=1;raw.parameters[50]=83;
+    imported=importVirusSingle(raw);
+    check(imported.patch.unison==UnisonCount::eight && imported.patch.unisonStereoSpread==1 &&
+        imported.patch.oscillatorSync && imported.patch.ringModLevel==83.0/127,"unison/sync/ring activate native paths");
+    for(unsigned mode=1;mode<=67;++mode) {
+        raw.parameters[169]=static_cast<std::uint8_t>(mode);raw.parameters[170]=90;raw.parameters[171]=76;raw.parameters[172]=32;
+        imported=importVirusSingle(raw);
+        check(imported.patch.oscillator3Level==90.0/127 && imported.patch.oscillator3Semitones==12,"third oscillator level/tuning mapped");
+        if(mode>=6) check(imported.patch.oscillator3==Waveform::classic && imported.patch.classicWaveIds[2]==mode-4,"third spectral-wave identities mapped");
+    }
+    // Mathematical placeholder resources exercise plumbing, not sound parity.
+    WavetableLibrary waves;ClassicWaveLibrary classic;ArpPatternLibrary patterns;
+    std::vector<float> sine(64);
+    for(unsigned i=0;i<64;++i) sine[i]=static_cast<float>(std::sin(2*pi*i/64));
+    for(auto& table:waves.tables) check(table.prepare({sine}),"synthetic wavetable prepares");
+    for(auto& table:classic.tables) check(table.prepare({sine}),"synthetic classic wave prepares");
+    for(unsigned i=1;i<64;++i) patterns.patterns[i].push_back({32768,65536,100});
+    Engine engine;engine.setWavetables(&waves);engine.setClassicWaveforms(&classic);engine.setArpPatterns(&patterns);
+    unsigned count=0;std::array<float,512> left{},right{};
+    for(const auto* path: {"presets/ti-edm/EDM-Soundbank-1.mid","presets/ti-edm/EDM-Soundbank-2.mid"}) {
+        std::ifstream input(path,std::ios::binary);VirusBank bank;
+        check(loadVirusBank(input,bank),"default bank parses for import integration");
+        for(const auto& patch:bank.patches) {
+            const auto converted=importVirusSingle(patch);
+            check(converted.source.parameters==patch.parameters,"source parameters retained unchanged");
+            std::ostringstream document;check(savePreset(document,converted.patch),"imported patch serializes");
+            std::istringstream serialized(document.str());Patch loaded;check(loadPreset(serialized,loaded),"imported patch reloads");
+            engine.panic();check(engine.setPatch(loaded),"all 256 imported patches bind resources");
+            engine.prepare(48000);engine.setTempo(converted.tempo);engine.noteOn(60,100);engine.render(left.data(),right.data(),left.size());
+            for(unsigned i=0;i<left.size();++i) check(std::isfinite(left[i])&&std::isfinite(right[i]),"imported bank patch renders finite audio");
+            ++count;
+        }
+    }
+    check(count==256,"all default patches covered");
+    std::cout << "PASS: TI wave/arp/unison/sync/ring/third/sub mappings and all 256 native imports; sound parity not established\n";
+}

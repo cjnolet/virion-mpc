@@ -1,6 +1,7 @@
 #include "virion/engine.hpp"
 #include "virion/preset_io.hpp"
 #include "virion/presets.hpp"
+#include "patch_files.hpp"
 #include <chrono>
 #include <ctime>
 #include <fstream>
@@ -10,8 +11,8 @@
 #include <vector>
 
 int main(int argc, char** argv) {
-    if (argc < 7 || argc > 10) {
-        std::cerr << "Usage: benchmark factory-name|preset rate block voices seconds trials [arp-library|-] [wavetable-library|-] [classic-library|-]\n"; return 1;
+    if (argc < 7 || argc > 11) {
+        std::cerr << "Usage: benchmark factory-name|preset|bank rate block voices seconds trials [arp-library|-] [wavetable-library|-] [classic-library|-] [patch-index]\n"; return 1;
     }
     try {
         const auto number = [](const char* value, int low, int high) {
@@ -25,12 +26,16 @@ int main(int argc, char** argv) {
         const int rate = number(argv[2], 8000, 192000), block = number(argv[3], 1, 65536);
         const int voices = number(argv[4], 0, 16), seconds = number(argv[5], 1, 600), trials = number(argv[6], 1, 30);
         virion::Patch patch;
+        double tempo=120;
+        const auto selected = argc>=11 ? static_cast<std::size_t>(number(argv[10],0,4095)) : 0;
         const std::string name(argv[1]);
-        if (std::find(virion::presets::names.begin(), virion::presets::names.end(), name) != virion::presets::names.end())
+        if (std::find(virion::presets::names.begin(), virion::presets::names.end(), name) != virion::presets::names.end()) {
+            if(selected) throw std::runtime_error("Factory preset index must be zero");
             patch = virion::presets::make(name);
-        else {
-            std::ifstream preset(name); std::string error;
-            if (!virion::loadPreset(preset, patch, &error)) throw std::runtime_error(error);
+        } else {
+            std::string error;std::vector<std::string> warnings;
+            if(!cli::patch(name,selected,patch,tempo,warnings,error)) throw std::runtime_error(error);
+            for(const auto& warning:warnings) std::cerr << "Import: " << warning << '\n';
         }
         virion::ArpPatternLibrary arpPatterns; virion::WavetableLibrary wavetables; virion::ClassicWaveLibrary classicWaves;
         bool haveArp = false, haveWaves = false, haveClassic = false;
@@ -58,6 +63,7 @@ int main(int argc, char** argv) {
             if (haveWaves) engine.setWavetables(&wavetables);
             if (haveClassic) engine.setClassicWaveforms(&classicWaves);
             if (!engine.setPatch(patch)) throw std::runtime_error("Required patch resource missing");
+            engine.setTempo(tempo);
             engine.prepare(static_cast<double>(rate));
             for (int i = 0; i < voices; ++i) engine.noteOn(48 + i, 100);
             // One second of sounding warmup outside the measured region.

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Catalog a local TI MIDI/SysEx bank and stage edit-buffer dumps for references.
 
-This validates framing and both checksums. It does not translate Virus patches
-into native Virion presets or claim parameter/sound compatibility.
+This validates framing and both checksums. Translation lives in the native
+importer; feature flags here track unvalidated TI equivalence, not whether an
+approximate native implementation exists.
 """
 import argparse
 from collections import Counter
@@ -59,7 +60,8 @@ def features(payload):
     return {'oscillator_models': [MODE_NAMES[m] if m < 8 else f'unknown_{m}' for m in modes],
             'unison_raw': payload[384+120], 'arp_mode_raw': payload[129],
             'unsupported_engine_features': unsupported,
-            'native_mapping_status': 'not_available_parameter_and_effect_calibration_required'}
+            'feature_classification_scope': 'TI equivalence unvalidated; approximate native implementations may exist',
+            'native_mapping_status': 'partial_native_mapping_sound_matching_unvalidated'}
 
 
 def messages(name, raw):

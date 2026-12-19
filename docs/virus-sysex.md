@@ -5,9 +5,10 @@ and Standard MIDI Files (`.mid`). It preserves every original parameter for
 lossless SysEx export and translates a documented subset to the native engine.
 
 **File compatibility is not sound compatibility.** Translated playback uses
-approximate Virion DSP and scales. HyperSaw, wavetables, grain/formant modes,
-unison, FM, hard sync and ring modulation are not synthesized. Unsupported modes
-and routes produce warnings. Real hardware sound matching remains unverified.
+approximate Virion DSP and scales. The importer connects classic morphs, sampled
+wavetables, unison, hard sync, ring modulation, oscillator 3 and the native arp.
+HyperSaw, Wave PWM, grain/formant and Virus FM-source behavior remain unsupported.
+Unsupported modes and routes produce warnings. Sound equivalence remains unverified.
 
 ## Usage
 
@@ -67,18 +68,19 @@ These are noncryptographic MIDI error checks.
 
 | Section | Native controls |
 | --- | --- |
-| Oscillators | Basic classic waveform anchors, mix, independent pitch/width, detune, sub/noise |
+| Oscillators | Classic spectral morphs, sampled TI wavetables, mix, independent pitch/width, oscillator 3, detune, square/triangle sub/noise, sync/ring, unison |
 | Filters | Cutoff/link, resonance, serial 4/6 and parallel, balance, modes, envelope/keyfollow depths |
 | Envelopes | Amplitude/filter ADSR and TI envelopes 3/4 |
 | LFOs | Two basic LFOs, rates/clocks, selected pitch/width/cutoff/pan depths |
 | Matrix | Six TI slots and extra destinations inspected; supported routes fill available native slots |
 | Effects | Approximate chorus, delay/sync/feedback, distortion and TI reverb controls |
-| Common | Name, device/bank/program, transpose, pan, volume and tempo |
+| Common | Name, device/bank/program, transpose, pan, calibrated patch volume, amp-velocity sensitivity and tempo |
+| Arpeggiator | Stored mode, pattern, octave/hold/clock/tempo/length/swing and 32 user steps |
 
 Supported matrix sources are wheel, pressure, amp/filter envelopes, bipolar LFO
 1/2, note-on velocity, key and envelopes 3/4. Destinations are amplitude, pan,
 common transpose, oscillator mix and cutoff 1/2. Dedicated filter/key/LFO routes
-use the eight native slots first; unsupported/overflow routes warn.
+use the 32 native slots first; unsupported/overflow routes warn.
 
 Every report states that playback is approximate and counts unmapped bytes.
 This count includes reserved/inactive bytes and is not a missing-feature count.
@@ -91,19 +93,30 @@ cents, width `0.5+0.45*v/127` and LFO rate `0.01*4000^(v/127)` Hz. Linked cutoff
 uses cutoff 1 times `2^((v-64)/12)`. These are musical design choices, not recovered
 Virus transfer functions. FX sends become linear wet/dry fractions.
 
-Classic morphs use the nearest basic waveform. Unsupported oscillator modes use
-a saw fallback and warn. The sine sub differs from the Virus square/triangle sub.
+Classic morphs retain their selected spectral wave. Sampled resources for spectral
+waves 3–64 and TI tables must be supplied locally; they are not bundled. Wavetable
+index/interpolation, unison distribution, slave-oscillator coupling and sync
+transfer functions remain uncalibrated. Unsupported oscillator modes use a saw
+fallback and warn. The importer selects native square/triangle sub shapes.
 Analog modes, sustain slopes, serial crossfeed, keyfollow anchors, poly LFO phase,
 and effect algorithms are not reproduced. Split routing becomes parallel with a
 warning. Engine ranges still clamp the translated controls.
+
+Patch-volume settings use the [measured TI2 sine-output curve](research/ti2-volume-calibration.json).
+This replaces the previous linear gain approximation. Amp velocity raw 64 is
+disabled as observed in the reference; nonzero depths use a native linear curve.
+These changes do not establish full envelope/gain/filter equivalence.
 
 ## Verification and provenance
 
 Synthetic test vectors cover independent fixed checksums, all truncated lengths,
 corruption of both checksums, high bits, banks, MIDI fragments, exact round trips,
 translation reports and rendering. CLI tests compare direct MIDI import against
-native conversion and verify source overwrite guards. No commercial presets or
-firmware are bundled; validation with real hardware exports remains pending.
+native conversion and verify source overwrite guards. The explicitly selected
+TI EDM MIDI banks are bundled; firmware and sampled waves remain local.
+All 256 patches have native import/resource-binding/serialization integration
+checks. [Twelve calibrated reference comparisons](research/edm-native-comparison.json)
+still show substantial sound differences. Full sound validation remains pending.
 
 Protocol facts and parameter encodings were checked against primary sources at
 gearmulator revision `f309d6754e9243e902181c74dc773a139732995c`:

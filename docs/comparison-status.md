@@ -1,5 +1,69 @@
 # TI2 comparison checkpoint
 
+## Native EDM mapping and calibrated reference update
+
+**Full EDM sound matching is unfinished.** All 256 default patches now pass
+native import/resource-binding/serialization integration checks, but this does
+not validate their sound. Twelve complete native renders have been measured
+against the same SysEx patches and MIDI events in the TI2 reference.
+
+The reference adapter previously configured the DSP clock without notifying the
+firmware of its sample rate. At 48 kHz, a 440 Hz note then sounded around 478.9 Hz.
+The adapter now calls `setSamplerate` explicitly after boot. Authored sine probes
+at 44.1/48 kHz check tuning within one cent before bank rendering. **Earlier
+48 kHz reference audio and reference CPU comparisons below are superseded.**
+They must not be used for DSP calibration or CPU conclusions.
+
+The importer now connects classic spectral morphs, sampled wavetable identities
+and positions, oscillator 3, unison count/spread, sync, ring modulation and the
+stored arpeggiator controls, including all 32 user steps. The stored arp mode is
+at parameter 129, rather than its live-control alias at 143. Missing local wave
+or factory-pattern resources fail patch loading rather than silently replacing
+that resource. Unsupported HyperSaw, Wave PWM, grain/formant modes still produce
+explicit saw-fallback warnings; they are not sound-compatible implementations.
+
+Square and triangle sub-oscillators now replace the imported sine approximation.
+Amplitude velocity amount is respected: 209 of the 256 EDM presets use raw 64,
+which disables velocity-based loudness. Nonzero sensitivity remains a native
+linear approximation. All 128 patch-volume settings were measured with an
+authored neutral sine probe, and the importer now uses that measured curve.
+Four independent volume anchors agree within 0.5% output amplitude across three
+velocities with sensitivity disabled. This narrow calibration is not proof of
+gain/filter/effect parity for arbitrary sounds.
+
+Calibrated six-second chord/release comparisons, at 48 kHz/256 frames without
+gain or time fitting, still show spectral-magnitude errors from **5.35 to
+41.89 dB** across the twelve selected patches. “ES Clasynt” has a −0.22 dB level
+difference and 5.35 dB spectral error; “BsDo3Notes” is −26.72 dB and 33.42 dB.
+All presets retain `pending_validation` status. Remaining work includes
+HyperSaw/grain/formant/Wave PWM, FM-source behavior, complete modulation/LFO
+coverage, TI filters/nonlinearities, envelope slopes, main oscillator gain,
+mono/portamento and effects calibration. Twelve patches have measured sound
+comparisons; all 256 have import integration checks, not reference sound tests.
+
+New same-source-patch CPU probes, eight held notes, five three-second trials,
+exclude startup, resource preparation and one second of sounding warmup:
+
+| Patch | Native median, one core | TI2 reference median, one core |
+| --- | ---: | ---: |
+| Bank 1 / 000, Cut KS | 6.159% | 46.542% |
+| Bank 2 / 000, ES Clasynt | 2.239% | 45.771% |
+
+The native DSP remains audibly and measurably different. These figures do not
+establish a CPU reduction at equal sound, a significance test or MPC performance.
+
+Recorded numeric evidence (no firmware or sample audio):
+
+- [Native/reference audio metrics](research/edm-native-comparison.json).
+- [CPU trials and binary/source hashes](research/edm-cpu-comparison.json).
+- [Volume calibration and tuning checks](research/ti2-volume-calibration.json).
+
+Ten C++ test executables, CLI checks and thirteen Python tests pass. The new
+integration test binds mathematical placeholder resources for all 256 patches;
+the listening comparisons use the actual local sampled wave libraries.
+
+## Earlier development checkpoints (historical)
+
 The current branch extends `codex/native-engine-prototype`; `main` contained only
 the progress README when cloned. This is a comparison-development checkpoint,
 not completion of the Virus TI2 feature set.

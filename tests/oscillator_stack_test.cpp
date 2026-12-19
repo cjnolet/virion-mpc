@@ -41,6 +41,12 @@ int main() {
     patch=base();patch.oscillator12Level=0;patch.oscillator3Level=1;patch.oscillator3Semitones=12;
     auto audio=render(patch);
     check(magnitude(audio.left,880)>.19&&magnitude(audio.left,440)<1e-5,"Third oscillator independent pitch and isolation");
+    auto sub=base();sub.oscillator12Level=0;sub.subLevel=1;
+    sub.subWaveform=virion::SubWaveform::sine;const auto sineSub=render(sub);
+    sub.subWaveform=virion::SubWaveform::square;const auto squareSub=render(sub);
+    sub.subWaveform=virion::SubWaveform::triangle;const auto triangleSub=render(sub);
+    check(magnitude(sineSub.left,220)>.19&&magnitude(sineSub.left,660)<1e-5,"legacy sine sub remains one octave below oscillator 1");
+    check(magnitude(squareSub.left,660)>.08&&magnitude(triangleSub.left,660)>.015,"square and triangle sub retain odd harmonics");
     patch.oscillator3Level=0;patch.ringModLevel=1;patch.oscillator2Semitones=-12;
     audio=render(patch);
     check(magnitude(audio.left,220)>.09&&magnitude(audio.left,660)>.09,"Ring modulation difference and sum tones");

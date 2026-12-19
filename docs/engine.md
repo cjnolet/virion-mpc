@@ -57,6 +57,8 @@ after the last voice releases. `panic()` clears voices and all effect buffers.
 | Detune | −100 to +100 cents | Offsets oscillator 2 and produces beating. |
 | Pulse width 1/2 | 0.05–0.95 | Changes pulse harmonics; width is limited further near Nyquist and its analytic DC offset is removed. |
 | Sub/noise level | 0–1 each | Adds bass weight or noise. The mix is divided by `1 + subLevel + noiseLevel` for headroom. |
+| Sub waveform | Sine, square, triangle | Older native presets default to sine; Virus import selects the stored square/triangle shape. |
+| Amp velocity amount | −1 to +1 | Zero disables velocity-based amplitude. Native presets default to +1; nonzero TI depth laws remain uncalibrated. |
 | Pan | −1 to +1 | Equal-power law with unity gain per channel at center; extremes reach √2 in one channel. |
 | Gain | 0–1 | Scales the voice sum before effects. The final output clamps to ±1. |
 
@@ -247,3 +249,9 @@ Version 1 native patches remain readable with advanced features disabled.
 Version 2 files preserve the new settings and 32 modulation slots; older builds
 reject that version. Classic/wavetable resource readers and preset bank I/O
 allocate and must not run in an audio callback.
+
+Later version 2 files also store `subWaveform` and `amplitudeVelocityAmount`.
+Earlier files may omit them and retain sine/linear-velocity defaults. Virus
+imports map amp-velocity raw 64 to zero sensitivity. Neutral sine volume anchors
+are checked against the recorded TI2 response; complete patch sound remains
+unverified. See [current comparison evidence](comparison-status.md).

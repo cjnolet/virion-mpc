@@ -8,6 +8,7 @@ import wave
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PRESET = ROOT / "build/preset-tool"
 RENDER = ROOT / "build/render-demo"
+SEQUENCE = ROOT / "build/render-sequence"
 
 
 def run(*args, success=True):
@@ -64,6 +65,15 @@ def main():
         run(RENDER, work / "invalid.wav", syx, "-1", success=False)
         run(RENDER, work / "invalid.wav", syx, 9999, success=False)
         assert not (work / "invalid.wav").exists()
+        events=work/'events.tsv';events.write_text('0 note_on 69 100\n16000 note_off 69 0\n')
+        sequence_direct=work/'sequence-direct.wav';sequence_native=work/'sequence-native.wav'
+        run(SEQUENCE,sequence_direct,midi,events,48000,24000,256,'-','-','-',0)
+        run(SEQUENCE,sequence_native,native,events,48000,24000,256)
+        assert sequence_direct.read_bytes()==sequence_native.read_bytes()
+        run(SEQUENCE,events,native,events,48000,24000,256,success=False)
+        assert events.read_text().startswith('0 note_on')
+        run(SEQUENCE,syx,syx,events,48000,24000,256,success=False)
+        assert syx.read_bytes()==message
         damaged = bytearray(message)
         damaged[265] ^= 1
         syx.write_bytes(damaged)

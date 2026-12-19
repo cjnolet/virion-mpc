@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 
 from compare import read_wav, stats
+from calibrate_reference import calibrate
 
 
 def selection(patches, count):
@@ -35,16 +36,19 @@ def main():
     if not 1<=args.count<=len(manifest['patches']):parser.error('Count outside bank size')
     patches=selection(manifest['patches'],args.count)
     args.output.mkdir(parents=True,exist_ok=True)
+    calibration=calibrate(args.renderer,args.firmware,args.output/'calibration')
     events=args.output/'edm-probe.tsv'
     events.write_text(''.join(f'{f} {k} {n} {v}\n' for f,k,n,v in [
         (24000,'note_on',48,100),(24000,'note_on',55,100),(24000,'note_on',60,100),
         (168000,'note_off',48,0),(168000,'note_off',55,0),(168000,'note_off',60,0)]))
     report={'format':1,'rate':48000,'frames':288000,'block':256,'model':'TI2',
+            'events_sha256':hashlib.sha256(events.read_bytes()).hexdigest(),
+            'calibration':calibration,
             'archive_sha256':manifest['archive_sha256'],
             'firmware_sha256':hashlib.sha256(args.firmware.read_bytes()).hexdigest(),
             'reference_binary_sha256':hashlib.sha256(args.renderer.read_bytes()).hexdigest(),
             'selection':'bank-first then greedy unsupported-feature coverage',
-            'native_audio_status':'not_rendered_native_Virus_preset_decoder_missing',
+            'native_audio_status':'render_separately_with_render_native_bank_partial_mapping',
             'patches':[]}
     for patch in patches:
         target=args.output/f"{patch['id']}-ostirus.wav"

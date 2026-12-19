@@ -50,6 +50,10 @@ public:
         device_.reset(); device_=std::make_unique<virusLib::Device>(params_,false);
         if (!device_->isValid()) throw std::runtime_error("Invalid TI2 device");
         device_->setNonRealtime(true);
+        // The constructor chooses DSP clocks, but the firmware boots with its
+        // own rate setting. Notify it explicitly, as the upstream plugin does.
+        // getSamplerate() alone only reports the adapter's cached rate.
+        if (!device_->setSamplerate(static_cast<float>(rate_))) throw std::runtime_error("TI2 samplerate setup failed");
         renderSilence(rate_);
         synthLib::SMidiEvent patch(synthLib::MidiEventSource::Host);patch.sysex.assign(sysex_.begin(),sysex_.end());events.push_back(patch);
         renderSilence(rate_);
@@ -81,6 +85,11 @@ std::vector<Timed> loadEvents(const char* path,size_t frames) {
         if(kind=="note_on"||kind=="note_off") {
             if(note<0||note>127||value<0||value>127||value!=std::floor(value))throw std::runtime_error("Invalid note");
             item.event.a=kind=="note_on"?0x90:0x80;item.event.b=static_cast<uint8_t>(note);item.event.c=static_cast<uint8_t>(value);
+        } else if(kind=="parameter") {
+            if(note<0||note>511||value<0||value>127||value!=std::floor(value))throw std::runtime_error("Invalid TI parameter probe");
+            constexpr std::uint8_t pages[]{0x70,0x71,0x6e,0x6f};
+            item.event.sysex={0xf0,0,0x20,0x33,1,0x10,pages[note/128],0x40,
+                static_cast<std::uint8_t>(note%128),static_cast<std::uint8_t>(value),0xf7};
         } else if(kind=="bend") {
             if(value < -2 || value > 2)throw std::runtime_error("Reference fixture bend range is +/-2 semitones");
             const int bend=std::clamp(static_cast<int>(std::lround(value*8192/2))+8192,0,16383);

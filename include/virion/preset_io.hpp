@@ -16,6 +16,8 @@ namespace detail {
 template<class Visitor> void visitPatch(Patch& patch, Visitor visit, bool advanced = true) {
 #define VIRION_FIELD(field) visit(#field, patch.field)
     if (advanced) {
+        VIRION_FIELD(subWaveform);
+        VIRION_FIELD(amplitudeVelocityAmount);
         for (std::size_t i = 0; i < 3; ++i) {
             const auto key = "wavetable" + std::to_string(i);
             visit(key + ".id", patch.wavetableIds[i]); visit(key + ".position", patch.wavetablePositions[i]);
@@ -86,6 +88,7 @@ template<class T> constexpr int enumMaximum() {
     if constexpr (std::is_same_v<T, Waveform>) return static_cast<int>(Waveform::classic);
     else if constexpr (std::is_same_v<T, ArpMode>) return static_cast<int>(ArpMode::matrix);
     else if constexpr (std::is_same_v<T, FmMode>) return static_cast<int>(FmMode::exponential);
+    else if constexpr (std::is_same_v<T, SubWaveform>) return static_cast<int>(SubWaveform::triangle);
     else if constexpr (std::is_same_v<T, UnisonCount>) return 8;
     else if constexpr (std::is_same_v<T, FilterMode>) return static_cast<int>(FilterMode::bypass);
     else if constexpr (std::is_same_v<T, FilterRouting>) return static_cast<int>(FilterRouting::parallel);
@@ -155,6 +158,8 @@ inline bool loadPreset(std::istream& input, Patch& destination, std::string* err
     // Earlier version 1 files predate independent tuning/width; the first
     // version 2 files likewise predate the second pulse-width field.
     if (!seen.count("pulseWidth2")) { --expected; candidate.pulseWidth2 = candidate.pulseWidth; }
+    if (advanced && !seen.count("subWaveform")) --expected;
+    if (advanced && !seen.count("amplitudeVelocityAmount")) --expected;
     if (!advanced) {
         if (!seen.count("oscillator1Semitones")) --expected;
         if (!seen.count("oscillator2Semitones")) --expected;

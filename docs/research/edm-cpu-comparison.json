@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "scope": "Same source patches and note workload, different DSP behavior. Not evidence of CPU savings at sound parity. Startup/resource preparation/warmup excluded.",
+  "binary_sha256": {
+    "native": "1ffb0851d744340d92a00395de57eaee67207a7a216c18bd1617563e6b75cd61",
+    "reference": "d94c5bf11d8df44e873d26944b98f4e3c78bfe8783c257bcc228414113d17b9b"
+  },
+  "rate": 48000,
+  "block": 256,
+  "notes": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+  ],
+  "velocity": 100,
+  "reports": [
+    {
+      "id": "bank01-patch000",
+      "same_source_sysex_sha256": "ee68a5a00b8ad96fea2dff0e5537ffd408055bfe3095991e403fb181873f126c",
+      "native": {
+        "engine": "virion",
+        "rate": 48000,
+        "block": 256,
+        "unison_lanes_per_note": 2,
+        "voices": 8,
+        "audio_seconds": 3,
+        "trials": [
+          {
+            "wall_seconds": 0.278417,
+            "cpu_seconds": 0.224685,
+            "core_percent": 7.4895,
+            "realtime_load_percent": 9.28056,
+            "active_voices": 8,
+            "peak_final_block": 0.44682,
+            "checksum": 1.83143
+          },
+          {
+            "wall_seconds": 0.185753,
+            "cpu_seconds": 0.185451,
+            "core_percent": 6.1817,
+            "realtime_load_percent": 6.19176,
+            "active_voices": 8,
+            "peak_final_block": 0.44682,
+            "checksum": 1.83143
+          },
+          {
+            "wall_seconds": 0.185136,
+            "cpu_seconds": 0.184725,
+            "core_percent": 6.1575,
+            "realtime_load_percent": 6.17119,
+            "active_voices": 8,
+            "peak_final_block": 0.44682,
+            "checksum": 1.83143
+          },
+          {
+            "wall_seconds": 0.185166,
+            "cpu_seconds": 0.184778,
+            "core_percent": 6.15927,
+            "realtime_load_percent": 6.17221,
+            "active_voices": 8,
+            "peak_final_block": 0.44682,
+            "checksum": 1.83143
+          },
+          {
+            "wall_seconds": 0.184894,
+            "cpu_seconds": 0.184458,
+            "core_percent": 6.1486,
+            "realtime_load_percent": 6.16313,
+            "active_voices": 8,
+            "peak_final_block": 0.44682,
+            "checksum": 1.83143
+          }
+        ],
+        "median_core_percent": 6.15927,
+        "range_core_percent": [
+          6.1486,
+          7.4895
+        ]
+      },
+      "reference": {
+        "engine": "ostirus-core-2.2.30",
+        "model": "TI2",
+        "rate": 48000,
+        "block": 256,
+        "voices_requested": 8,
+        "seconds": 3,
+        "trials": [
+          {
+            "cpu_seconds": 1.40678,
+            "wall_seconds": 0.92931,
+            "core_percent": 46.8926,
+            "peak_final_block": 0.149117,
+            "checksum": 6.33655
+          },
+          {
+            "cpu_seconds": 1.41229,
+            "wall_seconds": 0.936863,
+            "core_percent": 47.0764,
+            "peak_final_block": 0.149117,
+            "checksum": 6.33655
+          },
+          {
+            "cpu_seconds": 1.39625,
+            "wall_seconds": 0.920297,
+            "core_percent": 46.5416,
+            "peak_final_block": 0.149117,
+            "checksum": 6.33655
+          },
+          {
+            "cpu_seconds": 1.39142,
+            "wall_seconds": 0.915593,
+            "core_percent": 46.3808,
+            "peak_final_block": 0.149117,
+            "checksum": 6.33655
+          },
+          {
+            "cpu_seconds": 1.38857,
+            "wall_seconds": 0.913219,
+            "core_percent": 46.2856,
+            "peak_final_block": 0.149117,
+            "checksum": 6.33655
+          }
+        ],
+        "median_core_percent": 46.5416,
+        "range_core_percent": [
+          46.2856,
+          47.0764
+        ]
+      },
+      "sound_equivalent": false
+    },
+    {
+      "id": "bank02-patch000",
+      "same_source_sysex_sha256": "4cbfaa6cfa8cd82937bc2c6c4f71ec67bafbfa8ab43842720090f9fb3a5811f5",
+      "native": {
+        "engine": "virion",
+        "rate": 48000,
+        "block": 256,
+        "unison_lanes_per_note": 1,
+        "voices": 8,
+        "audio_seconds": 3,
+        "trials": [
+          {
+            "wall_seconds": 0.0672357,
+            "cpu_seconds": 0.067164,
+            "core_percent": 2.2388,
+            "realtime_load_percent": 2.24119,
+            "active_voices": 8,
+            "peak_final_block": 0.380956,
+            "checksum": -0.4713
+          },
+          {
+            "wall_seconds": 0.0672735,
+            "cpu_seconds": 0.067201,
+            "core_percent": 2.24003,
+            "realtime_load_percent": 2.24245,
+            "active_voices": 8,
+            "peak_final_block": 0.380956,
+            "checksum": -0.4713
+          },
+          {
+            "wall_seconds": 0.0672843,
+            "cpu_seconds": 0.067209,
+            "core_percent": 2.2403,
+            "realtime_load_percent": 2.24281,
+            "active_voices": 8,
+            "peak_final_block": 0.380956,
+            "checksum": -0.4713
+          },
+          {
+            "wall_seconds": 0.067104,
+            "cpu_seconds": 0.06704,
+            "core_percent": 2.23467,
+            "realtime_load_percent": 2.2368,
+            "active_voices": 8,
+            "peak_final_block": 0.380956,
+            "checksum": -0.4713
+          },
+          {
+            "wall_seconds": 0.0671822,
+            "cpu_seconds": 0.067118,
+            "core_percent": 2.23727,
+            "realtime_load_percent": 2.23941,
+            "active_voices": 8,
+            "peak_final_block": 0.380956,
+            "checksum": -0.4713
+          }
+        ],
+        "median_core_percent": 2.2388,
+        "range_core_percent": [
+          2.23467,
+          2.2403
+        ]
+      },
+      "reference": {
+        "engine": "ostirus-core-2.2.30",
+        "model": "TI2",
+        "rate": 48000,
+        "block": 256,
+        "voices_requested": 8,
+        "seconds": 3,
+        "trials": [
+          {
+            "cpu_seconds": 1.35919,
+            "wall_seconds": 0.893618,
+            "core_percent": 45.3064,
+            "peak_final_block": 0.0963686,
+            "checksum": 0.0652688
+          },
+          {
+            "cpu_seconds": 1.39056,
+            "wall_seconds": 0.914556,
+            "core_percent": 46.3519,
+            "peak_final_block": 0.0963686,
+            "checksum": 0.0652688
+          },
+          {
+            "cpu_seconds": 1.36977,
+            "wall_seconds": 0.918907,
+            "core_percent": 45.6589,
+            "peak_final_block": 0.0963686,
+            "checksum": 0.0652688
+          },
+          {
+            "cpu_seconds": 1.37312,
+            "wall_seconds": 0.901615,
+            "core_percent": 45.7705,
+            "peak_final_block": 0.0963686,
+            "checksum": 0.0652688
+          },
+          {
+            "cpu_seconds": 1.38545,
+            "wall_seconds": 0.909028,
+            "core_percent": 46.1816,
+            "peak_final_block": 0.0963686,
+            "checksum": 0.0652688
+          }
+        ],
+        "median_core_percent": 45.7705,
+        "range_core_percent": [
+          45.3064,
+          46.3519
+        ]
+      },
+      "sound_equivalent": false
+    }
+  ]
+}

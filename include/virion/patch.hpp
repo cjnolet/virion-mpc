@@ -4,6 +4,7 @@
 
 namespace virion {
 enum class FmMode { off, linear, exponential };
+enum class SubWaveform { sine, square, triangle };
 enum class UnisonCount { one = 1, two, three, four, five, six, seven, eight };
 enum class FilterRouting { serial, parallel };
 enum class ModSource { none, lfo1, lfo2, filterEnvelope, envelope1, envelope2,
@@ -28,6 +29,7 @@ struct Patch {
     double oscillatorMix = 0.5, detuneCents = 7.0, pulseWidth = 0.5;
     double oscillator1Semitones = 0.0, oscillator2Semitones = 0.0, pulseWidth2 = 0.5;
     double subLevel = 0.0, noiseLevel = 0.0;
+    SubWaveform subWaveform = SubWaveform::sine;
     Waveform oscillator3 = Waveform::saw;
     std::array<std::uint8_t, 3> wavetableIds{}, classicWaveIds{};
     std::array<double, 3> classicShapes{};
@@ -41,6 +43,7 @@ struct Patch {
     UnisonCount unison = UnisonCount::one;
     double unisonDetuneCents = 12.0, unisonStereoSpread = 0.7, unisonPhaseSpread = 0.75;
     double cutoffHz = 5000.0, resonanceQ = 0.707, gain = 0.18;
+    double amplitudeVelocityAmount = 1.0;
     FilterMode filter1Mode = FilterMode::lowpass12;
     FilterMode filter2Mode = FilterMode::bypass;
     double cutoff2Hz = 1200.0, resonance2Q = 0.707;
@@ -107,6 +110,7 @@ inline Patch sanitized(Patch patch, double sampleRate) {
     patch.resonanceQ = bounded(patch.resonanceQ, 0.5, 10.0, 0.707);
     patch.resonance2Q = bounded(patch.resonance2Q, 0.5, 10.0, 0.707);
     patch.gain = bounded(patch.gain, 0.0, 1.0, 0.18);
+    patch.amplitudeVelocityAmount = bounded(patch.amplitudeVelocityAmount, -1.0, 1.0, 1.0);
     patch.filterEnvelopeOctaves = bounded(patch.filterEnvelopeOctaves, -8.0, 8.0, 0.0);
     patch.keyTracking = bounded(patch.keyTracking, -2.0, 2.0, 0.0);
     patch.velocityToCutoff = bounded(patch.velocityToCutoff, -8.0, 8.0, 0.0);

@@ -12,7 +12,7 @@ struct Event {
     double value = 100.0; // Velocity 0..127, bend in semitones, controllers 0..1.
 };
 
-// Original portable synthesis engine; no firmware emulation or Virus preset decoder.
+// Original portable synthesis engine; no firmware emulation in the audio path.
 class Engine {
 public:
     static constexpr std::size_t voiceCount = 16;
@@ -173,7 +173,9 @@ public:
                             lane.syncCorrection = -0.5 * jump * fraction * fraction;
                             lane.osc2.reset((1.0 - fraction) * step);
                         }
-                        const double sub = lane.sub.process(Waveform::sine, lane.dtSub, 0.5);
+                        const auto subWave = patch_.subWaveform == SubWaveform::square ? Waveform::pulse :
+                            patch_.subWaveform == SubWaveform::triangle ? Waveform::triangle : Waveform::sine;
+                        const double sub = lane.sub.process(subWave, lane.dtSub, 0.5);
                         const double third = c[osc3Level] > 0.0 ? oscillatorSample(lane.osc3, patch_.oscillator3, lane.dt3, width, 2, c, &mod) : 0.0;
                         const double input = (c[mainLevel] * (a + mix * (b - a)) + c[subLevel] * sub + c[noiseLevel] * lane.noise.next() +
                             c[osc3Level] * third + c[ringLevel] * a * b) /
@@ -187,7 +189,10 @@ public:
                         sample.left += filtered * lane.panLeft;
                         sample.right += filtered * lane.panRight;
                     }
-                    const double scale = amp * voice.velocity * std::clamp(1.0 + mod.amplitude, 0.0, 2.0) / count;
+                    const double velocityAmount = patch_.amplitudeVelocityAmount;
+                    const double velocityGain = velocityAmount >= 0 ? 1-velocityAmount*(1-voice.velocity) :
+                        1+velocityAmount*voice.velocity;
+                    const double scale = amp * velocityGain * std::clamp(1.0 + mod.amplitude, 0.0, 2.0) / count;
                     sample.left *= scale; sample.right *= scale;
                 }
                 sample.left += voice.tail.left * voice.fade; sample.right += voice.tail.right * voice.fade;

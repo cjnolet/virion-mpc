@@ -5,6 +5,56 @@ local Ostirus audio. They do not establish Virus preset compatibility, sound
 identity or lower CPU at feature parity. Keep firmware and reference presets in
 `private/` (ignored by Git).
 
+## Calibrated native EDM comparisons
+
+The direct reference adapter must notify the firmware of its sample rate after
+boot. Older adapter builds omitted that call, producing approximately 478.9 Hz
+for A4 in a 48 kHz file. Regenerate those references. `render_bank.py` now runs
+authored sine probes at 44.1/48 kHz first and records the results and binary hash.
+`render_native_bank.py` requires a matching calibration record and verifies
+source SysEx, reference WAV and event-fixture hashes.
+
+After building the optional direct reference adapter and preparing local banks,
+patterns and wave resources as described below:
+
+```sh
+build/comparison-venv/bin/python comparison/render_bank.py \
+  --bank private/edm --firmware 'private/ostirus/Access Virus TI.bin' \
+  --renderer build/reference/ti2-reference --output build/edm-reference-current --count 12
+build/comparison-venv/bin/python comparison/render_native_bank.py \
+  --reference build/edm-reference-current/reference-manifest.json \
+  --bank private/edm --renderer build/render-sequence --output build/edm-native-current \
+  --arp-library private/ti2-arpeggiator.patterns \
+  --wavetable-library private/virus-wave-library/ti-wavetables.vwt \
+  --classic-library private/virus-wave-library/classic-waveforms.vcw
+```
+
+The native tool imports each exact staged SysEx, keeps all warnings in its
+report, and renders the same notes/velocities/gates without gain or latency
+fitting. It records `pending_validation` even when a render succeeds. Unsupported
+HyperSaw/Wave PWM/grain/formant modes are still explicit saw fallbacks, and the
+native algorithms/scales do not reproduce every TI filter/envelope/effect.
+Reports are `native-comparison.json`, per-patch logs and WAVs, all local.
+
+`render-sequence` and `benchmark` accept a native preset, raw SysEx or MIDI bank.
+An optional final index selects a bank entry (zero by default), following all
+three resource arguments. Native `.virion` files do not contain host tempo;
+direct bank import uses the source tempo for synced LFO/effect controls.
+
+The original sine fixture and patch-volume sweep can be reproduced separately:
+
+```sh
+build/comparison-venv/bin/python comparison/calibrate_reference.py \
+  --renderer build/reference/ti2-reference --firmware 'private/ostirus/Access Virus TI.bin' \
+  --output build/volume-calibration --volume-curve
+```
+
+The optional sweep uses a reference-only `parameter` event: `frame parameter
+offset value`, with flattened TI parameter offsets 0–511 and values 0–127.
+It measures a sine/cosine/DC least-squares peak after 150 ms settling at each
+patch-volume setting. This calibrates neutral sine output amplitude, rather
+than claiming a recovered firmware gain formula or complete sound equivalence.
+
 ## Setup and native fixtures
 
 ```sh

@@ -1,6 +1,7 @@
 #pragma once
 #include "patch.hpp"
 #include "virus_sysex.hpp"
+#include "virus_calibration.hpp"
 
 namespace virion {
 struct VirusImport {
@@ -30,16 +31,32 @@ inline VirusImport importVirusSingle(const VirusSingle& source) {
     const auto envelope = [&](std::size_t offset) {
         return EnvelopeSettings{seconds(get(offset)), seconds(get(offset+1)), normal(get(offset+2)), seconds(get(offset+4))};
     };
-    const auto oscillator = [&](std::size_t shapeOffset, std::size_t waveOffset, std::size_t modeOffset) {
-        if (source.parameterCount == 512 && get(modeOffset) != 0) {
-            warn("Unsupported oscillator mode (HyperSaw/wavetable/grain/formant); using saw fallback."); return Waveform::saw;
-        }
+    const auto oscillator = [&](std::size_t index, std::size_t shapeOffset, std::size_t waveOffset, std::size_t modeOffset) {
+        const auto mode = source.parameterCount == 512 ? get(modeOffset) : 0;
         const auto shape = get(shapeOffset);
-        if (shape == 0 && get(waveOffset) != 0) warn("Spectral oscillator wave is unavailable; using a basic waveform fallback.");
-        if (shape != 0 && shape != 64 && shape != 127) warn("Classic oscillator shape morph is approximated by the nearest basic waveform.");
-        return shape < 32 ? Waveform::sine : shape < 96 ? Waveform::saw : Waveform::pulse;
+        const auto wave = get(waveOffset);
+        if (mode == 2) {
+            patch.wavetableIds[index] = static_cast<std::uint8_t>(std::min(wave,99u));
+            patch.wavetablePositions[index] = normal(shape);
+            patch.wavetableInterpolation[index] = get(index == 0 ? 300 : 320) != 0;
+            warn("Sampled wavetable playback requires local wave resources; TI index/interpolation transfer functions remain uncalibrated.");
+            return Waveform::wavetable;
+        }
+        if (mode != 0) {
+            warn("Unsupported oscillator mode " + std::to_string(mode) + " (HyperSaw/Wave PWM/grain/formant); using saw fallback.");
+            return Waveform::saw;
+        }
+        patch.classicWaveIds[index] = static_cast<std::uint8_t>(std::min(wave,63u));
+        patch.classicShapes[index] = normal(shape);
+        // Exact endpoints need no sampled resource. Morphs retain the selected
+        // spectral wave instead of snapping to the nearest analytic waveform.
+        if (shape == 64) return Waveform::saw;
+        if (shape == 127) return Waveform::pulse;
+        if (shape == 0 && wave == 0) return Waveform::sine;
+        warn("Classic spectral/shape playback uses the native morph; TI phase/gain behavior remains uncalibrated.");
+        return Waveform::classic;
     };
-    patch.oscillator1 = oscillator(17, 19, 286); patch.oscillator2 = oscillator(22, 24, 291);
+    patch.oscillator1 = oscillator(0,17,19,286); patch.oscillator2 = oscillator(1,22,24,291);
     patch.oscillatorMix = normal(get(33)); patch.pulseWidth = 0.5 + 0.45 * normal(get(18));
     patch.pulseWidth2 = 0.5 + 0.45 * normal(get(23));
     const double transpose = static_cast<double>(get(93)) - 64.0;
@@ -47,8 +64,38 @@ inline VirusImport importVirusSingle(const VirusSingle& source) {
     patch.oscillator2Semitones = static_cast<double>(get(25)) - 64.0 + transpose;
     patch.detuneCents = 100.0 * normal(get(26));
     patch.subLevel = normal(get(34)); patch.noiseLevel = normal(get(37));
-    if (patch.subLevel > 0.0) warn("Virus square/triangle sub oscillator is approximated by Virion's sine sub oscillator.");
-    patch.pan = bipolar(get(10)); patch.gain = 0.25 * normal(get(91));
+    patch.subWaveform = get(35) ? SubWaveform::triangle : SubWaveform::square;
+    patch.ringModLevel = normal(get(50));
+    const auto sync = get(28);
+    if (sync && (source.parameterCount != 512 || source.parameters[291] != 1)) {
+        patch.oscillatorSync = true;
+        warn("Hard sync uses native fractional reset correction; TI discontinuity/phase behavior remains uncalibrated.");
+    }
+    const auto third = get(169);
+    if (third) {
+        patch.oscillator3Level = normal(get(170));
+        patch.oscillator3Semitones = static_cast<double>(get(171))-64.0+transpose;
+        patch.oscillator3DetuneCents = -100.0*normal(get(172));
+        switch(third) {
+        case 1:
+            patch.oscillator3 = patch.oscillator2;
+            patch.classicWaveIds[2] = patch.classicWaveIds[1];patch.classicShapes[2] = patch.classicShapes[1];
+            patch.wavetableIds[2] = patch.wavetableIds[1];patch.wavetablePositions[2] = patch.wavetablePositions[1];
+            patch.wavetableInterpolation[2] = patch.wavetableInterpolation[1];
+            warn("Oscillator 3 Slave copies oscillator 2's waveform; TI slave tuning/phase coupling remains uncalibrated.");
+            break;
+        case 2: patch.oscillator3 = Waveform::saw;break;
+        case 3: patch.oscillator3 = Waveform::pulse;break;
+        case 4: patch.oscillator3 = Waveform::sine;break;
+        case 5: patch.oscillator3 = Waveform::classic;patch.classicWaveIds[2]=1;break;
+        default:
+            patch.oscillator3 = Waveform::classic;
+            patch.classicWaveIds[2] = static_cast<std::uint8_t>(std::min(third-4,63u));break;
+        }
+    }
+    patch.pan = bipolar(get(10)); patch.gain = virusPatchVolume(get(91));
+    patch.amplitudeVelocityAmount = bipolar(get(188));
+    if(patch.amplitudeVelocityAmount!=0) warn("Nonzero Virus amp-velocity depth uses a native linear sensitivity curve; TI depth law remains uncalibrated.");
     patch.amplitude = envelope(59); patch.filterEnvelope = envelope(54);
     if (source.parameters[57] != 64 || source.parameters[62] != 64)
         warn("Envelope sustain-time/slope is not reproduced.");
@@ -91,6 +138,19 @@ inline VirusImport importVirusSingle(const VirusSingle& source) {
     constexpr std::array<double, 22> beats{{0, 0.0625, 0.125, 0.25, 0.5, 1, 2, 0.1875,
         0.375, 0.75, 1.5, 1.0/6, 1.0/3, 2.0/3, 4.0/3, 8.0/3, 3, 4, 8, 16, 32, 64}};
     result.tempo = 63.0 + get(144);
+    auto& arp = patch.arpeggiator;
+    // The stored preset uses B:1; B:15 is the live parameter alias.
+    arp.mode = static_cast<ArpMode>(std::min(get(129),7u));arp.pattern = static_cast<std::uint8_t>(get(130));
+    arp.octaves = static_cast<std::uint8_t>((get(131)&3)+1);arp.hold = get(132)!=0;
+    arp.noteLength = static_cast<std::uint8_t>(get(133));arp.swing = static_cast<std::uint8_t>(get(134));
+    arp.clock = static_cast<std::uint8_t>(get(145));arp.tempo = result.tempo;arp.tempoSync=false;
+    if(source.parameterCount==512) {
+        arp.userLength = static_cast<std::uint8_t>(std::min(get(383),31u)+1);
+        for(std::size_t i=0;i<32;++i)
+            arp.steps[i] = {static_cast<std::uint8_t>(get(384+3*i)),static_cast<std::uint8_t>(get(385+3*i)),(get(386+3*i)&1)!=0};
+    }
+    if(arp.mode!=ArpMode::off && arp.pattern) warn("Factory arpeggio requires the local TI pattern library.");
+    if(arp.mode==ArpMode::matrix) warn("Arp>Matrix transfer function remains uncalibrated.");
     for (std::size_t i = 0; i < 2; ++i) {
         const std::size_t offset = i == 0 ? 67 : 79;
         auto& lfo = patch.lfos[i]; lfo.rateHz = 0.01 * std::pow(4000.0, normal(get(offset)));
@@ -172,12 +232,14 @@ inline VirusImport importVirusSingle(const VirusSingle& source) {
         const auto mode = get(257); fx.reverbMix = mode ? normal(get(258)) : 0.0;
         fx.reverbSize = normal(get(260)); fx.reverbDamping = 0.95 * normal(get(261));
         if (fx.reverbMix > 0.0) warn("Virus reverb type, predelay, feedback and send law are approximated by native reverb.");
-        if (source.parameters[504]) warn("Unison is retained but not synthesized.");
+        const auto unison = std::min(get(504),7u);
+        patch.unison = static_cast<UnisonCount>(unison+1);
+        patch.unisonDetuneCents = 100.0*normal(get(505));patch.unisonStereoSpread = normal(get(506));
+        if(unison) warn("Unison uses native detune/pan distributions; TI tuning, free oscillator phase and LFO-phase offsets remain uncalibrated.");
         if (source.parameters[508] || source.parameters[510]) warn("External input/Atomizer modes are not synthesized.");
     }
-    if (source.parameters[27] || source.parameters[28] || source.parameters[50]) warn("FM, hard sync and ring modulation are retained but not synthesized.");
+    if (source.parameters[27]) warn("Virus FM source/amount transfer functions are not synthesized by this importer.");
     if (source.parameters[5] || source.parameters[94]) warn("Portamento/mono/hold key modes are retained but not synthesized.");
-    if (source.parameters[143]) warn("Arpeggiator is retained but not played.");
     if (source.parameters[49]) warn("Per-filter saturation is retained but not synthesized.");
     for (std::size_t i = 240; i < 250; ++i) mapped[i] = true;
     for (std::size_t i = 0; i < std::min(source.parameterCount, source.parameters.size()); ++i)

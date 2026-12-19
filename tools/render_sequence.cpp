@@ -1,6 +1,7 @@
 #include "virion/engine.hpp"
 #include "virion/preset_io.hpp"
 #include "virion/presets.hpp"
+#include "patch_files.hpp"
 #include <fstream>
 #include <iostream>
 #include <locale>
@@ -24,19 +25,27 @@ std::size_t integer(const char* text, std::size_t low, std::size_t high) {
 }
 int main(int argc, char** argv) {
     try {
-        if (argc < 6 || argc > 10) throw std::runtime_error(
-            "Usage: render-sequence output.wav factory-name|preset events.tsv rate frames [block-size] [arp-library|-] [wavetable-library|-] [classic-library|-]");
+        if (argc < 6 || argc > 11) throw std::runtime_error(
+            "Usage: render-sequence output.wav factory-name|preset|bank events.tsv rate frames [block-size] [arp-library|-] [wavetable-library|-] [classic-library|-] [patch-index]");
         const auto rate = integer(argv[4], 8000, 192000);
         const auto frames = integer(argv[5], 1, 192000 * 600);
         const auto blockSize = argc >= 7 ? integer(argv[6], 1, 65536) : 256;
         const std::string name(argv[2]);
+        const auto selected = argc >= 11 ? integer(argv[10],0,4095) : 0;
         virion::Patch patch;
-        if (std::find(virion::presets::names.begin(), virion::presets::names.end(), name) != virion::presets::names.end())
+        double tempo=120;
+        if (std::find(virion::presets::names.begin(), virion::presets::names.end(), name) != virion::presets::names.end()) {
+            if(selected) throw std::runtime_error("Factory preset index must be zero");
             patch = virion::presets::make(name);
-        else {
-            std::ifstream preset(name); std::string error;
-            if (!virion::loadPreset(preset, patch, &error)) throw std::runtime_error("Preset: " + error);
+        } else {
+            if(!cli::distinct(name,argv[1])) throw std::runtime_error("Output must differ from preset input");
+            std::string error;std::vector<std::string> warnings;
+            if(!cli::patch(name,selected,patch,tempo,warnings,error)) throw std::runtime_error("Preset: " + error);
+            for(const auto& warning:warnings) std::cerr << "Import: " << warning << '\n';
         }
+        for(int argument=3;argument<argc;++argument)
+            if((argument==3 || (argument>=7 && argument<=9 && std::string(argv[argument])!="-")) &&
+                !cli::distinct(argv[argument],argv[1])) throw std::runtime_error("Output must differ from events/resources");
         std::ifstream input(argv[3]);
         if (!input) throw std::runtime_error("Cannot open events");
         std::vector<virion::Event> events;
@@ -85,6 +94,7 @@ int main(int argc, char** argv) {
                 throw std::runtime_error("Classic library: " + error);
         }
         if (!engine.setPatch(patch)) throw std::runtime_error("Required arp/wavetable data is missing or invalid");
+        engine.setTempo(tempo);
         engine.prepare(static_cast<double>(rate));
         std::vector<float> left(blockSize), right(blockSize);
         const auto dataBytes = static_cast<std::uint32_t>(frames * 6);

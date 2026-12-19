@@ -45,7 +45,7 @@ class BankTests(unittest.TestCase):
             self.assertEqual(manifest['patches'][0]['id'],'bank01-patch000')
             self.assertEqual(manifest['patches'][1]['id'],'bank01-patch001')
             self.assertEqual(manifest['patches'][0]['native_mapping_status'],
-                             'not_available_parameter_and_effect_calibration_required')
+                             'partial_native_mapping_sound_matching_unvalidated')
             self.assertTrue((path/'out/bank-manifest.json').exists())
         payload=bytearray(512);payload[286]=2;payload[504]=3
         self.assertEqual(bank.features(payload)['unsupported_engine_features'],['oscillator_1_wavetable','unison'])

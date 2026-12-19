@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Render imported native patches against an existing, hashed TI2 reference set.
+
+Uses the same staged SysEx and MIDI event fixture. No level, latency or pitch
+fitting is applied. Reports are measurements, never automatic parity claims.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+from compare import compare, read_wav
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def render(args):
+    reference = json.loads(args.reference.read_text())
+    bank = json.loads((args.bank / 'bank-manifest.json').read_text())
+    if reference['archive_sha256'] != bank['archive_sha256']:
+        raise ValueError('Native and reference bank archive hashes differ')
+    calibration=reference.get('calibration',{})
+    if not calibration.get('passed') or calibration.get('reference_binary_sha256')!=reference['reference_binary_sha256'] or calibration.get('firmware_sha256')!=reference['firmware_sha256']:
+        raise ValueError('Reference lacks matching pitch calibration; regenerate it with render_bank.py')
+    catalog = {p['id']: p for p in bank['patches']}
+    fixtures = args.reference.parent
+    events = fixtures / 'edm-probe.tsv'
+    expected_events = reference.get('events_sha256')
+    if not expected_events or sha256(events) != expected_events:
+        raise ValueError('Reference event fixture hash differs')
+    args.output.mkdir(parents=True, exist_ok=True)
+    resource_args = [str(p.resolve()) if p else '-' for p in
+                     (args.arp_library, args.wavetable_library, args.classic_library)]
+    report = {
+        'format': 1, 'reference_manifest_sha256': sha256(args.reference),
+        'reference_firmware_sha256': reference['firmware_sha256'],
+        'reference_binary_sha256': reference['reference_binary_sha256'],
+        'reference_calibration': calibration,
+        'native_binary_sha256': sha256(args.renderer),
+        'archive_sha256': reference['archive_sha256'], 'events_sha256': sha256(events),
+        'events_provenance': 'recorded_by_reference_renderer',
+        'resource_sha256': {name: sha256(path) for name, path in [
+            ('arp', args.arp_library), ('wavetable', args.wavetable_library),
+            ('classic', args.classic_library)] if path},
+        'normalization': 'none', 'candidate_offset_frames': args.offset_frames,
+        'status': 'native_partial_mapping_not_sound_equivalent', 'patches': []}
+    for patch in reference['patches']:
+        identity = patch['id']
+        if not re.fullmatch(r'bank\d+-patch\d+', identity):
+            raise ValueError('Invalid reference patch identity')
+        source = args.bank / catalog[identity]['reference_sysex']
+        if sha256(source) != patch['edit_buffer_sha256']:
+            raise ValueError(f'Source patch hash differs: {identity}')
+        original = fixtures / patch['wav']
+        if sha256(original) != patch['wav_sha256']:
+            raise ValueError(f'Reference audio hash differs: {identity}')
+        target = args.output / f'{identity}-virion.wav'
+        if target.resolve() in (source.resolve(), original.resolve(), events.resolve()):
+            raise ValueError('Candidate output would overwrite an input')
+        command = [str(args.renderer.resolve()), str(target.resolve()), str(source.resolve()),
+                   str(events.resolve()), str(reference['rate']), str(reference['frames']),
+                   str(reference['block']), *resource_args]
+        rendered = subprocess.run(command, capture_output=True, text=True)
+        (args.output / f'{identity}.log').write_text(rendered.stdout + rendered.stderr)
+        entry = {'id': identity, 'name': patch['name'],
+                 'source_sysex_sha256': sha256(source), 'command': command,
+                 'import_warnings': rendered.stderr.splitlines(),
+                 'native_playback': 'pending_validation'}
+        if rendered.returncode:
+            entry.update(status='render_failed', returncode=rendered.returncode)
+        else:
+            rate, ref_audio = read_wav(original)
+            other_rate, native_audio = read_wav(target)
+            if rate != other_rate or rate != reference['rate'] or len(ref_audio) != reference['frames'] or len(native_audio) != len(ref_audio):
+                raise ValueError(f'Audio rate/length mismatch: {identity}')
+            entry.update(status='measured', wav=target.name, wav_sha256=sha256(target),
+                         metrics=compare(ref_audio, native_audio, rate, args.offset_frames))
+        report['patches'].append(entry)
+        (args.output / 'native-comparison.json').write_text(
+            json.dumps(report, indent=2, allow_nan=False) + '\n')
+        print(f"{identity} {patch['name']}: {entry['status']}", flush=True)
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--reference', required=True, type=Path)
+    parser.add_argument('--bank', required=True, type=Path)
+    parser.add_argument('--renderer', required=True, type=Path)
+    parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--arp-library', type=Path)
+    parser.add_argument('--wavetable-library', type=Path)
+    parser.add_argument('--classic-library', type=Path)
+    parser.add_argument('--offset-frames', type=int, default=0)
+    args = parser.parse_args()
+    report = render(args)
+    if any(p['status'] != 'measured' for p in report['patches']):
+        parser.exit(1, 'Some native patches failed to render; see native-comparison.json\n')
+
+
+if __name__ == '__main__':
+    main()
