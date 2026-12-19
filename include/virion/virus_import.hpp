@@ -108,15 +108,20 @@ inline VirusImport importVirusSingle(const VirusSingle& source) {
     patch.resonanceQ = 0.5 + 9.5 * std::pow(normal(get(42)), 2);
     patch.resonance2Q = 0.5 + 9.5 * std::pow(normal(get(43)), 2);
     const unsigned routing = get(53);
+    patch.ti2Serial6=routing==1;
+    patch.ti2ClassicFilters=source.parameters[51]<8 && source.parameters[52]<4 && routing<3 && source.parameters[49]==0;
     patch.filterRouting = routing >= 2 ? FilterRouting::parallel : FilterRouting::serial;
     patch.filterBalance = normal(get(48));
     if (routing == 3) warn("Split routing is approximated by parallel filters without oscillator/channel separation.");
     if (routing > 3) warn("Unknown filter routing; using parallel fallback.");
+    patch.analogDriveRaw=static_cast<std::uint8_t>(get(36));
     const auto filter = [&](unsigned mode, bool first) {
-        if (mode >= 4) {
-            warn("Analog/unknown filter mode is approximated by a native lowpass.");
-            return mode >= 6 ? FilterMode::lowpass24 : FilterMode::lowpass12;
+        if(first && mode>=4) {
+            if(mode>7)warn("Unknown filter-1 mode clamped to Analog 4 Pole as in the TI2 descriptor table.");
+            warn("Analog ladder modes require the private version 2 native filter resource; complete voice matching remains unverified.");
+            return static_cast<FilterMode>(unsigned(FilterMode::analog1)+std::min(mode-4,3u));
         }
+        if(!first && mode>3){warn("Unknown filter-2 mode clamped to band stop.");mode=3;}
         switch (mode) {
         case 1: return first && routing == 1 ? FilterMode::highpass24 : FilterMode::highpass12;
         case 2: return FilterMode::bandpass;

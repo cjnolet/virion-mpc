@@ -16,7 +16,7 @@
 
 int main(int argc,char** argv) {
     try {
-        if(argc!=4 && argc!=5 && argc<6) throw std::runtime_error("Usage: ti2-memory-trace firmware.bin patch.syx output-prefix [envelope-entries|envelope-release-entries|offset value|sweep [addresses...]]");
+        if(argc!=4 && argc!=5 && argc<6) throw std::runtime_error("Usage: ti2-memory-trace firmware.bin patch.syx output-prefix [filter-controls|filter-samples|filter-single-samples|envelope-entries|envelope-release-entries|offset value|sweep [addresses...]]");
         synthLib::DeviceCreateParams params;params.romName=argv[1];
         std::ifstream firmware(argv[1],std::ios::binary);
         if(!firmware)throw std::runtime_error("Cannot read firmware");
@@ -69,6 +69,109 @@ int main(int argc,char** argv) {
             std::cout<<"SNAPSHOT "<<label<<" words="<<size<<" PC="<<std::hex<<pc<<std::dec<<" instructions="<<instruction<<'\n';
         };
         render(48000);synthLib::SMidiEvent load(synthLib::MidiEventSource::Host);load.sysex.assign(staged.begin(),staged.end());events.push_back(load);render(48000);
+        if(argc==5 && std::string(argv[4])=="analog-samples") {
+            if(dsp56k::g_useJIT)throw std::runtime_error("Analog trace requires full interpreter build");
+            events.emplace_back(synthLib::MidiEventSource::Host,0x90,69,100);render(4800);
+            auto& wrapper=device.virionResearchDsp();auto& core=wrapper.getDSP();auto& memory=wrapper.getMemory();
+            std::ofstream rows(prefix.string()+"-analog.tsv");rows<<"sr poles coefficients[6] state[5] feedback frames input[frames] output[frames] post_state[5]\n";
+            unsigned captures=0;
+            for(unsigned batch=0;batch<128 && captures<128;++batch){
+                std::atomic<bool> done{false};bool unexpected=false;
+                wrapper.runOnDspThread([&]{
+                    for(unsigned i=0;i<50000 && captures<128;++i){
+                        if(core.getPC().var==0x50086){
+                            const auto state=core.readRegs();dsp56k::TReg24 g,retain,feedback;
+                            core.readReg(dsp56k::Reg_Y0,g);core.readReg(dsp56k::Reg_Y1,retain);core.readReg(dsp56k::Reg_A1,feedback);
+                            unsigned poles=0;constexpr unsigned stores[]{0x500b0,0x500b4,0x500b8,0x500bd};
+                            for(unsigned j=0;j<4;++j)if(memory.get(dsp56k::MemArea_P,stores[j])==0x565a00)poles=j+1;
+                            const unsigned frames=state.n[0].var;
+                            if(!poles||!frames||frames>512){unexpected=true;break;}
+                            rows<<std::hex<<state.sr.var<<' '<<poles<<' '<<g.var<<' '<<retain.var;
+                            for(unsigned a:{0x3a,0x3b,0x3c,0x3d})rows<<' '<<memory.get(dsp56k::MemArea_Y,a);
+                            for(unsigned a=0x10;a<=0x14;++a)rows<<' '<<memory.get(dsp56k::MemArea_Y,a);
+                            rows<<' '<<feedback.var<<' '<<frames;
+                            for(unsigned j=0;j<frames;++j)rows<<' '<<memory.get(dsp56k::MemArea_Y,state.r[6].var+j);
+                            unsigned steps=0;do{core.execInterpreter();}while(core.getPC().var!=0x500c1 && ++steps<50000);
+                            if(core.getPC().var!=0x500c1){unexpected=true;break;}
+                            for(unsigned j=0;j<frames;++j)rows<<' '<<memory.get(dsp56k::MemArea_X,state.r[2].var+j);
+                            for(unsigned a=0x10;a<=0x14;++a)rows<<' '<<memory.get(dsp56k::MemArea_Y,a);
+                            rows<<'\n';++captures;
+                        }
+                        core.execInterpreter();
+                    }
+                    done.store(true,std::memory_order_release);
+                });
+                unsigned pump=0;while(!done.load(std::memory_order_acquire)&&pump++<1024)render(256);
+                if(!done.load()||unexpected)throw std::runtime_error("Unexpected analog trace path");
+            }
+            rows.close();if(!rows||captures!=128)throw std::runtime_error("Incomplete analog trace");return 0;
+        }
+        if(argc==5 && (std::string(argv[4])=="filter-controls" || std::string(argv[4])=="filter-samples" || std::string(argv[4])=="filter-single-samples")) {
+            if(dsp56k::g_useJIT)throw std::runtime_error("Filter entry capture requires full interpreter build");
+            events.emplace_back(synthLib::MidiEventSource::Host,0x90,69,100);render(4800);
+            auto& wrapper=device.virionResearchDsp();auto& core=wrapper.getDSP();auto& memory=wrapper.getMemory();
+            std::ofstream rows(prefix.string()+"-filter-controls.tsv");
+            const bool single=std::string(argv[4])=="filter-single-samples";
+            const bool samples=std::string(argv[4])=="filter-samples" || single;
+            rows<<(single?"entry_sr coeff[5] history[4] frames input[frames] output[frames] post_history[4]\n":samples?"sr coeff[10] history[6] frames input[frames] output[frames] post_history[6]\n":"sr cutoff resonance gain mode coeff0 coeff1 coeff2 coeff3 coeff4 rate_offset\n");
+            unsigned captures=0;
+            for(unsigned batch=0;batch<128 && captures<128;++batch) {
+                std::atomic<bool> done{false};bool unexpected=false;
+                wrapper.runOnDspThread([&] {
+                    for(unsigned i=0;i<50000 && captures<128;++i) {
+                        if(single && core.getPC().var==0xaa1) {
+                            const auto state=core.readRegs();rows<<std::hex<<state.sr.var;
+                            for(unsigned j=0;j<5;++j)rows<<' '<<memory.get(dsp56k::MemArea_X,0xb30+j);
+                            for(unsigned r=4;r<6;++r)for(unsigned j=0;j<2;++j)rows<<' '<<memory.get(dsp56k::MemArea_Y,state.r[r].var+j);
+                            const unsigned frames=memory.get(dsp56k::MemArea_Y,0x4856c);if(!frames||frames>512){unexpected=true;break;}rows<<' '<<frames;
+                            for(unsigned j=0;j<frames;++j)rows<<' '<<memory.get(dsp56k::MemArea_Y,state.r[6].var+j);
+                            unsigned steps=0;
+                            do{core.execInterpreter();}while(core.getPC().var!=0xac1&&++steps<10000);
+                            if(core.getPC().var!=0xac1){unexpected=true;break;}
+                            for(unsigned j=0;j<frames;++j)rows<<' '<<memory.get(dsp56k::MemArea_X,state.r[1].var+j);
+                            for(unsigned r=4;r<6;++r)for(unsigned j=0;j<2;++j)rows<<' '<<memory.get(dsp56k::MemArea_Y,state.r[r].var+j);
+                            rows<<'\n';++captures;
+                        }
+                        if(samples && !single && core.getPC().var==0xad7) {
+                            auto state=core.readRegs();rows<<std::hex<<state.sr.var;
+                            for(unsigned j=0;j<10;++j)rows<<' '<<memory.get(dsp56k::MemArea_X,0xb30+(5+j)%10);
+                            for(unsigned j=4;j<7;++j)for(unsigned k=0;k<2;++k)
+                                rows<<' '<<memory.get(dsp56k::MemArea_Y,state.r[j].var^k);
+                            const unsigned frames=memory.get(dsp56k::MemArea_Y,0x4856c);if(!frames||frames>512){unexpected=true;break;}rows<<' '<<frames;
+                            for(unsigned j=0;j<frames;++j)rows<<' '<<(j?memory.get(dsp56k::MemArea_Y,state.r[2].var+j-1):((state.y.var>>24)&0xffffff));
+                            unsigned steps=0;
+                            do{core.execInterpreter();}while(core.getPC().var!=0xae7&&++steps<10000);
+                            if(core.getPC().var!=0xae7){unexpected=true;break;}
+                            for(unsigned j=0;j<frames;++j)rows<<' '<<memory.get(dsp56k::MemArea_X,state.r[1].var+j);
+                            state=core.readRegs();
+                            for(unsigned j=4;j<7;++j)for(unsigned k=0;k<2;++k)
+                                rows<<' '<<memory.get(dsp56k::MemArea_Y,state.r[j].var^k);
+                            rows<<'\n';++captures;
+                        }
+                        if(!samples && core.getPC().var==0xa05) {
+                            dsp56k::TReg24 cutoff,resonance;
+                            core.readReg(dsp56k::Reg_Y1,cutoff);core.readReg(dsp56k::Reg_Y0,resonance);
+                            const auto status=core.getSR().var;const auto gain=memory.get(dsp56k::MemArea_Y,0x46acd);
+                            // r4 points to generator/continuation dispatch data.
+                            dsp56k::TReg24 pointer;core.readReg(dsp56k::Reg_R4,pointer);
+                            const auto mode=memory.get(dsp56k::MemArea_X,pointer.var);
+                            unsigned steps=0;
+                            do{core.execInterpreter();}while(core.getPC().var!=0xa2d&&++steps<200);
+                            if(core.getPC().var!=0xa2d){unexpected=true;break;}
+                            rows<<std::hex<<status<<' '<<cutoff.var<<' '<<resonance.var<<' '<<gain<<' '<<mode;
+                            for(unsigned j=0;j<5;++j)rows<<' '<<memory.get(dsp56k::MemArea_X,0xb30+j);
+                            rows<<' '<<memory.get(dsp56k::MemArea_X,0x484b7)<<'\n';++captures;
+                        }
+                        core.execInterpreter();
+                    }
+                    done.store(true,std::memory_order_release);
+                });
+                unsigned pump=0;while(!done.load(std::memory_order_acquire)&&pump++<1024)render(256);
+                if(!done.load()||unexpected)throw std::runtime_error("Unexpected filter trace path");
+            }
+            rows.close();if(!rows || captures!=128)throw std::runtime_error("Incomplete filter entry trace");
+            return 0;
+        }
         if(argc==5) {
             if(std::string(argv[4])!="envelope-entries" && std::string(argv[4])!="envelope-release-entries")throw std::runtime_error("Unknown trace mode");
             if(dsp56k::g_useJIT)throw std::runtime_error("Envelope entry capture requires a separate full DSP56K_FORCE_INTERPRETER build; never mix execution modes");

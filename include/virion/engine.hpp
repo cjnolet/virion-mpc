@@ -21,7 +21,7 @@ public:
     // Allocates effect storage. The host must stop rendering before calling.
     void prepare(double sampleRate) {
         const double requested=bounded(sampleRate,8000.0,192000.0,48000.0);
-        if(ti2TablesLoaded_ && requested!=48000 && requested!=44100)
+        if((ti2TablesLoaded_ || ti2FiltersLoaded_) && requested!=48000 && requested!=44100)
             throw std::invalid_argument("TI2 envelopes require 44100 or 48000 Hz");
         sampleRate_ = requested;
         effects_.prepare(sampleRate_);
@@ -47,6 +47,21 @@ public:
         if(tables.attack.back()==0 || tables.decay[32]==0)return false;
         ti2Tables_=tables;ti2TablesLoaded_=true;refreshTI2Envelope();return true;
     }
+    bool setTI2FilterTables(const ti2::FilterTables& tables) {
+        if(activeVoices() || (sampleRate_!=44100 && sampleRate_!=48000))return false;
+        const auto valid=[](const auto& values) {
+            return std::all_of(values.begin(),values.end(),[](auto word){return word>=-8388608 && word<=8388607;});
+        };
+        if(!valid(tables.feedback)||!valid(tables.frequency))return false;
+        for(const auto& values:tables.gain)if(!valid(values))return false;
+        if(tables.hasAnalog) {
+            if(!valid(tables.analogResonance)||!valid(tables.analogWarp)||!valid(tables.exponential))return false;
+            if(std::any_of(tables.exponential.begin(),tables.exponential.end(),[](auto v){return v<=0;}))return false;
+        } else if(analogFilterMode(patch_.filter1Mode)||analogFilterMode(patch_.filter2Mode))return false;
+        ti2FilterTables_=tables;ti2FiltersLoaded_=true;
+        for(auto& voice:voices_)for(auto& lane:voice.lanes){lane.filter1={};lane.filter2={};}
+        return true;
+    }
     bool setWavetables(const WavetableLibrary* library) {
         if (!waveResourcesReady(patch_, library, classicWaves_)) return false;
         wavetables_ = library; return true;
@@ -60,6 +75,8 @@ public:
         arpPatterns_ = patterns; return true;
     }
     bool setPatch(Patch patch) {
+        if((analogFilterMode(patch.filter1Mode)||analogFilterMode(patch.filter2Mode)) &&
+            (!ti2FiltersLoaded_||!ti2FilterTables_.hasAnalog))return false;
         for (auto identity : patch.wavetableIds) if (identity > 99) return false;
         for (auto identity : patch.classicWaveIds) if (identity > 63) return false;
         patch = sanitized(patch, sampleRate_);
@@ -67,7 +84,8 @@ public:
         if (!arpeggiator_.configure(patch.arpeggiator, arpPatterns_)) return false;
         const bool arpChanged = patch.arpeggiator.mode != patch_.arpeggiator.mode;
         const bool modesChanged = patch.filter1Mode != patch_.filter1Mode ||
-            patch.filter2Mode != patch_.filter2Mode || patch.filterRouting != patch_.filterRouting;
+            patch.filter2Mode != patch_.filter2Mode || patch.filterRouting != patch_.filterRouting ||
+            patch.ti2ClassicFilters!=patch_.ti2ClassicFilters || patch.ti2Serial6!=patch_.ti2Serial6;
         const bool envelopeChanged=patch.ti2Amplitude!=patch_.ti2Amplitude ||
             patch.ti2AmplitudeControls!=patch_.ti2AmplitudeControls;
         patch_ = sanitized(patch, sampleRate_);
@@ -105,6 +123,9 @@ private:
         if(ti2TablesLoaded_)ti2Amplitude_=ti2::envelopeParameters(ti2Tables_,patch_.ti2AmplitudeControls,
             sampleRate_==44100?0x4406f7:0x3e8000);
     }
+    ti2::AnalogDither analogDither_;
+    ti2::FilterTables ti2FilterTables_{};
+    bool ti2FiltersLoaded_=false;
     ti2::EnvelopeTables ti2Tables_{};
     ti2::EnvelopeParameters ti2Amplitude_{};
     bool ti2TablesLoaded_=false;
@@ -149,7 +170,7 @@ public:
         for (auto& voice : voices_) { voice.held = false; release(voice); }
     }
     void panic() {
-        voices_ = {}; lfos_ = {}; effects_.reset(); arpeggiator_.reset(); sustain_ = false; serial_ = 0;
+        analogDither_={};voices_ = {}; lfos_ = {}; effects_.reset(); arpeggiator_.reset(); sustain_ = false; serial_ = 0;
         controls_[bend].reset(0.0); controls_[wheel].reset(0.0); controls_[pressure].reset(0.0);
     }
     std::size_t activeVoices() const {
@@ -382,6 +403,22 @@ private:
         }
         return result;
     }
+    void configureTI2Filter(Filter& filter,double hz,double q,FilterMode mode,bool serial6) {
+        auto shape=ti2::FilterShape::lowpass;
+        if(mode==FilterMode::highpass12 || mode==FilterMode::highpass24)shape=ti2::FilterShape::highpass;
+        else if(mode==FilterMode::bandpass)shape=ti2::FilterShape::bandpass;
+        else if(mode==FilterMode::notch)shape=ti2::FilterShape::notch;
+        const auto cutoffRaw=int32_t(std::llround(std::clamp(std::log2(hz/20.0)*127.0/10.0,0.0,127.0)*65536));
+        const auto resonance=int32_t(std::llround(std::sqrt(std::clamp((q-.5)/9.5,0.0,1.0))*127.0*65536));
+        const bool cascade=serial6 || mode==FilterMode::lowpass24 || mode==FilterMode::highpass24;
+        if(analogFilterMode(mode)) {
+            filter.configureAnalog(ti2::analogCoefficients(ti2FilterTables_,
+                ti2::filterCutoff(cutoffRaw,sampleRate_==44100?69238:-26908),resonance,patch_.analogDriveRaw),analogDither_.next());
+            return;
+        }
+        filter.configureTI2(ti2::filterCoefficients(ti2FilterTables_,
+            ti2::filterCutoff(cutoffRaw,sampleRate_==44100?69238:-26908),resonance,shape,cascade));
+    }
     void updateVoice(Voice& voice, const std::array<double, controlCount>& c, const Modulation& mod, double filterEnv) {
         const double base = voice.frequency * std::exp2((c[bend] + std::clamp(mod.pitch, -48.0, 48.0)) / 12.0) / sampleRate_;
         const double common = c[envAmount] * filterEnv + c[keyTrack] * (voice.note - 60.0) / 12.0 +
@@ -397,7 +434,12 @@ private:
             lane.dt2 = frequency * std::exp2(c[osc2Transpose] / 12.0 + c[detune] / 1200.0);
             lane.dt3 = frequency * std::exp2(c[osc3Transpose] / 12.0 + c[osc3Detune] / 1200.0);
             lane.dtSub = lane.dt1 * 0.5;
-            lane.filter1.configure(hz1, c[q1], sampleRate_); lane.filter2.configure(hz2, c[q2], sampleRate_);
+            if(analogFilterMode(patch_.filter1Mode)||(ti2FiltersLoaded_ && patch_.ti2ClassicFilters))
+                configureTI2Filter(lane.filter1,hz1,c[q1],patch_.filter1Mode,patch_.ti2Serial6);
+            else lane.filter1.configure(hz1,c[q1],sampleRate_);
+            if(analogFilterMode(patch_.filter2Mode)||(ti2FiltersLoaded_ && patch_.ti2ClassicFilters))
+                configureTI2Filter(lane.filter2,hz2,c[q2],patch_.filter2Mode,false);
+            else lane.filter2.configure(hz2,c[q2],sampleRate_);
             const double panPosition = std::clamp(c[pan] + mod.pan + position * c[unisonSpread], -1.0, 1.0);
             lane.panLeft = std::sqrt(1.0 - panPosition); lane.panRight = std::sqrt(1.0 + panPosition);
         }

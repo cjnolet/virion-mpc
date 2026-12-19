@@ -21,6 +21,13 @@ virion::VirusSingle source() {
 }
 int main() {
     using namespace virion;
+    auto profile=source();profile.parameters[53]=1;
+    check(importVirusSingle(profile).patch.ti2ClassicFilters && importVirusSingle(profile).patch.ti2Serial6,"classic Serial 6 profile retained");
+    profile.parameters[51]=4;check(importVirusSingle(profile).patch.filter1Mode==FilterMode::analog1,"Analog 1 Pole preserved without lowpass aliasing");
+    for(unsigned mode=4;mode<8;++mode){profile.parameters[51]=uint8_t(mode);
+        check(importVirusSingle(profile).patch.filter1Mode==FilterMode(unsigned(FilterMode::analog1)+mode-4),"all analog pole modes retained");}
+    profile.parameters[51]=0;profile.parameters[53]=3;check(!importVirusSingle(profile).patch.ti2ClassicFilters,"split routing excluded from classic profile");
+    profile.parameters[53]=1;profile.parameters[49]=1;check(!importVirusSingle(profile).patch.ti2ClassicFilters,"unrecovered saturation excluded from classic profile");
     auto raw=source();raw.parameters[286]=2;raw.parameters[19]=99;raw.parameters[17]=100;
     raw.parameters[300]=127;raw.parameters[291]=2;raw.parameters[24]=58;raw.parameters[320]=0;
     auto imported=importVirusSingle(raw);
@@ -91,7 +98,8 @@ int main() {
     for(auto& table:waves.tables) check(table.prepare({sine}),"synthetic wavetable prepares");
     for(auto& table:classic.tables) check(table.prepare({sine}),"synthetic classic wave prepares");
     for(unsigned i=1;i<64;++i) patterns.patterns[i].push_back({32768,65536,100});
-    Engine engine;engine.setWavetables(&waves);engine.setClassicWaveforms(&classic);engine.setArpPatterns(&patterns);
+    ti2::FilterTables filterTables;filterTables.hasAnalog=true;filterTables.exponential.fill(0x7fffff);
+    Engine engine;check(engine.setTI2FilterTables(filterTables),"synthetic analog resources install for bank integration");engine.setWavetables(&waves);engine.setClassicWaveforms(&classic);engine.setArpPatterns(&patterns);
     unsigned count=0;std::array<float,512> left{},right{};
     for(const auto* path: {"presets/ti-edm/EDM-Soundbank-1.mid","presets/ti-edm/EDM-Soundbank-2.mid"}) {
         std::ifstream input(path,std::ios::binary);VirusBank bank;

@@ -49,6 +49,8 @@ struct Patch {
     double cutoff2Hz = 1200.0, resonance2Q = 0.707;
     FilterRouting filterRouting = FilterRouting::serial;
     double filterBalance = 0.5;
+    bool ti2ClassicFilters=true,ti2Serial6=false;
+    std::uint8_t analogDriveRaw=64;
     // Cutoff modulation units are octaves; key tracking 1 follows semitones 1:1.
     double filterEnvelopeOctaves = 0.0, keyTracking = 0.0, velocityToCutoff = 0.0;
     double pan = 0.0;
@@ -118,6 +120,7 @@ inline Patch sanitized(Patch patch, double sampleRate) {
     patch.filterEnvelopeOctaves = bounded(patch.filterEnvelopeOctaves, -8.0, 8.0, 0.0);
     patch.keyTracking = bounded(patch.keyTracking, -2.0, 2.0, 0.0);
     patch.velocityToCutoff = bounded(patch.velocityToCutoff, -8.0, 8.0, 0.0);
+    patch.analogDriveRaw=std::min(patch.analogDriveRaw,std::uint8_t{127});
     patch.filterBalance = bounded(patch.filterBalance, 0.0, 1.0, 0.5);
     patch.pan = bounded(patch.pan, -1.0, 1.0, 0.0);
     for(auto& raw:patch.ti2AmplitudeControls)raw=std::min(raw,std::uint8_t{127});

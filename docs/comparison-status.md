@@ -263,3 +263,8 @@ path, including sustain slopes. The existing approximations remain available
 for controlled comparison. See [the integration report](research/ti2-envelope-integration.md)
 for all-bank measurements, firmware evidence, activation and remaining limits.
 Full EDM sound matching and CPU savings at equivalent sound remain unverified.
+
+The [recovered classic filter integration](research/ti2-filter-integration.md) now
+implements all eight main filter-1 modes and all four filter-2 modes, including
+recovered analog control/sample kernels. All 256 EDM presets have been compared;
+full sound parity remains unfinished.

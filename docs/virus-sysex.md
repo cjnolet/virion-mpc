@@ -98,8 +98,12 @@ waves 3–64 and TI tables must be supplied locally; they are not bundled. Wavet
 index/interpolation, unison distribution, slave-oscillator coupling and sync
 transfer functions remain uncalibrated. Unsupported oscillator modes use a saw
 fallback and warn. The importer selects native square/triangle sub shapes.
-Analog modes, sustain slopes, serial crossfeed, keyfollow anchors, poly LFO phase,
-and effect algorithms are not reproduced. Split routing becomes parallel with a
+All eight filter-1 modes, including the four analog pole modes, and all four
+filter-2 modes preserve their identities. The recovered native filter paths use
+local resources; analog playback requires version 2 data and rejects missing
+resources. See [filter validation](research/ti2-filter-integration.md). Separate
+saturation curves, complete envelope slopes, serial crossfeed, keyfollow anchors,
+poly LFO phase and effect algorithms remain unmatched. Split routing becomes parallel with a
 warning. Engine ranges still clamp the translated controls.
 
 Patch-volume settings use the [measured TI2 sine-output curve](research/ti2-volume-calibration.json).

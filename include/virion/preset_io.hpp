@@ -16,6 +16,7 @@ namespace detail {
 template<class Visitor> void visitPatch(Patch& patch, Visitor visit, bool advanced = true) {
 #define VIRION_FIELD(field) visit(#field, patch.field)
     if (advanced) {
+        VIRION_FIELD(ti2ClassicFilters);VIRION_FIELD(ti2Serial6);VIRION_FIELD(analogDriveRaw);
         VIRION_FIELD(ti2Amplitude);
         for(std::size_t i=0;i<5;++i)visit("ti2Amplitude"+std::to_string(i),patch.ti2AmplitudeControls[i]);
         VIRION_FIELD(subWaveform);
@@ -92,7 +93,7 @@ template<class T> constexpr int enumMaximum() {
     else if constexpr (std::is_same_v<T, FmMode>) return static_cast<int>(FmMode::exponential);
     else if constexpr (std::is_same_v<T, SubWaveform>) return static_cast<int>(SubWaveform::triangle);
     else if constexpr (std::is_same_v<T, UnisonCount>) return 8;
-    else if constexpr (std::is_same_v<T, FilterMode>) return static_cast<int>(FilterMode::bypass);
+    else if constexpr (std::is_same_v<T, FilterMode>) return static_cast<int>(FilterMode::analog4);
     else if constexpr (std::is_same_v<T, FilterRouting>) return static_cast<int>(FilterRouting::parallel);
     else if constexpr (std::is_same_v<T, LfoWave>) return static_cast<int>(LfoWave::sampleHold);
     else if constexpr (std::is_same_v<T, ModSource>) return static_cast<int>(ModSource::arpeggiator);
@@ -166,6 +167,9 @@ inline bool loadPreset(std::istream& input, Patch& destination, std::string* err
         if (!seen.count("oscillator1Semitones")) --expected;
         if (!seen.count("oscillator2Semitones")) --expected;
     }
+    if(advanced && !seen.count("analogDriveRaw"))--expected;
+    if(advanced && !seen.count("ti2ClassicFilters"))--expected;
+    if(advanced && !seen.count("ti2Serial6"))--expected;
     if(advanced && !seen.count("ti2Amplitude") &&
        std::none_of(seen.begin(),seen.end(),[](const auto& key){return key.rfind("ti2Amplitude",0)==0;}))expected-=6;
     if (seen.size() != expected) return fail("Incomplete preset");
