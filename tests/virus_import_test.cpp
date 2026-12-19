@@ -11,7 +11,7 @@ void check(bool value,const char* message) {
     if(!value) { std::cerr << "FAIL: " << message << '\n';std::exit(1); }
 }
 virion::VirusSingle source() {
-    virion::VirusSingle patch;
+    virion::VirusSingle patch;patch.parameters[36]=64;
     patch.parameters[17]=patch.parameters[22]=64;
     patch.parameters[20]=patch.parameters[25]=patch.parameters[93]=64;
     patch.parameters[130]=1;patch.parameters[133]=64;
@@ -21,6 +21,8 @@ virion::VirusSingle source() {
 }
 int main() {
     using namespace virion;
+    auto volume=source();volume.parameters[36]=0;check(importVirusSingle(volume).patch.oscillatorSectionGain==0,"osc volume zero mutes the complete section");
+    volume.parameters[36]=64;check(importVirusSingle(volume).patch.oscillatorSectionGain==1,"osc volume 64 is neutral");
     auto profile=source();profile.parameters[53]=1;
     check(importVirusSingle(profile).patch.ti2ClassicFilters && importVirusSingle(profile).patch.ti2Serial6,"classic Serial 6 profile retained");
     profile.parameters[51]=4;check(importVirusSingle(profile).patch.filter1Mode==FilterMode::analog1,"Analog 1 Pole preserved without lowpass aliasing");

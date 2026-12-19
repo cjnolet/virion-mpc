@@ -3,7 +3,20 @@
 
 namespace virion_visual {
 constexpr int visualStart=307,wavePoints=96,filterPoints=96;
-constexpr int visualCount=3*wavePoints+2*filterPoints+2*wavePoints;
+constexpr int primaryCount=3*wavePoints+2*filterPoints+2*wavePoints;
+constexpr int tableLayers=5,tableRearSegments=32,tableFrontSegments=64;
+constexpr int visualCount=primaryCount+3*(tableLayers*tableRearSegments+tableFrontSegments);
+constexpr int lineLevels=64,lineFrames=lineLevels*lineLevels;
+inline int quantize(double value){return std::clamp(int(std::lround(value*(lineLevels-1))),0,lineLevels-1);}
+inline float segment(double start,double end){return float(quantize(start)*lineLevels+quantize(end))/float(lineFrames-1);}
+template<class Sample> inline void curve(float* output,int segments,Sample sample,bool bipolar) {
+    std::array<double,97> values{};double peak=1e-6;
+    for(int point=0;point<=segments;++point){values[size_t(point)]=sample(point,segments);peak=std::max(peak,std::abs(values[size_t(point)]));}
+    for(int point=0;point<segments;++point) {
+        const auto value=[&](int p){return bipolar?.5+.44*values[size_t(p)]/peak:values[size_t(p)];};
+        output[point]=segment(value(point),value(point+1));
+    }
+}
 
 // Magnitude response of the engine's trapezoidal state-variable filter. This is
 // the static patch response, excluding envelopes, MIDI and audio-rate modulation.

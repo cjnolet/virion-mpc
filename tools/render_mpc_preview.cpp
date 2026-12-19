@@ -11,8 +11,21 @@ int main() {
         if(!plugin->ready()){std::cerr<<"EDM preset resource failure: "<<plugin->programName(program)<<'\n';return 1;}
     }
     plugin->setProgram(0);plugin->reset();
-    for(int n=0;n<4;++n){std::this_thread::sleep_for(std::chrono::milliseconds(30));plugin->process(ctx);}
-    std::cout<<"{\"presets_checked\":"<<plugin->numPrograms()<<",\"program\":"<<std::quoted(plugin->programName(0))<<",\"values\":[";
+    for(size_t osc=0;osc<3;++osc)for(int table=0;table<100;++table) {
+        plugin->set(kWavetableIdParameters[osc],float(table));plugin->process(ctx);
+        if(!plugin->ready() || plugin->getInt(kOscillatorModeParameters[osc])!=4){std::cerr<<"Wavetable selection failure\n";return 3;}
+    }
+    plugin->setProgram(0);plugin->reset();
+    for(int n=0;n<400;++n){std::this_thread::sleep_for(std::chrono::milliseconds(5));plugin->process(ctx);if(plugin->visualsReady())break;}
+    if(!plugin->visualsReady()){std::cerr<<"Visual frame did not settle\n";return 2;}
+    std::cout<<"{\"presets_checked\":"<<plugin->numPrograms()<<",\"program\":"<<std::quoted(plugin->programName(0))<<",\"browser_count\":"<<std::quoted(plugin->displayText(kBrowserCountIndex))<<",\"program_names\":[";
+    for(int i=0;i<plugin->numPrograms();++i){if(i)std::cout<<',';std::cout<<std::quoted(plugin->programName(i));}
+    std::cout<<"],\"values\":[";
+    for(int i=0;i<plugin->numParams();++i){if(i)std::cout<<',';std::cout<<std::setprecision(10)<<plugin->get(i);}
+    std::cout<<"],\"table_values\":[";
+    for(size_t osc=0;osc<3;++osc)plugin->set(kWavetableIdParameters[osc],float(5+osc*20));
+    for(int n=0;n<400;++n){std::this_thread::sleep_for(std::chrono::milliseconds(5));plugin->process(ctx);if(plugin->visualsReady())break;}
+    if(!plugin->visualsReady())return 4;
     for(int i=0;i<plugin->numParams();++i){if(i)std::cout<<',';std::cout<<std::setprecision(10)<<plugin->get(i);}
     std::cout<<"]}\n";
 }

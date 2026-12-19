@@ -13,6 +13,11 @@ import re
 import sys
 from types import SimpleNamespace
 import mpc_extra_panels
+import mpc_choice_panels
+import mpc_graphics as graphics
+import mpc_browser_preview
+import mpc_source_panels
+import mpc_skin_theme as theme
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -50,17 +55,17 @@ def build_pages(parameters):
         indices=[table[k] if k is not None else None for k in keys]
         used.update(i for i in indices if i is not None)
         pages.append(dict(section=section,title=title,params=indices,kind=kind))
-    page('MAIN','PERFORMANCE MACROS',[f'macro.{k}' for k in ['brightness','resonance','movement','character','attack','release','space','width']],'macros')
+    page('MAIN','PERFORMANCE MACROS',[f'macro.{k}' for k in ['brightness','resonance','movement','character','attack','release','space','width']]+['cutoffHz','resonanceQ','cutoff2Hz','resonance2Q'],'macros')
     used.add(table['gain']) # real master control is repeated in each page header
-    page('OSC','OSCILLATORS',[
-        'oscillator1Semitones','pulseWidth','classic0.shape','wavetable0.position',
-        'oscillator2Semitones','detuneCents','pulseWidth2','wavetable1.position',
-        'oscillator3Semitones','oscillator3DetuneCents','oscillator3Level','wavetable2.position'],'oscillators')
-    used.update(table[f'oscillator{i}'] for i in (1,2,3))
-    page('OSC','WAVETABLES',[key for i in range(3) for key in [f'wavetable{i}.id',f'wavetable{i}.interpolate',f'classic{i}.id',f'classic{i}.shape']],'oscillators')
+    page('OSC','OSCILLATORS',[key for osc in (0,1) for key in mpc_source_panels.source_keys(osc)]+['unison'],'sources')
+    pages[-1].update(source_ids=[0,1],mixer=False)
+    page('OSC','OSC 3 / MIXER',mpc_source_panels.source_keys(2)+['oscillatorMix','oscillatorSectionGain','oscillator3Level','subLevel','noiseLevel','ringModLevel'],'sources')
+    pages[-1].update(source_ids=[2],mixer=True)
     other=[p['id'] for i,p in enumerate(parameters) if i not in used and p['id'] not in ('ti2ClassicFilters','ti2Serial6','analogDriveRaw') and
            not p['id'].startswith(('ti2Amplitude','amplitude','filter','mod','lfo','arp','effects','cutoff','resonance','keyTracking','velocityToCutoff','pan'))]
-    for start in range(0,len(other),16):page('OSC','OSC COMMON',other[start:start+16])
+    other=list(dict.fromkeys(other+['detuneCents','oscillator3DetuneCents','pulseWidth','pulseWidth2']))
+    assert len(other)<=16,'OSC More must fit one scene'
+    page('OSC','OSC COMMON',other)
     page('FILTER','DUAL FILTERS',[
         'cutoffHz','resonanceQ','filter1Mode',None,'cutoff2Hz','resonance2Q','filter2Mode',None],'filterpanels')
     page('FILTER','FILTER COMMON',['filterRouting','filterBalance','filterEnvelopeOctaves','keyTracking','velocityToCutoff','pan','ti2ClassicFilters','ti2Serial6','analogDriveRaw'])
@@ -84,7 +89,7 @@ def build_pages(parameters):
     return pages
 
 
-def group_shape_tabs(ui,tabs,qlinks,layout,define,label):
+def group_shape_tabs(ui,tabs,qlinks,layout,define,label,params):
     """Three native substates, with secondary settings in local More scenes."""
     def get(node,key):return next(v for k,v in node if k==key)
     def put(node,key,value):
@@ -92,12 +97,12 @@ def group_shape_tabs(ui,tabs,qlinks,layout,define,label):
             if k==key:node[i]=(k,value);return
         node.append((key,value))
     sections=['MAIN','OSC','SHAPE','MOD','FX','ARP']
-    details={'FILTER COMMON':'DUAL FILTERS','AMPLITUDE DETAIL':'FOUR ENVELOPES'}
+    details={'OSC COMMON':'OSCILLATORS','FILTER COMMON':'DUAL FILTERS','AMPLITUDE DETAIL':'FOUR ENVELOPES'}
     bytitle={page['title']:i for i,page in enumerate(layout)}
     for detail,title in details.items():
         parent=bytitle[title];extra=bytitle[detail]
         root=get(tabs[parent],'componentDefinition');children=get(root,'componentsData')
-        handle='Local/2/details'
+        handle=f"Parameter {next(i for i,p in enumerate(params) if p['id']==('ui.osc.details' if detail=='OSC COMMON' else 'ui.filter.details' if detail=='FILTER COMMON' else 'ui.envelope.details'))}"
         for node in children:mpc_extra_panels.when(node,'IndexedEnabling/0/2/'+handle,ui)
         # The detail scene keeps every original control and its background.
         key='MoreScene'+str(parent)
@@ -107,7 +112,7 @@ def group_shape_tabs(ui,tabs,qlinks,layout,define,label):
         # define() appends to the shared native component definitions.
         scene=ui.entry('More settings',key,ui.obj(('version',1),('handleName','Data')),
                        '0 0 1280 628','Children','Hide','Always',
-                       invalidating=['IndexedEnabling/1/2/'+handle])
+                       remap=[('Data','Parameter 0')],invalidating=['IndexedEnabling/1/2/'+handle])
         # A background Image is emitted first inside the scene, at native size.
         get(definitions,'componentsData').insert(0,ui.entry('More background','Image',
             ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image',layout[extra]['background'])),
@@ -128,7 +133,7 @@ def group_shape_tabs(ui,tabs,qlinks,layout,define,label):
         original=page['section'];section='SHAPE' if original in ('FILTER','ENV','LFO') else original
         page['section']=section;page['function_key']=sections.index(section)
         if page.get('is_more'):
-            page['subtab']=0 if original=='FILTER' else 1
+            page['subtab']=1 if original=='ENV' else 0
             continue
         sub=counts.get(section,0);counts[section]=sub+1;page['subtab']=sub
         put(tab,'fnKeyIndex',sections.index(section));put(tab,'fnKeySubIndex',sub)
@@ -141,23 +146,10 @@ def group_shape_tabs(ui,tabs,qlinks,layout,define,label):
 
 
 def make_assets(out):
-    for size in (64,80,112,132):
+    for size in (48,64,80,112,132):
         for bipolar in (False,True):
             strip=Image.new('RGBA',(size,size*127))
-            for frame in range(127):
-                scale=2;im=Image.new('RGBA',(size*scale,size*scale));d=ImageDraw.Draw(im)
-                b=(8,8,size*scale-8,size*scale-8)
-                d.ellipse((15,18,size*scale-6,size*scale-3),fill='#0a0b0d')
-                d.ellipse(b,fill='#292b2f',outline='#51545a',width=2)
-                d.arc(b,135,405,fill='#3c3e44',width=10)
-                angle=135+270*frame/126
-                start=270 if bipolar else 135
-                if abs(angle-start)>.1:d.arc(b,min(angle,start),max(angle,start),fill=RED,width=10)
-                center=size
-                a=math.radians(angle);r=size*.65
-                d.line((center+math.cos(a)*r*.72,center+math.sin(a)*r*.72,center+math.cos(a)*r,center+math.sin(a)*r),fill=WHITE,width=4)
-                im=im.resize((size,size),Image.Resampling.LANCZOS)
-                strip.paste(im,(0,frame*size))
+            for frame in range(127):strip.paste(theme.knob(size,bipolar,frame),(0,frame*size))
             strip.save(out/f'knob-{size}-{"bi" if bipolar else "uni"}.png')
     for width in (268,190,128,100):
         strip=Image.new('RGBA',(width,40*127))
@@ -170,11 +162,10 @@ def make_assets(out):
             strip.paste(im,(0,frame*40))
         strip.save(out/f'fader-{width}.png')
     for on in (False,True):
-        im=Image.new('RGBA',(268,48));d=ImageDraw.Draw(im)
-        d.rounded_rectangle((0,0,267,47),radius=6,fill='#9f1830' if on else '#292c31',outline=RED if on else '#5b5e66',width=2)
+        im=theme.switch_art((268,48),on);d=ImageDraw.Draw(im)
         d.text((134,24),'ON' if on else 'OFF',font=font(22,True),anchor='mm',fill=WHITE)
         im.save(out/f'toggle-{"on" if on else "off"}.png')
-    for name,width,height,colour in [('wave-point.png',4,112,RED),('lfo-point.png',6,112,RED),('filter-red.png',6,156,RED),('filter-grey.png',6,156,'#d2d4db')]:
+    for name,width,height,colour in [('wave-point.png',4,112,RED),('lfo-point.png',6,192,RED),('filter-red.png',6,236,RED),('filter-grey.png',6,236,'#d2d4db')]:
         strip=Image.new('RGBA',(width,height*128))
         for frame in range(128):
             d=ImageDraw.Draw(strip);y=frame*height+round((1-frame/127)*(height-3))+1
@@ -193,9 +184,16 @@ def build(sdk):
     previews=PROJECT/'build/previews';previews.mkdir(parents=True,exist_ok=True)
     make_assets(out)
     mpc_extra_panels.assets(out,font)
+    mpc_source_panels.assets(out,font)
+    graphics.make_assets(out)
     definitions=[];tabs=[];qlinks=[];layout=[]
     def label(name,text,bounds,size=20,colour='ffb8bac0',kind='Text',align='left',unit=''):
         data=ui.label_data(kind,colour,size,align,text if kind=='Text' else None)
+        if kind=='Text' and name in ('name','caption','osc','filter') and size>=19:
+            style=next(v for k,v in data if k=='textStyle')
+            native_font=next(v for k,v in style if k=='font')
+            for pos,(key,val) in enumerate(native_font):
+                if key=='style':native_font[pos]=(key,'Bold')
         if kind=='Value' and unit:
             data=ui.Obj([(key,f'WithSuffix[ {unit}]/Data' if key=='handleName' else val) for key,val in data])
         return ui.entry(name,'Label',data,bounds,'No','Show','Always')
@@ -208,21 +206,38 @@ def build(sdk):
         p=params[index];key=f'p{index}-{style}';exists=any(k==key for k in defined)
         if not exists:
             defined.add(key)
-            title=caption or p['name']
-            bipolar=p['min']<0
+            title=caption or theme.title(p)
+            bipolar=p['min']<0 or (style=='mixer' and p['id']=='oscillatorMix')
             overlay='menu overlay' if p['kind'] in ('choice','bool') else 'knob bipolar' if bipolar else 'knob overlay'
             children=[]
-            if p['kind']=='choice' or p.get('menuChoices'):
-                children=[label('name',title,f'10 0 {w-20} 24',16 if style=='compact' else 19),label('value',None,f'10 26 {w-56} {h-28}',20 if style=='compact' else 24,'fff4f3ef','Value'),label('arrow','v',f'{w-38} 26 28 {h-28}',20,'fff4f3ef')]
+            if (p['kind']=='choice' or p.get('menuChoices')) and p['id'] not in ('unison','oscillatorMix','oscillatorSectionGain','oscillator3Level','subLevel','noiseLevel','ringModLevel'):
+                children=[label('name',title,f'10 0 {w-20} 24',12 if style=='source' else 15 if style=='mixer' else 14 if style=='wtmini' else 16 if style=='compact' else 19),label('value',None,f'6 26 {w-24} {h-28}',12 if style=='source' else 16 if style=='wtmini' else 20 if style=='compact' else 24,'fff4f3ef','Value'),label('arrow','v',f'{w-24} 26 20 {h-28}',20,'fff4f3ef')]
+                if style=='source':children.insert(0,ui.entry('menu background','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image','source-menu-background.png')),'0 24 88 74','No','Show','Always'))
             elif style=='macro':
-                children=[label('name',title.upper(),f'0 0 {w} 32',24,'fff4f3ef',align='horizontallyCentred verticallyCentred'),
-                    ui.entry('dial','Knob',ui.knob_filmstrip_data('knob-112-uni.png',127),f'{(w-112)//2} 30 112 112','No','Show','Always'),
-                    label('value',None,f'0 146 {w} 34',27,'fff4f3ef','Value',align='horizontallyCentred verticallyCentred',unit=p['unit'])]
+                hint=theme.MACRO_HINTS[index-1]
+                children=[label('name',title.upper(),'0 0 288 24',20,'fff4f3ef',align='horizontallyCentred verticallyCentred'),
+                    ui.entry('dial','Knob',ui.knob_filmstrip_data('knob-80-uni.png',127),'28 22 80 80','No','Show','Always'),
+                    label('value',None,'124 40 154 40',25,'fff4f3ef','Value',unit=p['unit']),
+                    label('hint',hint,'0 100 288 24',16,'ffb8bac0',align='horizontallyCentred verticallyCentred')]
+            elif style=='source':
+                children=[label('name',title,'0 0 88 18',12,'fff4f3ef',align='horizontallyCentred verticallyCentred'),ui.entry('dial','Knob',ui.knob_filmstrip_data(f'knob-64-{"bi" if bipolar else "uni"}.png',127),'12 18 64 64','No','Show','Always'),label('value',None,'0 82 88 18',14,'fff4f3ef','Value',align='horizontallyCentred verticallyCentred',unit=p['unit'])]
+            elif style=='mixer':
+                children=[label('name',title,'0 0 192 24',15,'fff4f3ef'),ui.entry('dial','Knob',ui.knob_filmstrip_data(f'knob-64-{"bi" if bipolar else "uni"}.png',127),'0 28 64 64','No','Show','Always'),label('value',None,'76 36 112 48',21,'fff4f3ef','Value')]
+            elif style=='unisonHeader':
+                children=[label('name','UNISON','0 0 86 48',16,'fff4f3ef'),ui.entry('dial','Knob',ui.knob_filmstrip_data('knob-48-uni.png',127),'96 0 48 48','No','Show','Always'),label('value',None,'158 0 64 48',23,'fff4f3ef','Value')]
+            elif style=='mainfilter':
+                children=[label('name',title,'8 0 272 24',17,'fff4f3ef'),ui.entry('dial','Knob',ui.knob_filmstrip_data('knob-80-uni.png',127),'8 24 80 80','No','Show','Always'),label('value',None,'102 42 180 44',25,'fff4f3ef','Value',unit=p['unit'])]
+            elif style=='wtmini':
+                children=[label('name',title,'0 0 120 22',14,'fff4f3ef',align='horizontallyCentred verticallyCentred')]
+                if p['kind']=='bool':children.append(ui.entry('toggle','Button',ui.button_data('chip-on.png','chip-off.png',1,1),'10 26 100 48','Yes','Show','Always'))
+                else:children.extend([ui.entry('dial','Knob',ui.knob_filmstrip_data('knob-48-uni.png',127),'0 26 48 48','No','Show','Always'),label('value',None,'52 30 68 44',17,'fff4f3ef','Value',unit=p['unit'])])
+            elif style=='oscmini':
+                children=[label('name',title,'0 0 176 24',17,'fff4f3ef',align='horizontallyCentred verticallyCentred')]
+                if p['kind']=='bool':children.append(ui.entry('toggle','Button',ui.button_data('chip-on.png','chip-off.png',1,1),'38 42 100 48','Yes','Show','Always'))
+                else:children.extend([ui.entry('dial','Knob',ui.knob_filmstrip_data(f'knob-80-{"bi" if bipolar else "uni"}.png',127),'0 30 80 80','No','Show','Always'),label('value',None,'84 48 92 54',21,'fff4f3ef','Value',unit=p['unit'])])
             elif style=='compact':
                 if p['kind']=='bool':
                     children=[label('name',title,'10 0 268 22',16),ui.entry('toggle','Button',ui.button_data('toggle-on.png','toggle-off.png',1,1),'10 22 268 48','Yes','Show','Always')]
-                elif p['unit']=='%':
-                    children=[label('name',title,'10 0 184 24',16),label('value',None,'188 0 90 24',18,'fff4f3ef','Value',align='right',unit=p['unit']),ui.entry('fader','Knob',ui.knob_filmstrip_data('fader-268.png',127,'Horizontal'),'10 26 268 40','No','Show','Always')]
                 else:
                     children=[ui.entry('dial','Knob',ui.knob_filmstrip_data(f'knob-64-{"bi" if bipolar else "uni"}.png',127),'4 3 64 64','No','Show','Always'),label('name',title,'80 0 200 32',17),label('value',None,'80 36 200 30',22,'fff4f3ef','Value',unit=p['unit'])]
             elif style=='envmini':
@@ -234,7 +249,7 @@ def build(sdk):
             elif p['kind']=='bool':
                 children=[label('name',title,f'10 2 {w-20} 40',20),
                     ui.entry('toggle','Button',ui.button_data('toggle-on.png','toggle-off.png',1,1),'10 52 268 48','Yes','Show','Always')]
-            elif (p['unit']=='%' and not p['id'].startswith(('amplitude','ti2Amplitude','filterEnvelope','modEnvelope'))) or p['id'].startswith('arpStep'):
+            elif p['id'].startswith('arpStep'):
                 children=[label('name',title,f'10 0 {w-20} 32',20),
                     ui.entry('fader','Knob',ui.knob_filmstrip_data('fader-268.png',127,'Horizontal'),'10 38 268 40','No','Show','Always'),
                     label('value',None,f'10 80 {w-20} 30',24,'fff4f3ef','Value',align='right',unit=p['unit'])]
@@ -243,51 +258,69 @@ def build(sdk):
                     label('name',title,f'94 8 {w-104} 48',19),
                     label('value',None,f'94 64 {w-104} 36',25,'fff4f3ef','Value',unit=p['unit'])]
             focus=ui.entry('focus','Focus',ui.focus_data('ffed2443'),f'0 0 {w} {h}','No','Show','WhenFocussed')
-            actions=[ui.action('Mouse Down','Q-Link','Data'),ui.action('Mouse Down','Show Overlay','Data','menu overlay'),ui.action('Enter Pressed','Show Overlay','Data','menu overlay')] if p['kind']=='choice' or p.get('menuChoices') else ui.control_actions(overlay)
+            actions=[ui.action('Mouse Down','Q-Link','Data'),ui.action('Mouse Down','Show Overlay','Data','menu overlay'),ui.action('Enter Pressed','Show Overlay','Data','menu overlay')] if (p['kind']=='choice' or p.get('menuChoices')) and p['id'] not in ('unison','oscillatorMix','oscillatorSectionGain','oscillator3Level','subLevel','noiseLevel','ringModLevel') else ui.control_actions(overlay)
             define(key,[focus]+children,actions)
-        return ui.entry(p['name'],key,ui.obj(('version',1),('handleName','Data')),f'{x} {y} {w} {h}','Yes','Hide','Always',remap=[('Data',f'Parameter {index}')])
+        return ui.entry(theme.title(p),key,ui.obj(('version',1),('handleName','Data')),f'{x} {y} {w} {h}','Yes','Hide','Always',remap=[('Data',f'Parameter {index}')])
     defined=set()
     byid={p['id']:i for i,p in enumerate(params)}
     def graph_image(name,file,bounds,index):
         return ui.entry(name,'Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',file),('numFrames',128),('handleName',f'Parameter {index}')),bounds,'No','Show','Always')
+    def line_segment(name,file,x,y,step,height,kind,channel,point,layer=None):
+        result=[]
+        for bank in (0,1):
+            index=byid[graphics.key(bank,kind,channel,point,layer)]
+            result.append(ui.entry(name+f' bank {bank}','Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',file),('numFrames',graphics.FRAMES),('handleName',f'Parameter {index}')),f'{x-1} {y} {step+2} {height}','No','Show','Always',invalidating=[f'IndexedEnabling/{bank}/2/Parameter {byid["visual.frame"]}']))
+        return result
     for pi,page in enumerate(pages):
         section=page['section'];sub=subcounts.get(section,0);subcounts[section]=sub+1
         assert sub<8
-        surface=Image.new('RGB',(1280,628),BG);d=ImageDraw.Draw(surface)
-        d.rectangle((0,0,1279,72),fill='#1e1f22');d.line((24,72,1256,72),fill=EDGE,width=2)
-        d.text((26,22),'V I R I O N',font=font(26,True),fill=WHITE)
-        d.rectangle((25,56,187,59),fill=RED)
-        d.text((226,25),page['title'],font=font(22,True),fill=WHITE)
-        d.text((25,603),'FREQHEADS   /   NATIVE ENGINE',font=font(14),fill=MUTED)
-        d.text((1256,603),f'{section}   {sub+1:02d}    |    DOUBLE-TAP TO EDIT',font=font(14),fill=MUTED,anchor='ra')
+        surface=theme.surface();d=theme.PanelDraw(surface)
+        d.text((26,18),'VIRION',font=font(33,True),fill=WHITE)
+        d.text((226,25),'PERFORMANCE' if page['kind']=='macros' else page['title'],font=font(20,True),fill=WHITE)
+        d.text((25,603),'FREQHEADS  /  VIRION',font=font(14),fill=MUTED)
+        footer=f'{section}   {sub+1:02d}'
+        if section in ('FILTER','ENV','LFO'):footer='FILTER / ENV / LFO   '+str({'FILTER':1,'ENV':2,'LFO':3}[section])+'/3'
+        d.text((1256,603),footer,font=font(14),fill=MUTED,anchor='ra')
         children=[];rects=[];slots=[];mapping={f'Q-Link {n}':-1 for n in range(1,17)}
         # Real master control, duplicated on every page. Value is bound to Parameter 0.
         master_name=f'master-{pi}'
-        define(master_name,[label('name','MASTER','0 0 72 28',16),
-              ui.entry('dial','Knob',ui.knob_filmstrip_data('fader-190.png',127,'Horizontal'),'76 6 190 40','No','Show','Always'),
-              label('value',None,'268 0 62 40',21,'fff4f3ef','Value',align='right',unit='%')],ui.control_actions('knob overlay'))
-        children.append(ui.entry('Master',master_name,ui.obj(('version',1),('handleName','Data')),'924 16 332 44','Yes','Hide','Always',remap=[('Data','Parameter 0')]))
+        define(master_name,[label('name','MASTER','0 0 120 20',15,'fff4f3ef',align='right'),
+              label('value',None,'0 20 120 28',20,'fff4f3ef','Value',align='right',unit='%'),
+              ui.entry('dial','Knob',ui.knob_filmstrip_data('knob-48-uni.png',127),'140 0 48 48','No','Show','Always')],ui.control_actions('knob overlay'))
+        children.append(ui.entry('Master',master_name,ui.obj(('version',1),('handleName','Data')),'1068 12 188 48','Yes','Hide','Always',remap=[('Data','Parameter 0')]))
         status_index=next(i for i,p in enumerate(params) if p['id']=='resource.status')
-        status=ui.label_data('Value','fff4f3ef',18,'horizontallyCentred verticallyCentred')
-        children.append(ui.entry('Resource status','Label',status,'410 590 450 32','No','Show','Always',remap=[('Data',f'Parameter {status_index}')]))
+        status=ui.label_data('Value','ffb8bac0',14,'horizontallyCentred verticallyCentred')
+        children.append(ui.entry('Resource status','Label',status,'490 595 300 28','No','Show','Always',remap=[('Data',f'Parameter {status_index}')]))
         if page['kind']=='macros':
             mpc_extra_panels.browser(SimpleNamespace(ui=ui,byid=byid,page=page,draw=d,params=params,font=font,children=children,slots=slots,mapping=mapping,define=define,label=label,definitions=definitions))
-            for n,index in enumerate(page['params']):
-                row,col=divmod(n,4);x=24+310*col;y=164+210*row
-                d.rounded_rectangle((x-4,y-8,x+292,y+190),radius=9,fill=PANEL,outline=EDGE)
-                node=control(index,x,y,288,184,'macro');mpc_extra_panels.when(node,'IndexedEnabling/0/2/Local/2/presetOpen',ui)
-                children.append(node);slots.append(dict(index=index,x=x,y=y,w=288,h=184,style='macro'))
+            d.rounded_rectangle((24,156,1256,454),radius=8,fill=PANEL,outline=EDGE)
+            d.text((42,166),'PERFORMANCE MACROS',font=font(17,True),fill=WHITE)
+            d.line((42,190,1238,190),fill='#626365');d.line((42,320,1238,320),fill='#626365')
+            for xx in (326,636,946):
+                d.line((xx,196,xx,312),fill='#626365');d.line((xx,326,xx,446),fill='#626365')
+            for n,index in enumerate(page['params'][:8]):
+                row,col=divmod(n,4);x=24+310*col;y=194+132*row
+                node=control(index,x,y,288,124,'macro');mpc_extra_panels.when(node,f"IndexedEnabling/0/2/Parameter {byid['ui.presets.open']}",ui)
+                children.append(node);slots.append(dict(index=index,x=x,y=y,w=288,h=124,style='macro'))
                 mapping[f'Q-Link {13+col-row*4}']=index
-            rects=['16 156 1234 200','16 366 1234 200']
+            d.rounded_rectangle((24,466,1256,584),radius=8,fill=PANEL,outline=EDGE)
+            for n,index in enumerate(page['params'][8:]):
+                x=24+310*n
+                caption=['FILTER 1 CUTOFF','FILTER 1 RESONANCE','FILTER 2 CUTOFF','FILTER 2 RESONANCE'][n]
+                node=control(index,x,472,288,108,'mainfilter',caption)
+                mpc_extra_panels.when(node,f"IndexedEnabling/0/2/Parameter {byid['ui.presets.open']}",ui)
+                children.append(node);slots.append(dict(index=index,x=x,y=472,w=288,h=108,style='mainfilter',caption=caption));mapping[f'Q-Link {5+n}']=index
+            rects=['20 192 1236 128','20 324 1236 128','20 470 1236 112']
         elif page['kind'] in ('envelopes','envelopepanels'):
             for row,title in enumerate(['AMP','FILTER','MOD 1','MOD 2']):
                 panel_x=24+628*(row%2);panel_y=88+248*(row//2)
                 y=panel_y
                 d.rounded_rectangle((panel_x,y,panel_x+604,y+240),radius=8,fill=PANEL,outline=EDGE)
                 d.text((panel_x+14,y+10),title+' ENVELOPE',font=font(21,True),fill=WHITE)
-                env=ui.obj(('version',1),('envelopeType','ADSR'),('envelopeStyle','WithHeader'),('envelopeName',title),
-                    ('backgroundColour','ff212225'),('scaleColour','ff393b40'),('lineColour','ffed2443'),('fillColour','35ed2443'),
-                    ('highlightColour','ffffffff'),('lineWidth',2),('handleWidth',24),('handleHeight',24),('handleShape','Circle'),
+                d.rounded_rectangle((panel_x+12,y+34,panel_x+592,y+130),radius=4,fill='#18191d')
+                env=ui.obj(('version',1),('envelopeType','ADSR'),('envelopeStyle','WithoutHeader'),('envelopeName',title),
+                    ('backgroundColour','ff111213'),('scaleColour','ff393b40'),('lineColour','ffed2443'),('fillColour','35ed2443'),
+                    ('highlightColour','ffffffff'),('lineWidth',3),('handleWidth',24),('handleHeight',24),('handleShape','Circle'),
                     ('handleLineWidth',2),('handleLineColour','ffffffff'),('handleFillColour','ff212225'),('handleTextColour','ffffffff'),
                     ('handleLineWidthOnPressed',2),('handleLineColourOnPressed','ffffffff'),('handleFillColourOnPressed','ffed2443'),
                     ('handleTextColourOnPressed','ffffffff'),('handleArrowLineColourOnPressed','ffffffff'),('handleArrowFillColourOnPressed','ffed2443'))
@@ -300,14 +333,18 @@ def build(sdk):
                     children.append(control(index,x,cy,136,104,'envmini'));slots.append(dict(index=index,x=x,y=cy,w=136,h=104,style='envmini'))
                     mapping[f'Q-Link {13+col-row*4}']=index
                 rects.append(f'{panel_x+10} {y+126} 576 112')
-        elif mpc_extra_panels.build(SimpleNamespace(ui=ui,byid=byid,page=page,sub=sub,draw=d,params=params,font=font,children=children,slots=slots,mapping=mapping,rects=rects,define=define,label=label,control=control,graph_image=graph_image)):
+        elif mpc_source_panels.build(SimpleNamespace(ui=ui,byid=byid,page=page,draw=d,params=params,font=font,children=children,slots=slots,mapping=mapping,rects=rects,define=define,label=label,control=control,definitions=definitions,line_segment=line_segment)):
+            pass
+        elif mpc_extra_panels.build(SimpleNamespace(ui=ui,byid=byid,page=page,sub=sub,draw=d,params=params,font=font,children=children,slots=slots,mapping=mapping,rects=rects,define=define,label=label,control=control,graph_image=graph_image,line_segment=line_segment)):
             pass
         else:
             if page['kind']=='oscillators':
                 for osc in range(3):
                     x=24+420*osc;wave=byid[f'oscillator{osc+1}'];tune=byid[f'oscillator{osc+1}Semitones']
                     d.rounded_rectangle((x,88,x+392,584),radius=8,fill=PANEL,outline=EDGE)
-                    d.line((x+4,198,x+388,198),fill=EDGE)
+                    d.rounded_rectangle((x+4,140,x+388,256),radius=5,fill='#18191d')
+                    d.rounded_rectangle((x+4,92,x+388,138),radius=4,fill='#18191d')
+                    d.line((x+8,198,x+384,198),fill='#383a3b')
                     title=f'WaveSelect{osc}'
                     if title not in defined:
                         defined.add(title)
@@ -315,34 +352,49 @@ def build(sdk):
                     children.append(ui.entry(f'Oscillator {osc+1} mode',title,ui.obj(('version',1),('handleName','Data')),f'{x} 92 392 48','Yes','Show','Always',remap=[('Data',f'Parameter {wave}')]))
                     slots.append(dict(index=wave,x=x,y=92,w=392,h=48,style='mode'))
                     mapping[f'Q-Link {16-4*osc}']=wave
-                    for point in range(96):children.append(graph_image(f'Osc {osc+1} wave {point}','wave-point.png',f'{x+4+point*4} 142 4 112',byid[f'visual.wave.{osc}.{point}']))
-                    for mode in range(6):
-                        xp=byid[f'wavetable{osc}.position'] if mode==4 else byid[f'classic{osc}.shape'] if mode==5 else byid['pulseWidth2' if osc==1 else 'pulseWidth'] if mode==2 else wave
-                        yp=byid[f'wavetable{osc}.id'] if mode==4 else byid[f'classic{osc}.id'] if mode==5 else tune
-                        children.append(ui.entry(f'Osc {osc+1} visual editor mode {mode}','XYPad',ui.obj(('version',1),('xPositionHandle',f'Parameter {xp}'),('yPositionHandle',f'Invert/Parameter {yp}'),('image','puck-red.png')),f'{x+4} 142 384 112','No','Hide','Always',invalidating=[f'IndexedEnabling/{mode}/6/Parameter {wave}']))
+                    if page.get('table3d'):
+                        d.rounded_rectangle((x+4,140,x+388,368),radius=5,fill='#18191d')
+                        for layer in range(5):
+                            xx=x+32+(4-layer)*14;yy=146+layer*24
+                            for point in range(32):children.extend(line_segment(f'Table {osc+1} plane {layer} line {point}','table-line-grey.png',xx+point*8,yy,8,112,'table',osc,point,layer))
+                        for point in range(64):children.extend(line_segment(f'Table {osc+1} active line {point}','table-line-red.png',x+32+point*4,242,4,112,'table',osc,point,5))
+                        d.line((x+344,258,x+288,354),fill='#41474c');d.line((x+88,258,x+32,354),fill='#41474c')
+                        d.text((x+12,350),'SCAN',font=font(12),fill=MUTED)
+                        children.append(ui.entry(f'Wavetable {osc+1} scan editor','XYPad',ui.obj(('version',1),('xPositionHandle',f'Parameter {byid[f"wavetable{osc}.position"]}'),('yPositionHandle',f'Parameter {byid[f"wavetable{osc}.id"]}'),('image','puck-red.png')),f'{x+4} 142 384 224','No','Show','Always'))
+                    else:
+                        for point in range(96):children.extend(line_segment(f'Osc {osc+1} line {point}','wave-line.png',x+4+point*4,142,4,112,'wave',osc,point))
+                        for mode in range(6):
+                            xp=byid[f'wavetable{osc}.position'] if mode==4 else byid[f'classic{osc}.shape'] if mode==5 else byid['pulseWidth2' if osc==1 else 'pulseWidth'] if mode==2 else wave
+                            yp=byid[f'wavetable{osc}.id'] if mode==4 else byid[f'classic{osc}.id'] if mode==5 else tune
+                            children.append(ui.entry(f'Osc {osc+1} visual editor mode {mode}','XYPad',ui.obj(('version',1),('xPositionHandle',f'Parameter {xp}'),('yPositionHandle',f'Parameter {yp}'),('image','puck-red.png')),f'{x+4} 142 384 112','No','Hide','Always',invalidating=[f'IndexedEnabling/{mode}/6/Parameter {wave}']))
                 for n,index in enumerate(page['params']):
-                    osc,row=divmod(n,4);x=76+420*osc;y=280+76*row
-                    children.append(control(index,x,y,288,70,'compact'));slots.append(dict(index=index,x=x,y=y,w=288,h=70,style='compact'))
-                    mapping[f'Q-Link {13+osc-4*row}']=index
-                rects=[f'{74+420*osc} 278 292 302' for osc in range(3)]+['24 92 1232 48']
+                    if page.get('table3d'):
+                        osc,row=divmod(n,5);x=32+420*osc+128*(row%3);y=386+96*(row//3);w=120;h=90;style='wtmini'
+                    else:
+                        osc,row=divmod(n,4);x=32+420*osc+192*(row%2);y=280+146*(row//2);w=176;h=132;style='oscmini'
+                    children.append(control(index,x,y,w,h,style));slots.append(dict(index=index,x=x,y=y,w=w,h=h,style=style))
+                    if row<4:mapping[f'Q-Link {13+osc-4*row}']=index
+                rects=[] if page.get('table3d') else [f'{28+420*osc} 276 376 286' for osc in range(3)]+['24 92 1232 48']
             if page['kind']=='filterpanels':
                 for f in range(2):
-                    x=24+628*f;d.rounded_rectangle((x,88,x+604,460),radius=8,fill=PANEL,outline=EDGE)
+                    x=24+628*f;d.rounded_rectangle((x,88,x+604,584),radius=8,fill=PANEL,outline=EDGE)
                     mode=byid[f'filter{f+1}Mode'];selector=f'FilterMode{f}'
                     define(selector,[label('filter',f'FILTER {f+1}   >','8 2 170 40',21,'fff4f3ef'),label('mode',None,'192 2 380 40',21,'fff4f3ef','Value')],[ui.action('Mouse Down','Show Overlay','Data','menu overlay')])
                     children.append(ui.entry(f'Filter {f+1} mode',selector,ui.obj(('version',1),('handleName','Data')),f'{x+6} 92 592 48','Yes','Show','Always',remap=[('Data',f'Parameter {mode}')]))
                     slots.append(dict(index=mode,x=x+6,y=92,w=592,h=48,style='mode'));mapping[f'Q-Link {5+f}']=mode
+                    d.rounded_rectangle((x+12,142,x+592,382),radius=4,fill='#18191d')
+                    d.rounded_rectangle((x+6,92,x+598,140),radius=4,fill='#18191d')
                     for db in (-60,-36,-12,0,18):
-                        yy=144+round((1-(db+60)/78)*155);d.line((x+14,yy,x+590,yy),fill=EDGE)
+                        yy=144+round((1-(db+60)/78)*235);d.line((x+14,yy,x+590,yy),fill=EDGE)
                     for freq in (20,100,1000,10000,18000):
-                        xx=x+14+round(math.log(freq/20)/math.log(900)*576);d.line((xx,144,xx,300),fill=EDGE);d.text((xx,304),str(freq//1000)+'k' if freq>=1000 else str(freq),font=font(12),fill=MUTED,anchor='ma')
-                    for point in range(96):children.append(graph_image(f'Filter {f+1} response {point}','filter-red.png' if f==0 else 'filter-grey.png',f'{x+14+point*6} 144 6 156',byid[f'visual.filter.{f}.{point}']))
+                        xx=x+14+round(math.log(freq/20)/math.log(900)*576);d.line((xx,144,xx,380),fill=EDGE);d.text((xx,384),str(freq//1000)+'k' if freq>=1000 else str(freq),font=font(12),fill=MUTED,anchor='ma')
+                    for point in range(96):children.extend(line_segment(f'Filter {f+1} line {point}','filter-line-red.png' if f==0 else 'filter-line-grey.png',x+14+point*6,144,6,236,'filter',f,point))
                     cutoff=byid['cutoff2Hz' if f else 'cutoffHz'];reso=byid['resonance2Q' if f else 'resonanceQ']
-                    children.append(ui.entry(f'Filter {f+1} cutoff resonance editor','XYPad',ui.obj(('version',1),('xPositionHandle',f'Parameter {cutoff}'),('yPositionHandle',f'Invert/Parameter {reso}'),('image',f'puck-{"grey" if f else "red"}.png')),f'{x+14} 144 576 156','No','Show','Always'))
+                    children.append(ui.entry(f'Filter {f+1} cutoff resonance editor','XYPad',ui.obj(('version',1),('xPositionHandle',f'Parameter {cutoff}'),('yPositionHandle',f'Parameter {reso}'),('image',f'puck-{"grey" if f else "red"}.png')),f'{x+14} 144 576 236','No','Show','Always'))
                     for col,index in enumerate([cutoff,reso]):
                         xx=x+6+302*col
-                        children.append(control(index,xx,330,288,110));slots.append(dict(index=index,x=xx,y=330,w=288,h=110,style='normal'));mapping[f'Q-Link {13+f-4*col}']=index
-                    rects.append(f'{x-4} 84 612 364')
+                        children.append(control(index,xx,426,288,110));slots.append(dict(index=index,x=xx,y=426,w=288,h=110,style='normal'));mapping[f'Q-Link {13+f-4*col}']=index
+                    rects.append(f'{x-4} 84 612 488')
             if page['kind']=='filtergraph':
                 d.text((28,94),'STATIC RESPONSE  ·  RED: FILTER 1   GREY: FILTER 2',font=font(17,True),fill=WHITE)
                 for i in range(2):
@@ -355,7 +407,7 @@ def build(sdk):
                 for f in range(2):
                     for point in range(192):children.append(graph_image(f'Filter {f+1} response {point}','filter-red.png' if f==0 else 'filter-grey.png',f'{64+point*6} 144 6 156',byid[f'visual.filter.{f}.{point}']))
                     cutoff=byid['cutoff2Hz' if f else 'cutoffHz'];reso=byid['resonance2Q' if f else 'resonanceQ']
-                    children.append(ui.entry(f'Filter {f+1} cutoff resonance editor','XYPad',ui.obj(('version',1),('xPositionHandle',f'Parameter {cutoff}'),('yPositionHandle',f'Invert/Parameter {reso}'),('image',f'puck-{"grey" if f else "red"}.png')),'64 144 1152 156','No','Hide','Always',invalidating=[f'IndexedEnabling/{f}/2/Local/2/filterEdit']))
+                    children.append(ui.entry(f'Filter {f+1} cutoff resonance editor','XYPad',ui.obj(('version',1),('xPositionHandle',f'Parameter {cutoff}'),('yPositionHandle',f'Parameter {reso}'),('image',f'puck-{"grey" if f else "red"}.png')),'64 144 1152 156','No','Hide','Always',invalidating=[f'IndexedEnabling/{f}/2/Local/2/filterEdit']))
             for n,index in enumerate(page['params'] if page['kind'] not in ('oscillators','filterpanels') else []):
                 row,col=divmod(n,4);x=24+310*col
                 compact=page['kind'] in ('oscillators','filtergraph');y=(280+76*row if page['kind']=='oscillators' else 326+80*row) if compact else 94+122*row
@@ -382,7 +434,8 @@ def build(sdk):
         bank_direction='Column' if page['kind'] in ('oscillators','filterpanels','lfopanels') else 'RowTopDown'
         qlinks.append(ui.obj(('Tab',section_names.index(section)+1),('SubTab',sub+1),('Bank Direction',bank_direction),('Q-Links',ui.Obj(list(mapping.items())))))
         layout.append(dict(**page,slots=slots,background=bg,function_key=section_names.index(section),subtab=sub,qlink_rects=rects,bank_direction=bank_direction))
-    tabs,qlinks,section_names=group_shape_tabs(ui,tabs,qlinks,layout,define,label)
+    tabs,qlinks,section_names=group_shape_tabs(ui,tabs,qlinks,layout,define,label,params)
+    mpc_choice_panels.install(ui,definitions,tabs,params,label,out,font)
     replacements=[ui.obj(('key',f'Parameter {i}'),('value',p.get('menuChoices',p.get('choices',['Off','On'])))) for i,p in enumerate(params) if p['kind'] in ('choice','bool') or p.get('menuChoices')]
     tui=ui.obj(('pageData',ui.obj(('version',1),('componentDefinitions',ui.obj(('version',2),('importFiles',[]),('localComponentDefinitions',definitions))),
         ('replacementStrings',replacements),('info',ui.obj(('version',1),('type','CompleteDescription'))),('tabs',tabs))))
@@ -397,7 +450,8 @@ def build(sdk):
 def render_previews(skins,out,pages,params,sections):
     rendered=PROJECT/'build/preview-values.json'
     actual=json.loads(rendered.read_text()) if rendered.exists() else {}
-    params=[dict(p,default=actual.get('values',[p['default'] for p in params])[i]) for i,p in enumerate(params)]
+    values=actual.get('values',[])
+    params=[dict(p,default=values[i] if i<len(values) else p['default']) for i,p in enumerate(params)]
     byid={p['id']:i for i,p in enumerate(params)}
     assets={}
     for p in skins.glob('*.png'):
@@ -407,40 +461,78 @@ def render_previews(skins,out,pages,params,sections):
         if pos is not None:
             fh=fh or asset.width;frame=min(frames-1,max(0,round(pos*(frames-1))));asset=asset.crop((0,frame*fh,asset.width,(frame+1)*fh))
         im.paste(asset,(x,y),asset)
+    bank=int(actual.get('values',[])[byid['visual.frame']]>=.5) if len(actual.get('values',[]))>byid['visual.frame'] else 0
+    def line_preview(im,file,x,y,height,kind,channel,point,layer=None):
+        p=params[byid[graphics.key(bank,kind,channel,point,layer)]]
+        paste(im,file,x-1,y,norm(p),height,graphics.FRAMES)
+    pages=list(pages)
+    sources=[p for p in pages if p['kind']=='sources']
+    if actual.get('table_values'):
+        for source in sources:pages.append(dict(source,preview_state='table',title=source['title']+' — WAVETABLE'))
+    for source in sources:pages.append(dict(source,preview_state='grain',title=source['title']+' — GRAIN SKIN DESIGN'))
     for n,page in enumerate(pages):
+        sample=actual.get('table_values',[]) if page.get('preview_state') in ('table','grain') else actual.get('values',[])
+        params=[dict(p,default=sample[i] if i<len(sample) else p['default']) for i,p in enumerate(json.loads((PROJECT/'parameters.json').read_text()))]
+        if page.get('preview_state')=='grain':
+            for osc in range(3):params[byid[f'source{osc}.type']]['default']=2+(osc%2)
+        bank=round(params[byid['visual.frame']]['default'])
         im=Image.open(skins/page['background']).convert('RGBA');d=ImageDraw.Draw(im)
         for slot in page['slots']:
+            if slot.get('family') is not None and round(params[byid[f"source{slot['source']}.type"]]['default'])!=slot['family']:continue
+            if slot.get('mode') is not None and round(params[byid[f"oscillator{slot['source']+1}"]]['default'])!=slot['mode']:continue
             p=params[slot['index']];x=slot['x'];y=slot['y'];w=slot['w'];style=slot['style']
-            if style in ('mode','fxmini','chip','dropdown','amount','browser') or style.startswith('step.'):continue
+            if style in ('mode','fxmini','chip','dropdown','amount','browser','source.mode','source.smooth') or style.startswith('step.'):continue
             if style=='macro':
-                d.text((x+w/2,y+14),p['name'].upper(),font=font(24,True),fill=WHITE,anchor='mm')
-                paste(im,'knob-112-uni.png',x+(w-112)//2,y+30,norm(p))
-                d.text((x+w/2,y+162),value(p),font=font(27),fill=WHITE,anchor='mm')
-            elif p['kind']=='choice' or p.get('menuChoices'):
-                d.text((x+10,y+2),p['name'],font=font(16 if style=='compact' else 19),fill=MUTED);d.text((x+10,y+30),value(p),font=font(20 if style=='compact' else 24),fill=WHITE);d.text((x+w-28,y+30),'v',font=font(20),fill=WHITE)
+                d.text((x+144,y+12),theme.title(p),font=font(20,True),fill=WHITE,anchor='mm')
+                paste(im,'knob-80-uni.png',x+28,y+22,norm(p))
+                d.text((x+124,y+46),value(p),font=font(25),fill=WHITE)
+                d.text((x+144,y+112),theme.MACRO_HINTS[slot['index']-1],font=font(16),fill=MUTED,anchor='mm')
+            elif style=='source' and not (p['kind']=='choice' or p.get('menuChoices')):
+                d.text((x+44,y+10),slot.get('caption') or theme.title(p),font=font(12),fill=WHITE,anchor='mm')
+                paste(im,f'knob-64-{"bi" if p["min"]<0 else "uni"}.png',x+12,y+18,norm(p));d.text((x+44,y+91),value(p),font=font(14),fill=WHITE,anchor='mm')
+            elif style=='mixer':
+                d.text((x,y+2),slot.get('caption') or theme.title(p),font=font(15),fill=WHITE)
+                paste(im,f'knob-64-{"bi" if p["min"]<0 or p['id']=='oscillatorMix' else "uni"}.png',x,y+28,norm(p))
+                d.text((x+76,y+50),value(p),font=font(21),fill=WHITE)
+            elif style=='unisonHeader':
+                d.text((x,y+14),'UNISON',font=font(16),fill=WHITE);paste(im,'knob-48-uni.png',x+96,y,norm(p));d.text((x+158,y+12),value(p),font=font(23),fill=WHITE)
+            elif style=='mainfilter':
+                d.text((x+8,y+2),slot['caption'],font=font(17),fill=WHITE)
+                paste(im,'knob-80-uni.png',x+8,y+24,norm(p));d.text((x+102,y+50),value(p),font=font(25),fill=WHITE)
+            elif (p['kind']=='choice' or p.get('menuChoices')) and p['id'] not in ('unison','oscillatorMix','oscillatorSectionGain','oscillator3Level','subLevel','noiseLevel','ringModLevel'):
+                if style=='source':paste(im,'source-menu-background.png',x,y+24)
+                d.text((x+10,y+2),theme.title(p),font=font(12 if style=='source' else 15 if style=='mixer' else 14 if style=='wtmini' else 16 if style=='compact' else 19),fill=MUTED);d.text((x+10,y+30),value(p),font=font(12 if style=='source' else 16 if style=='wtmini' else 20 if style=='compact' else 24),fill=WHITE);d.text((x+w-28,y+30),'v',font=font(20),fill=WHITE)
+            elif style=='wtmini':
+                d.text((x+60,y+10),theme.title(p),font=font(14),fill=WHITE,anchor='mm')
+                if p['kind']=='bool':paste(im,'chip-on.png' if p['default'] else 'chip-off.png',x+10,y+26)
+                else:paste(im,'knob-48-uni.png',x,y+26,norm(p));d.text((x+52,y+40),value(p),font=font(17),fill=WHITE)
+            elif style=='oscmini':
+                d.text((x+88,y+12),theme.title(p),font=font(17),fill=WHITE,anchor='mm')
+                if p['kind']=='bool':paste(im,'chip-on.png' if p['default'] else 'chip-off.png',x+38,y+42)
+                else:
+                    paste(im,f'knob-80-{"bi" if p["min"]<0 else "uni"}.png',x,y+30,norm(p))
+                    d.text((x+84,y+64),value(p),font=font(21),fill=WHITE)
             elif style=='compact':
                 if p['kind']=='bool':
-                    d.text((x+10,y+2),p['name'],font=font(16),fill=MUTED);paste(im,'toggle-on.png' if p['default'] else 'toggle-off.png',x+10,y+22)
-                elif p['unit']=='%':
-                    d.text((x+10,y+2),p['name'],font=font(16),fill=MUTED);d.text((x+278,y+2),value(p),font=font(18),fill=WHITE,anchor='ra');paste(im,'fader-268.png',x+10,y+26,norm(p),40)
+                    d.text((x+10,y+2),theme.title(p),font=font(16),fill=MUTED);paste(im,'toggle-on.png' if p['default'] else 'toggle-off.png',x+10,y+22)
                 else:
-                    paste(im,f'knob-64-{"bi" if p["min"]<0 else "uni"}.png',x+4,y+3,norm(p));d.text((x+80,y+3),p['name'],font=font(17),fill=MUTED);d.text((x+80,y+37),value(p),font=font(22),fill=WHITE)
+                    paste(im,f'knob-64-{"bi" if p["min"]<0 else "uni"}.png',x+4,y+3,norm(p));d.text((x+80,y+3),theme.title(p),font=font(17),fill=MUTED);d.text((x+80,y+37),value(p),font=font(22),fill=WHITE)
             elif style=='envmini':
-                d.text((x+68,y+9),p['name'].split()[-1].upper(),font=font(15),fill=MUTED,anchor='mm');paste(im,'knob-64-uni.png',x+36,y+20,norm(p));d.text((x+68,y+94),value(p),font=font(17),fill=WHITE,anchor='mm')
+                d.text((x+68,y+9),theme.title(p).split()[-1].upper(),font=font(15),fill=MUTED,anchor='mm');paste(im,'knob-64-uni.png',x+36,y+20,norm(p));d.text((x+68,y+94),value(p),font=font(17),fill=WHITE,anchor='mm')
             elif style=='envelope':
-                d.text((x,y+8),p['name'].split()[-1].upper(),font=font(19),fill=MUTED)
+                d.text((x,y+8),theme.title(p).split()[-1].upper(),font=font(19),fill=MUTED)
                 paste(im,'fader-190.png',x+4,y+42,norm(p),40)
                 d.text((x+w/2,y+98),value(p),font=font(22),fill=WHITE,anchor='mm')
             elif p['kind']=='bool':
-                d.text((x+10,y+10),p['name'],font=font(20),fill=MUTED)
+                d.text((x+10,y+10),theme.title(p),font=font(20),fill=MUTED)
                 paste(im,'toggle-on.png' if p['default'] else 'toggle-off.png',x+10,y+52)
-            elif (p['unit']=='%' and not p['id'].startswith(('amplitude','ti2Amplitude','filterEnvelope','modEnvelope'))) or p['id'].startswith('arpStep'):
-                d.text((x+10,y+4),p['name'],font=font(20),fill=MUTED)
+            elif p['id'].startswith('arpStep'):
+                d.text((x+10,y+4),theme.title(p),font=font(20),fill=MUTED)
                 paste(im,'fader-268.png',x+10,y+38,norm(p),40)
                 d.text((x+w-10,y+82),value(p),font=font(24),fill=WHITE,anchor='ra')
             else:
                 paste(im,f'knob-80-{"bi" if p["min"]<0 else "uni"}.png',x+4,y+22,norm(p))
-                words=p['name'].split();lines=['']
+                words=theme.title(p).split();lines=['']
                 for word in words:
                     test=(lines[-1]+' '+word).strip()
                     if d.textlength(test,font=font(19))>w-108 and lines[-1]:lines.append(word)
@@ -451,13 +543,18 @@ def render_previews(skins,out,pages,params,sections):
             for osc in range(3):
                 x=24+420*osc;d.text((x+8,98),f'OSC {osc+1}   >',font=font(19),fill=WHITE)
                 mode=params[byid[f'oscillator{osc+1}']];d.text((x+112,98),value(mode),font=font(20),fill=WHITE)
-                for point in range(96):paste(im,'wave-point.png',x+4+point*4,142,params[byid[f'visual.wave.{osc}.{point}']]['default'],112,128)
+                if page.get('table3d'):
+                    for layer in range(5):
+                        for point in range(32):line_preview(im,'table-line-grey.png',x+32+(4-layer)*14+point*8,146+layer*24,112,'table',osc,point,layer)
+                    for point in range(64):line_preview(im,'table-line-red.png',x+32+point*4,242,112,'table',osc,point,5)
+                else:
+                    for point in range(96):line_preview(im,'wave-line.png',x+4+point*4,142,112,'wave',osc,point)
         if page['kind']=='filterpanels':
             for f in range(2):
                 x=24+628*f;d.text((x+14,98),f'FILTER {f+1}  >',font=font(21),fill=WHITE);d.text((x+200,98),value(params[byid[f'filter{f+1}Mode']]),font=font(21),fill=WHITE)
-                for point in range(96):paste(im,'filter-red.png' if f==0 else 'filter-grey.png',x+14+point*6,144,params[byid[f'visual.filter.{f}.{point}']]['default'],156,128)
+                for point in range(96):line_preview(im,'filter-line-red.png' if f==0 else 'filter-line-grey.png',x+14+point*6,144,236,'filter',f,point)
                 cutoff=params[byid['cutoff2Hz' if f else 'cutoffHz']];reso=params[byid['resonance2Q' if f else 'resonanceQ']]
-                paste(im,f'puck-{"grey" if f else "red"}.png',x+14+round(norm(cutoff)*552),144+round((1-norm(reso))*132))
+                paste(im,f'puck-{"grey" if f else "red"}.png',x+14+round(norm(cutoff)*552),144+round((1-norm(reso))*212))
         if page['kind']=='filtergraph':
             for f in range(2):
                 paste(im,'graph-select-on.png' if f==0 else 'graph-select-off.png',980+140*f,82)
@@ -470,27 +567,26 @@ def render_previews(skins,out,pages,params,sections):
             for row in range(4):
                 x=38+628*(row%2);y=124+248*(row//2);stages=[params[i] for i in page['params'][row*4:row*4+4]]
                 sustain=norm(stages[2]);points=[(x+8,y+86),(x+60+int(norm(stages[0])*70),y+8),(x+250,y+85-int(sustain*75)),(x+440,y+85-int(sustain*75)),(x+568,y+86)]
-                d.polygon(points+[(x+568,y+88),(x+8,y+88)],fill='#45202b');d.line(points,fill=RED,width=2)
+                d.polygon(points+[(x+568,y+88),(x+8,y+88)],fill='#45202b');d.line(points,fill=RED,width=3,joint="curve")
                 for xx,yy in points[1:-1]:d.ellipse((xx-5,yy-5,xx+5,yy+5),fill=RED,outline=WHITE)
         if page['kind']=='envelopes':
             for row,title in enumerate(['AMP','FILTER','MOD 1','MOD 2']):
                 y=90+124*row;stages=[params[i] for i in page['params'][row*4:row*4+4]]
                 d.text((40,y+8),title,font=font(17,True),fill=WHITE)
                 sustain=norm(stages[2]);points=[(42,y+103),(84+int(norm(stages[0])*35),y+37),(190,y+102-int(sustain*65)),(302,y+102-int(sustain*65)),(374,y+103)]
-                d.polygon(points+[(374,y+104),(42,y+104)],fill='#45202b');d.line(points,fill=RED,width=2)
+                d.polygon(points+[(374,y+104),(42,y+104)],fill='#45202b');d.line(points,fill=RED,width=3,joint="curve")
                 for x,yy in points[1:-1]:d.ellipse((x-4,yy-4,x+4,yy+4),fill=RED,outline=WHITE)
-        mpc_extra_panels.render(SimpleNamespace(page=page,draw=d,params=params,byid=byid,paste=paste,image=im,font=font,norm=norm,value=value,actual=actual))
-        d.text((924,21),'MASTER',font=font(16),fill=MUTED);paste(im,'fader-190.png',1000,22,norm(params[0]),40)
-        d.text((1254,25),value(params[0]),font=font(20),fill=WHITE,anchor='ra')
-        d.text((635,606),'READY',font=font(18),fill=WHITE,anchor='mm')
-        content=im.convert('RGB');content.save(out/f'{n:02d}-{page["section"].lower()}-content.png')
-        if page['section']=='SHAPE':
+        mpc_source_panels.render(SimpleNamespace(page=page,draw=d,params=params,byid=byid,paste=paste,image=im,font=font,norm=norm,value=value,actual=actual,line_preview=line_preview,skins=skins))
+        mpc_extra_panels.render(SimpleNamespace(page=page,draw=d,params=params,byid=byid,paste=paste,image=im,font=font,norm=norm,value=value,actual=actual,line_preview=line_preview))
+        d.text((1188,14),'MASTER',font=font(15),fill=WHITE,anchor='ra');paste(im,'knob-48-uni.png',1208,12,norm(params[0]))
+        d.text((1188,34),value(params[0]),font=font(20),fill=WHITE,anchor='ra')
+        d.text((640,609),'READY',font=font(14),fill=MUTED,anchor='mm')
+        content=im.convert('RGB')
+        if page['section']=='SHAPE' or (page['section']=='OSC' and page['title'] in ('OSCILLATORS','OSC COMMON')):
             content_draw=ImageDraw.Draw(content)
-            content_draw.rectangle((740,12,900,60),fill='#1e1f22')
-            if page.get('is_more') or page['title'] in ('DUAL FILTERS','FOUR ENVELOPES'):
+            if page.get('is_more') or page['title'] in ('DUAL FILTERS','FOUR ENVELOPES','OSCILLATORS'):
                 content_draw.text((819,36),'<  BACK' if page.get('is_more') else 'MORE  >',font=font(21),fill=WHITE,anchor='mm')
-            content_draw.rectangle((890,599,1279,627),fill=BG)
-            content_draw.text((1256,610),'FILTER / ENV / LFO  ·  '+str(page['subtab']+1)+'/3',font=font(14),fill=MUTED,anchor='rm')
+        content.save(out/f'{n:02d}-{page["section"].lower()}-content.png')
         screen=Image.new('RGB',(1280,800),'#111214');screen.paste(content,(0,110));hd=ImageDraw.Draw(screen)
         hd.text((26,22),'PLUGIN PROGRAM  /  VIRION',font=font(22,True),fill=WHITE)
         hd.rounded_rectangle((390,16,900,58),radius=5,fill='#26282d',outline=EDGE)
@@ -503,10 +599,14 @@ def render_previews(skins,out,pages,params,sections):
             hd.text(((left+right)/2,770),'FLT/ENV/LFO' if section=='SHAPE' else section,font=font(20,True),fill=WHITE,anchor='mm')
         screen.save(out/f'{n:02d}-{page["section"].lower()}-screen.png')
     cards='\n'.join(f'<button data-group="{p["section"]}" onclick="show({n})">{html.escape(p["title"])}</button>' for n,p in enumerate(pages))
-    names=json.dumps([f'{n:02d}-{p["section"].lower()}-screen.png' for n,p in enumerate(pages)])
+    files=[f'{n:02d}-{p["section"].lower()}-screen.png' for n,p in enumerate(pages)]
+    popup=mpc_browser_preview.render(skins,out,params,actual,font)
+    if popup:
+        cards+=f'<button onclick="show({len(files)})">PRESET GRID</button>';files.append(popup)
+    names=json.dumps(files)
     (out/'index.html').write_text(f'''<!doctype html><meta charset="utf-8"><title>Virion MPC skin previews</title>
 <style>body{{background:#111214;color:#eee;font:16px system-ui;margin:20px}}button{{background:#26282d;color:#eee;border:1px solid #555;padding:12px;margin:3px;cursor:pointer}}button.active{{background:#a21931}}img{{width:100%;max-width:1280px;display:block;margin:20px auto}}nav{{max-width:1280px;margin:auto}}p{{max-width:1280px;margin:12px auto}}</style>
-<p>Actual skin content: 1280 × 628. Full-screen previews: 1280 × 800 with illustrative host framing. All controls are bound to the native engine. Sampled modes need user libraries.</p><nav>{cards}</nav><img id="screen" alt="Virion skin page"><script>const files={names};function show(n){{document.getElementById('screen').src=files[n];document.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===n));}}show(0);</script>''')
+<p>Actual skin content: 1280 × 628. Full-screen previews: 1280 × 800 with illustrative host framing. Oscillator and wavetable controls bind to the native engine. Grain panels are a skin design with stored UI controls; grain synthesis is not implemented. Sampled modes need user libraries.</p><nav>{cards}</nav><img id="screen" alt="Virion skin page"><script>const files={names};function show(n){{document.getElementById('screen').src=files[n];document.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===n));}}show(0);</script>''')
 
 
 if __name__=='__main__':

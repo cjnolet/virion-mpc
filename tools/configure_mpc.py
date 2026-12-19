@@ -4,6 +4,7 @@
 Run after compiling dump_mpc_fields.cpp. Existing IDs and indices are kept.
 The generated C++ uses direct field access, never visitPatch() on the audio thread.
 """
+import mpc_graphics as graphics
 import argparse
 import json
 from pathlib import Path
@@ -73,6 +74,7 @@ def descriptor(field):
     elif key in ['filterEnvelopeOctaves','velocityToCutoff']:d.update(min=-8,max=8,unit='oct')
     elif key.endswith('.amount'):d.update(min=-48,max=48)
     elif key=='fmAmount':d.update(min=0,max=48,unit='depth')
+    elif key=='oscillatorSectionGain':d.update(kind='int',min=0,max=127,default=64,scale=1/64,unit='')
     elif key=='effects.drive':d.update(min=1,max=20,unit='x')
     elif key in ['effects.chorusRateHz','lfo0.rateHz','lfo1.rateHz']:
         d.update(kind='log',min=.01,max=10 if key.startswith('effects') else 40,unit='Hz')
@@ -95,6 +97,16 @@ def generate_header(parameters):
            f'inline constexpr std::array<int,{len(editable)}> kEditableParameters{{'+','.join(map(str,editable))+'};',
            'inline constexpr std::array<int,4> kAmpParameters{'+','.join(str(byid['amplitude.'+s]) for s in ['attack','decay','sustain','release'])+'};',
            'inline constexpr std::array<int,4> kRawAmpParameters{'+','.join(str(byid['ti2Amplitude'+str(i)]) for i in [0,1,2,4])+'};',
+           'inline constexpr std::array<int,3> kWavetableIdParameters{'+','.join(str(byid[f'wavetable{i}.id']) for i in range(3))+'};',
+           'inline constexpr std::array<int,3> kWavetablePositionParameters{'+','.join(str(byid[f'wavetable{i}.position']) for i in range(3))+'};',
+           'inline constexpr std::array<int,3> kWavetableInterpolateParameters{'+','.join(str(byid[f'wavetable{i}.interpolate']) for i in range(3))+'};',
+           'inline constexpr std::array<int,3> kWavetableOpenParameters{'+','.join(str(byid[f'ui.choice.wavetable{i}.id.open']) for i in range(3))+'};',
+           'inline constexpr std::array<int,3> kOscillatorModeParameters{'+','.join(str(byid[f'oscillator{i+1}']) for i in range(3))+'};',
+           'inline constexpr std::array<int,3> kSourceTypeParameters{'+','.join(str(byid[f'source{i}.type']) for i in range(3))+'};',
+           'inline constexpr std::array<int,3> kSourceShapeParameters{'+','.join(str(byid[f'source{i}.waveform']) for i in range(3))+'};',
+           'inline constexpr std::array<int,3> kScopeWindowParameters{'+','.join(str(byid[f'visual.scope.{i}.window']) for i in range(3))+'};',
+           f'constexpr int kNativeFieldCount={sum("expression" in p for p in parameters)};',
+           f'constexpr int kResourceStatusIndex={byid["resource.status"]};',
            f'constexpr int kTI2AmplitudeIndex={byid["ti2Amplitude"]};',
            'constexpr int kMacroStart=1;', 'inline void declareParameters(mpc::Plugin& plugin) {']
     for p in parameters:
@@ -118,13 +130,22 @@ def generate_header(parameters):
     lines+=['}','inline std::vector<float> valuesForPatch(const virion::Patch& patch) {','    std::vector<float> values(kParamCount);']
     for i,p in enumerate(parameters):
         value=f'float(double(patch.{p["expression"]})/{p["scale"]})' if 'expression' in p else str(p['default'])
+        if p['id'].startswith('source') and p['id'].endswith(('.type','.waveform')):
+            osc=int(p['id'][6])+1
+            mode=f'int(patch.oscillator{osc})'
+            value=f'({mode}==4?1.f:0.f)' if p['id'].endswith('.type') else f'({mode}==4?1.f:float({mode}==5?4:{mode}))'
         lines.append(f'    values[{i}]={value};')
     lines+=['    return values;','}']
+    if 'visual.frame' in byid:
+        lines.append(f'constexpr int kVisualFrameIndex={byid["visual.frame"]};')
+        for bank in (0,1):
+            keys=graphics.bank_keys(bank)
+            lines.append(f'inline constexpr std::array<int,{len(keys)}> kVisualBank{bank}{{'+','.join(str(byid[k]) for k in keys)+'};')
     if 'browser.category' in byid:
         for key,cpp in [('category','Category'),('page','Page'),('previous','Previous'),('next','Next'),('current','Current'),('count','Count'),('status','Status')]:
             lines.append(f'constexpr int kBrowser{cpp}Index={byid["browser."+key]};')
-        lines.append('inline constexpr std::array<int,7> kBrowserRows{'+','.join(str(byid[f'browser.row.{i}']) for i in range(7))+'};')
-        lines.append('inline constexpr std::array<int,7> kBrowserLoads{'+','.join(str(byid[f'browser.load.{i}']) for i in range(7))+'};')
+        lines.append('inline constexpr std::array<int,21> kBrowserRows{'+','.join(str(byid[f'browser.row.{i}']) for i in range(21))+'};')
+        lines.append('inline constexpr std::array<int,21> kBrowserLoads{'+','.join(str(byid[f'browser.load.{i}']) for i in range(21))+'};')
     lines+=['constexpr int kArpPatternIndex='+str(byid['arpeggiator.pattern'])+';',
             'inline constexpr std::array<int,96> kArpStepParameters{'+','.join(str(byid[f'arpStep{i}.{field}']) for i in range(32) for field in ['length','velocity','enabled'])+'};']
     (PROJECT/'src/Parameters.hpp').write_text('\n'.join(lines)+'\n')
@@ -155,8 +176,8 @@ def main():
                dict(id='browser.page',name='Preset Page',kind='int',min=0,max=1170,readonly=True),
                dict(id='browser.previous',name='Previous Presets',kind='bool',min=0,max=1),
                dict(id='browser.next',name='Next Presets',kind='bool',min=0,max=1)]
-        specs += [dict(id=f'browser.load.{i}',name=f'Load Preset Row {i+1}',kind='bool',min=0,max=1) for i in range(7)]
-        specs += [dict(id='browser.'+key,name=key.title(),kind='float',min=0,max=8192,readonly=True) for key in ['current','count','status']+[f'row.{i}' for i in range(7)]]
+        specs += [dict(id=f'browser.load.{i}',name=f'Load Preset Row {i+1}',kind='bool',min=0,max=1) for i in range(21)]
+        specs += [dict(id='browser.'+key,name=key.title(),kind='float',min=0,max=8192,readonly=True) for key in ['current','count','status']+[f'row.{i}' for i in range(21)]]
         for spec in specs:
             if spec['id'] not in existing:parameters.append(dict(**spec,default=0,scale=1,unit=''))
     if {p.get('field') for p in parameters if 'field' in p}!={f['field'] for f in fields}:
@@ -164,11 +185,59 @@ def main():
     for parameter in parameters:
         key=parameter['id']
         if key=='unison':parameter['menuChoices']=[str(n) for n in range(1,9)]
+        elif key=='oscillatorMix':parameter['menuChoices']=[str(n-64) for n in range(128)]
+        elif key in ('oscillatorSectionGain','oscillator3Level','subLevel','noiseLevel','ringModLevel'):parameter['menuChoices']=[str(n) for n in range(128)]
         elif key=='arpeggiator.octaves':parameter['menuChoices']=[str(n) for n in range(1,5)]
         elif key=='arpeggiator.pattern':parameter['menuChoices']=['User']+[f'Factory {n:02d}' for n in range(1,64)]
         elif key=='arpeggiator.clock':parameter['menuChoices']=['Default','1/128','1/64','1/32','1/16','1/8','1/4','3/128','3/64','3/32','3/16','1/48','1/24','1/12','1/6','1/3','3/8','1/2']
         elif key.startswith('wavetable') and key.endswith('.id'):parameter['menuChoices']=[f'WT {n:02d}' for n in range(100)]
         elif key.startswith('classic') and key.endswith('.id'):parameter['menuChoices']=['Sine','Triangle']+[f'Classic {n:02d}' for n in range(2,64)]
+    existing={p['id'] for p in parameters}
+    for osc in range(3):
+        for spec in [dict(id=f'source{osc}.level',name=f'Retired Osc {osc+1} Trim',kind='float',min=0,max=100,default=100,unit='%',readonly=True),
+                     dict(id=f'visual.scope.{osc}.window',name=f'Osc {osc+1} Scope Window',kind='float',min=.01,max=20,default=20,unit='ms',readonly=True)]:
+            if spec['id'] not in existing:parameters.append(dict(**spec,scale=1))
+    if 'ui.osc.details' not in existing:parameters.append(dict(id='ui.osc.details',name='Oscillator Details',kind='bool',min=0,max=1,default=0,scale=1,unit='',readonly=True))
+    # Explicit plugin handles work across nested native components; local handles
+    # are not used to share popup state between a trigger and its sibling panel.
+    existing={p['id'] for p in parameters}
+    for osc in range(3):
+        specs=[dict(id=f'source{osc}.type',name=f'Osc {osc+1} Type',kind='choice',min=0,max=3,default=0,choices=['Oscillator','Wavetable','Grain Simple','Grain Complex']),
+               dict(id=f'source{osc}.waveform',name=f'Osc {osc+1} Waveform',kind='choice',min=0,max=4,default=1,choices=['Sine','Saw','Pulse','Triangle','Spectral']),
+               dict(id=f'source{osc}.grain.index',name=f'Osc {osc+1} Grain Index',kind='float',min=0,max=127,default=0),
+               dict(id=f'source{osc}.grain.shift',name=f'Osc {osc+1} Formant Shift',kind='float',min=-64,max=63,default=0),
+               dict(id=f'source{osc}.grain.spread',name=f'Osc {osc+1} Formant Spread',kind='float',min=0,max=127,default=0)]
+        for spec in specs:
+            if spec['id'] not in existing:parameters.append(dict(**spec,scale=1,unit='',readonly=True,ui_control=True))
+    ui_specs=[]
+    for parameter in parameters:
+        if (parameter.get('readonly') and not parameter.get('ui_control')) or (parameter['id'].startswith('browser.') and parameter['id']!='browser.category'):continue
+        options=parameter.get('menuChoices',parameter.get('choices',['Off','On'] if parameter['kind']=='bool' else []))
+        if not options:continue
+        prefix='ui.choice.'+parameter['id']
+        ui_specs.extend([(prefix+'.open','bool',1),(prefix+'.page','int',max(1,(len(options)+9)//10-1))])
+    ui_specs.extend((key,'bool',1) for key in ['ui.presets.open','ui.filter.details','ui.envelope.details'])
+    for key,kind,maximum in ui_specs:
+        if key not in existing:parameters.append(dict(id=key,name='UI '+key[3:],kind=kind,min=0,max=maximum,default=0,scale=1,unit='',readonly=True))
+    for parameter in parameters:
+        if parameter['id']=='browser.count':parameter['max']=32767
+    existing={p['id'] for p in parameters}
+    for key in graphics.bank_keys(0)+graphics.bank_keys(1)+['visual.frame']:
+        if key not in existing:
+            parameters.append(dict(id=key,name=key,kind='bool' if key=='visual.frame' else 'float',min=0,max=1,default=0,scale=1,unit='',readonly=True))
+    for parameter in parameters:
+        if parameter['id'].startswith('ui.choice.') and parameter['id'].endswith('.page'):
+            parameter['menuChoices']=[str(n+1) for n in range(int(parameter['max'])+1)]
+        if parameter['id'].startswith('source') and parameter['id'].endswith('.level'):
+            parameter['name']='Retired Osc '+str(int(parameter['id'][6])+1)+' Trim';parameter['readonly']=True
+    for parameter in parameters:
+        if parameter['id']=='oscillator12Level':parameter['name']='Legacy Osc 1/2 Trim'
+        if parameter['id']=='oscillatorSectionGain':parameter['name']='Osc Volume'
+        if parameter['id']=='detuneCents':parameter['name']='Osc 2 Fine'
+        if parameter['id']=='oscillator3DetuneCents':parameter['name']='Osc 3 Fine'
+    graph_keys=set(graphics.bank_keys(0)+graphics.bank_keys(1))
+    for parameter in parameters:
+        if parameter['id'] in graph_keys:parameter['default']=(32*64+32)/4095
     schema.write_text(json.dumps(parameters,indent=2)+'\n');generate_header(parameters)
     print(f'{len(fields)} native fields, {len(parameters)} total parameters; every native field bound.')
 

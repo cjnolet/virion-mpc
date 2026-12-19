@@ -1,5 +1,6 @@
 """Native LFO/FX cards, one-page arp and modulation dropdown list widgets."""
 from PIL import Image,ImageDraw
+import mpc_skin_theme as theme
 
 WHITE='#f4f3ef';MUTED='#aeb0b7';RED='#ed2443';PANEL='#212225';EDGE='#393b40'
 
@@ -14,7 +15,7 @@ def when(node,handle,ui):
 
 
 def browser(c):
-    ui=c.ui;b=c.byid;open_handle='Local/2/presetOpen'
+    ui=c.ui;b=c.byid;open_handle=f"Parameter {b['ui.presets.open']}"
     def entry(index,key,kids,bounds,actions,bg='00000000'):
         c.define(key,kids,actions)
         return ui.entry(key,key,ui.obj(('version',1),('handleName','Data')),bounds,'Yes','Show','Always',remap=[('Data',f'Parameter {index}')])
@@ -24,12 +25,12 @@ def browser(c):
     for x,w in [(24,280),(328,928)]:c.draw.rounded_rectangle((x,88,x+w,144),radius=7,fill=PANEL,outline=EDGE)
     c.slots.append(dict(index=category,x=24,y=88,w=280,h=56,style='browser'))
     nodes=[]
-    for row in range(7):
-        index=b[f'browser.row.{row}'];load=b[f'browser.load.{row}'];y=row*52
-        key=f'BrowserRow{row}';kids=[c.label('preset name',None,'16 0 1190 48',23,'fff4f3ef','Value')]
+    for row in range(21):
+        index=b[f'browser.row.{row}'];load=b[f'browser.load.{row}'];line,col=divmod(row,3);x=416*col;y=line*52
+        key=f'BrowserRow{row}';kids=[ui.entry('cell background','Image',ui.obj(('version',2),('imageType','Regular'),('colour','0'),('image','browser-cell.png')),'0 0 400 48','No','Show','Always'),c.label('preset name',None,'12 0 376 48',20,'fff4f3ef','Value')]
         c.define(key,kids,[ui.action('Mouse Down','Toggle Switch',f'Parameter {load}'),ui.action('Mouse Down','Toggle Switch',open_handle),ui.action('Enter Pressed','Toggle Switch',f'Parameter {load}'),ui.action('Enter Pressed','Toggle Switch',open_handle)])
-        node=ui.entry(key,key,ui.obj(('version',1),('handleName','Data')),f'0 {y} 1232 48','Yes','Hide','Always',remap=[('Data',f'Parameter {index}')],invalidating=[f'NonZero/Parameter {index}'])
-        nodes.append(node);c.slots.append(dict(index=load,x=24,y=150+y,w=1232,h=48,style='browser'))
+        node=ui.entry(key,key,ui.obj(('version',1),('handleName','Data')),f'{x} {y} 400 48','Yes','Hide','Always',remap=[('Data',f'Parameter {index}')],invalidating=[f'NonZero/Parameter {index}'])
+        nodes.append(node);c.slots.append(dict(index=load,x=24+x,y=150+y,w=400,h=48,style='browser'))
     for name,x in [('previous',0),('next',1032)]:
         index=b['browser.'+name];key='Browser-'+name
         c.define(key,[c.label('caption',name.upper(),'0 0 200 48',20,'fff4f3ef',align='horizontallyCentred verticallyCentred')],[ui.action('Mouse Down','Toggle Switch',f'Parameter {index}')])
@@ -48,18 +49,29 @@ def browser(c):
 
 
 def assets(out,font):
+    theme.switch_art((400,48),False).save(out/'browser-cell.png')
+    strip=Image.new('RGBA',(100,48*127))
+    for frame in range(127):
+        y=frame*48;d=ImageDraw.Draw(strip);x=8+round(frame/126*84)
+        d.rounded_rectangle((6,y+35,94,y+41),radius=3,fill='#070809',outline='#555658')
+        d.line((8,y+38,x,y+38),fill=RED,width=3)
+        d.rounded_rectangle((x-3,y+30,x+3,y+46),radius=2,fill=WHITE)
+    strip.save(out/'chip-fader.png')
     for on in (False,True):
-        im=Image.new('RGBA',(100,48));d=ImageDraw.Draw(im);d.rounded_rectangle((0,0,99,47),radius=6,fill='#a21931' if on else '#292c31',outline=RED if on else EDGE)
+        im=theme.switch_art((100,48),on);d=ImageDraw.Draw(im)
         d.text((50,24),'ON' if on else 'OFF',font=font(16,True),fill=WHITE,anchor='mm');im.save(out/f'chip-{"on" if on else "off"}.png')
         for step in range(32):
-            im=Image.new('RGBA',(72,48));d=ImageDraw.Draw(im);d.rounded_rectangle((0,0,71,47),radius=5,fill='#a21931' if on else '#25272b',outline=RED if on else EDGE)
+            im=theme.switch_art((72,48),on);d=ImageDraw.Draw(im)
             d.text((36,24),f'{step+1:02d}',font=font(20,True),fill=WHITE if on else MUTED,anchor='mm');im.save(out/f'step-{step+1:02d}-{"on" if on else "off"}.png')
         strip=Image.new('RGBA',(72,112*128))
         for frame in range(128):
             d=ImageDraw.Draw(strip);y=frame*112
             d.rounded_rectangle((0,y,71,y+111),radius=4,fill='#18191d',outline=EDGE)
             height=round(frame/127*100)
-            if height:d.rounded_rectangle((10,y+105-height,61,y+105),radius=3,fill=RED if on else '#50535b')
+            for gy in (27,55,83):d.line((4,y+gy,67,y+gy),fill='#2d2f31')
+            if height:
+                bar=theme.gradient((52,height),'#ff344c' if on else '#74777a','#b30024' if on else '#3a3d40').convert('RGBA')
+                strip.paste(bar,(10,y+106-height))
         strip.save(out/f'step-velocity-{"on" if on else "off"}.png')
 
 
@@ -73,23 +85,27 @@ def build(c):
         c.children.append(ui.entry(name,key,ui.obj(('version',1),('handleName','Data')),bounds,'Yes','Hide','Always',remap=[('Data',f'Parameter {index}')]))
     if kind=='lfopanels':
         for channel in range(2):
-            x=24+628*channel;d.rounded_rectangle((x,88,x+604,568),radius=8,fill=PANEL,outline=EDGE)
+            x=24+628*channel;d.rounded_rectangle((x,88,x+604,584),radius=8,fill=PANEL,outline=EDGE)
             shape=byid[f'lfo{channel}.waveform'];rate=byid[f'lfo{channel}.rateHz'];sync=byid[f'lfo{channel}.tempoSync'];cycle=byid[f'lfo{channel}.beatsPerCycle']
             custom(shape,'LFO shape',[c.label('name',f'LFO {channel+1}   >','8 0 170 44',21,'fff4f3ef'),c.label('value',None,'192 0 380 44',21,'fff4f3ef','Value')],f'{x+6} 92 592 48',[ui.action('Mouse Down','Show Overlay','Data','menu overlay')])
             add(shape,x+6,92,592,48,'mode');mapq(13+channel,shape)
-            d.line((x+14,198,x+590,198),fill=EDGE)
-            for point in range(96):c.children.append(c.graph_image(f'LFO {channel+1} point {point}','lfo-point.png',f'{x+14+point*6} 142 6 112',byid[f'visual.lfo.{channel}.{point}']))
-            for state in (0,1):c.children.append(ui.entry(f'LFO {channel+1} shape speed editor {state}','XYPad',ui.obj(('version',1),('xPositionHandle',f'Parameter {shape}'),('yPositionHandle',f'Invert/Parameter {cycle if state else rate}'),('image','puck-red.png')),f'{x+14} 142 576 112','No','Hide','Always',invalidating=[f'IndexedEnabling/{state}/2/Parameter {sync}']))
-            for index,xx,yy,q in [(rate,x+6,296,9+channel),(sync,x+308,296,5+channel),(cycle,x+6,430,1+channel)]:
+            d.rounded_rectangle((x+12,140,x+592,336),radius=4,fill='#18191d')
+            d.rounded_rectangle((x+6,92,x+598,140),radius=4,fill='#18191d')
+            d.line((x+14,238,x+590,238),fill='#383a3b')
+            for point in range(96):c.children.extend(c.line_segment(f'LFO {channel+1} line {point}','lfo-line.png',x+14+point*6,142,6,192,'lfo',channel,point))
+            for state in (0,1):c.children.append(ui.entry(f'LFO {channel+1} shape speed editor {state}','XYPad',ui.obj(('version',1),('xPositionHandle',f'Parameter {shape}'),('yPositionHandle',f'Parameter {cycle if state else rate}'),('image','puck-red.png')),f'{x+14} 142 576 192','No','Hide','Always',invalidating=[f'IndexedEnabling/{state}/2/Parameter {sync}']))
+            for index,xx,yy,q in [(rate,x+6,346,9+channel),(sync,x+308,346,5+channel),(cycle,x+6,466,1+channel)]:
                 c.children.append(c.control(index,xx,yy,288,110));add(index,xx,yy,288,110,'normal');mapq(q,index)
-            d.text((x+14,266),'DRAG WAVE: SHAPE / RATE OR SYNC CYCLE',font=c.font(13),fill=MUTED)
-            c.rects.append(f'{x-4} 84 612 464')
+            d.text((x+572,316),'1 SECOND',font=c.font(12),fill=MUTED,anchor='ra')
+            c.rects.append(f'{x-4} 84 612 496')
         return True
     if kind=='effectpanels':
         groups=[('DRIVE',['effects.drive','effects.distortionMix']),('CHORUS',['effects.chorusRateHz','effects.chorusDepthMs','effects.chorusMix']),('DELAY',['effects.delaySeconds','effects.delayFeedback','effects.delayMix','effects.delaySync','effects.delayBeats']),('REVERB',['effects.reverbSize','effects.reverbDamping','effects.reverbMix'])]
         captions={'drive':'DRIVE','distortionMix':'MIX','chorusRateHz':'RATE','chorusDepthMs':'DEPTH','chorusMix':'MIX','delaySeconds':'TIME','delayFeedback':'FEEDBACK','delayMix':'MIX','delaySync':'SYNC','delayBeats':'DIVISION','reverbSize':'SIZE','reverbDamping':'DAMPING','reverbMix':'MIX'}
         for group,(title,keys) in enumerate(groups):
             x=24+628*(group%2);y=88+248*(group//2);d.rounded_rectangle((x,y,x+604,y+240),radius=8,fill=PANEL,outline=EDGE);d.text((x+14,y+12),title,font=c.font(22,True),fill=WHITE)
+            d.line((x+14,y+44,x+590,y+44),fill='#5b5d5f')
+            theme.effect_icon(d,title,x+512,y+9)
             positions=[]
             for i,key in enumerate(keys):
                 index=byid[key];p=c.params[index];xx=x+14+round((i+.5)*576/len(keys)-56);yy=y+58;positions.append(xx)
@@ -102,24 +118,24 @@ def build(c):
         return True
     if kind=='arpgrid':
         for n,index in enumerate(page['params'][:10]):
-            p=c.params[index];x=28+122*n;y=90;caption=p['name'].replace('Arp ','').upper()
+            p=c.params[index];x=28+122*n;y=90;caption=theme.title(p).replace('ARP ','').upper()
             kids=[c.label('name',caption,'4 0 104 20',12)]
             if p['kind']=='choice' or p.get('menuChoices'):kids.extend([c.label('value',None,'4 24 90 40',17,'fff4f3ef','Value'),c.label('arrow','v','94 24 18 40',16,'fff4f3ef')])
             elif p['kind']=='bool':kids.append(ui.entry('toggle','Button',ui.button_data('chip-on.png','chip-off.png',1,1),'6 22 100 48','Yes','Show','Always'))
-            else:kids.extend([c.label('value',None,'4 20 104 24',17,'fff4f3ef','Value',unit=p['unit']),ui.entry('fader','Knob',ui.knob_filmstrip_data('fader-100.png',127,'Horizontal'),'6 30 100 40','No','Show','Always')])
+            else:kids.extend([c.label('value',None,'4 20 104 24',17,'fff4f3ef','Value',unit=p['unit']),ui.entry('fader','Knob',ui.knob_filmstrip_data('chip-fader.png',127,'Horizontal'),'6 22 100 48','No','Show','Always')])
             overlay='menu overlay' if p['kind']=='choice' else 'knob overlay'
             actions=[ui.action('Mouse Down','Show Overlay','Data','menu overlay')] if p['kind']=='choice' or p.get('menuChoices') else ui.control_actions(overlay)
             custom(index,'Arp setting',kids,f'{x} {y} 112 72',actions);add(index,x,y,112,72,'chip');mapq(13+n%4-4*(n//4),index)
             d.rounded_rectangle((x-2,y-2,x+114,y+74),radius=5,fill=PANEL,outline=EDGE)
         for group,start in enumerate((0,4,8)):
             count=min(4,10-start);c.rects.append(f'{24+122*start} 86 {122*(count-1)+120} 80')
-        d.text((28,180),'32 USER STEPS   /   TAP NUMBER: ON/OFF   /   DRAG: LEFT-RIGHT LENGTH, UP-DOWN VELOCITY',font=c.font(14),fill=MUTED)
+        d.text((28,180),'32 USER STEPS   /   TAP NUMBER: ON/OFF   /   DRAG RIGHT: LONGER   /   DRAG UP: LOUDER',font=c.font(14),fill=MUTED)
         for step in range(32):
             x=28+76*(step%16);y=208+194*(step//16);enabled=byid[f'arpStep{step}.enabled'];length=byid[f'arpStep{step}.length'];velocity=byid[f'arpStep{step}.velocity']
             c.children.append(ui.entry(f'Step {step+1} enabled','Button',ui.button_data(f'step-{step+1:02d}-on.png',f'step-{step+1:02d}-off.png',1,1),f'{x} {y} 72 48','Yes','Show','Always',remap=[('Data',f'Parameter {enabled}')]))
             add(enabled,x,y,72,48,'step.enabled')
             for state in (0,1):c.children.append(ui.entry(f'Step {step+1} velocity display {state}','Image',ui.obj(('version',2),('imageType','FilmStrip'),('colour','0'),('image',f'step-velocity-{"on" if state else "off"}.png'),('numFrames',128),('handleName',f'Parameter {velocity}')),f'{x} {y+48} 72 112','No','Hide','Always',invalidating=[f'IndexedEnabling/{state}/2/Parameter {enabled}']))
-            c.children.append(ui.entry(f'Step {step+1} length velocity','XYPad',ui.obj(('version',1),('xPositionHandle',f'Parameter {length}'),('yPositionHandle',f'Invert/Parameter {velocity}'),('image','puck-red.png')),f'{x} {y+48} 72 112','No','Show','Always'))
+            c.children.append(ui.entry(f'Step {step+1} length velocity','XYPad',ui.obj(('version',1),('xPositionHandle',f'Parameter {length}'),('yPositionHandle',f'Parameter {velocity}'),('image','puck-red.png')),f'{x} {y+48} 72 112','No','Show','Always'))
             add(length,x,y+48,72,112,'step.length');add(velocity,x,y+48,72,112,'step.velocity')
             readout=ui.label_data('Value','ffb8bac0',12,'horizontallyCentred verticallyCentred');readout=ui.Obj([(k,f'WithPrefix[L ]/Parameter {length}' if k=='handleName' else v) for k,v in readout])
             c.children.append(ui.entry(f'Step {step+1} length readout','Label',readout,f'{x} {y+160} 72 18','No','Show','Always'))
@@ -152,7 +168,7 @@ def render(c):
     if page['kind']=='lfopanels':
         for channel in range(2):
             x=24+628*channel;d.text((x+14,98),f'LFO {channel+1}  >',font=c.font(21),fill=WHITE);d.text((x+200,98),c.value(params[byid[f'lfo{channel}.waveform']]),font=c.font(21),fill=WHITE)
-            for point in range(96):paste(im,'lfo-point.png',x+14+point*6,142,params[byid[f'visual.lfo.{channel}.{point}']]['default'],112,128)
+            for point in range(96):c.line_preview(im,'lfo-line.png',x+14+point*6,142,192,'lfo',channel,point)
     for slot in page['slots']:
         p=params[slot['index']];x=slot['x'];y=slot['y'];w=slot['w'];style=slot['style']
         if style=='fxmini':
@@ -162,10 +178,10 @@ def render(c):
             if p['kind']=='bool':paste(im,'chip-on.png' if p['default'] else 'chip-off.png',x+6,y+52)
             else:paste(im,'knob-80-uni.png',x+16,y+34,c.norm(p));d.text((x+56,y+141),c.value(p),font=c.font(18),fill=WHITE,anchor='mm')
         elif style=='chip':
-            d.text((x+4,y),p['name'].replace('Arp ','').upper(),font=c.font(12),fill=MUTED)
+            d.text((x+4,y),theme.title(p).replace('ARP ','').upper(),font=c.font(12),fill=MUTED)
             if p['kind']=='choice' or p.get('menuChoices'):d.text((x+4,y+28),c.value(p),font=c.font(17),fill=WHITE);d.text((x+96,y+28),'v',font=c.font(16),fill=WHITE)
             elif p['kind']=='bool':paste(im,'chip-on.png' if p['default'] else 'chip-off.png',x+6,y+22)
-            else:d.text((x+4,y+20),c.value(p),font=c.font(17),fill=WHITE);paste(im,'fader-100.png',x+6,y+30,c.norm(p),40)
+            else:d.text((x+4,y+20),c.value(p),font=c.font(17),fill=WHITE);paste(im,'chip-fader.png',x+6,y+22,c.norm(p),48)
         elif style=='dropdown':d.text((x+14,y+24),c.value(p),font=c.font(24),fill=WHITE);d.text((x+w-30,y+22),'v',font=c.font(20),fill=WHITE)
         elif style=='amount':paste(im,'fader-268.png',x+10,y+18,c.norm(p),40);d.text((x+w-8,y+24),c.value(p),font=c.font(23),fill=WHITE,anchor='ra')
     if page['kind']=='arpgrid':

@@ -42,6 +42,7 @@ template<class Visitor> void visitPatch(Patch& patch, Visitor visit, bool advanc
         }
         VIRION_FIELD(unison); VIRION_FIELD(unisonDetuneCents);
         VIRION_FIELD(unisonStereoSpread); VIRION_FIELD(unisonPhaseSpread);
+        VIRION_FIELD(oscillatorSectionGain);
     }
     VIRION_FIELD(oscillator1); VIRION_FIELD(oscillator2); VIRION_FIELD(oscillatorMix);
     VIRION_FIELD(detuneCents); VIRION_FIELD(pulseWidth); VIRION_FIELD(subLevel); VIRION_FIELD(noiseLevel);
@@ -167,6 +168,7 @@ inline bool loadPreset(std::istream& input, Patch& destination, std::string* err
         if (!seen.count("oscillator1Semitones")) --expected;
         if (!seen.count("oscillator2Semitones")) --expected;
     }
+    if(advanced && !seen.count("oscillatorSectionGain"))--expected;
     if(advanced && !seen.count("analogDriveRaw"))--expected;
     if(advanced && !seen.count("ti2ClassicFilters"))--expected;
     if(advanced && !seen.count("ti2Serial6"))--expected;

@@ -13,6 +13,20 @@ struct VirionPresetLibrary {
     std::array<std::vector<int>,25> categories;
     size_t rejectedFiles=0,userCount=0;
     std::string userDirectory;
+    inline static constexpr std::array<const char*,23> categoryNames{{
+        "Uncategorized","Lead","Bass","Pad","Decay","Pluck","Acid","Classic",
+        "Arpeggiator","Effects","Drums","Percussion","Input","Vocoder",
+        "Favourite 1","Favourite 2","Favourite 3","Organ","Piano","String","FM","Digital","Atomizer"}};
+    static unsigned categoryCode(const VirionPresetEntry& entry) {
+        for(const auto code:entry.categories)if(code>0 && code<categoryNames.size())return code;
+        return 0;
+    }
+    static std::string categoryName(const VirionPresetEntry& entry){return categoryNames[categoryCode(entry)];}
+    static std::string hostName(const VirionPresetEntry& entry) {
+        const auto category=categoryCode(entry);
+        const auto start=entry.user?entry.name.rfind(": ")+2:6;
+        return std::string(category?categoryNames[category]:"Other")+" / "+entry.name.substr(start);
+    }
     void load() {
         for(int bank=1;bank<=2;++bank) {
             const auto path=mpc::contentPath("Presets/EDM-Soundbank-"+std::to_string(bank)+".mid");
@@ -37,6 +51,7 @@ struct VirionPresetLibrary {
                 error.clear();
             }
         }
+        for(auto& group:categories)std::stable_sort(group.begin(),group.end(),[&](int a,int b){return hostName(entries[size_t(a)])<hostName(entries[size_t(b)]);});
     }
     bool loadFile(const std::string& path,bool user,int bank) {
         std::ifstream input(path,std::ios::binary);virion::VirusBank data;

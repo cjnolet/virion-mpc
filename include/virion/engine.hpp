@@ -231,7 +231,7 @@ public:
                             patch_.subWaveform == SubWaveform::triangle ? Waveform::triangle : Waveform::sine;
                         const double sub = lane.sub.process(subWave, lane.dtSub, 0.5);
                         const double third = c[osc3Level] > 0.0 ? oscillatorSample(lane.osc3, patch_.oscillator3, lane.dt3, width, 2, c, &mod) : 0.0;
-                        const double input = (c[mainLevel] * (a + mix * (b - a)) + c[subLevel] * sub + c[noiseLevel] * lane.noise.next() +
+                        const double input = c[sectionLevel] * (c[mainLevel] * (a + mix * (b - a)) + c[subLevel] * sub + c[noiseLevel] * lane.noise.next() +
                             c[osc3Level] * third + c[ringLevel] * a * b) /
                             std::max(1.0, c[mainLevel] + c[subLevel] + c[noiseLevel] + c[osc3Level] + c[ringLevel]);
                         const double first = lane.filter1.process(input, patch_.filter1Mode);
@@ -276,7 +276,7 @@ public:
     }
 private:
     enum Control : std::size_t { oscMix, detune, pulse, pulse2, subLevel, noiseLevel, cutoff1, cutoff2, q1, q2,
-        gain, envAmount, keyTrack, velocityCutoff, balance, pan, lfoRate1, lfoRate2, osc3Level, osc1Transpose, osc2Transpose, osc3Transpose, osc3Detune, ringLevel, mainLevel, fmDepth, unisonDetune, unisonSpread, tablePosition1, tablePosition2, tablePosition3, classicShape1, classicShape2, classicShape3, bend, wheel, pressure, controlCount };
+        gain, envAmount, keyTrack, velocityCutoff, balance, pan, lfoRate1, lfoRate2, osc3Level, osc1Transpose, osc2Transpose, osc3Transpose, osc3Detune, ringLevel, mainLevel, fmDepth, unisonDetune, unisonSpread, tablePosition1, tablePosition2, tablePosition3, classicShape1, classicShape2, classicShape3, sectionLevel, bend, wheel, pressure, controlCount };
     struct Lane {
         Oscillator osc1, osc2, osc3, sub;
         Filter filter1, filter2;
@@ -356,7 +356,7 @@ private:
             patch_.oscillator1Semitones, patch_.oscillator2Semitones, patch_.oscillator3Semitones,
             patch_.oscillator3DetuneCents, patch_.ringModLevel, patch_.oscillator12Level, patch_.fmAmount, patch_.unisonDetuneCents, patch_.unisonStereoSpread,
             patch_.wavetablePositions[0], patch_.wavetablePositions[1], patch_.wavetablePositions[2],
-            patch_.classicShapes[0], patch_.classicShapes[1], patch_.classicShapes[2]}};
+            patch_.classicShapes[0], patch_.classicShapes[1], patch_.classicShapes[2],patch_.oscillatorSectionGain}};
         for (std::size_t i = 0; i < values.size(); ++i) {
             if (immediate) controls_[i].reset(values[i]); else controls_[i].target(values[i]);
         }

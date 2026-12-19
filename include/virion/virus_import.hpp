@@ -66,6 +66,7 @@ inline VirusImport importVirusSingle(const VirusSingle& source) {
     patch.subLevel = normal(get(34)); patch.noiseLevel = normal(get(37));
     patch.subWaveform = get(35) ? SubWaveform::triangle : SubWaveform::square;
     patch.ringModLevel = normal(get(50));
+    patch.oscillatorSectionGain = get(36)/64.0; // TI raw 64 is the neutral section-volume setting.
     const auto sync = get(28);
     if (sync && (source.parameterCount != 512 || source.parameters[291] != 1)) {
         patch.oscillatorSync = true;

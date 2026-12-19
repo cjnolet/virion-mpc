@@ -37,6 +37,7 @@ struct Patch {
     std::array<bool, 3> wavetableInterpolation{{true, true, true}};
     double oscillator3Level = 0.0, oscillator3Semitones = 0.0, oscillator3DetuneCents = 0.0;
     double ringModLevel = 0.0, oscillator12Level = 1.0;
+    double oscillatorSectionGain = 1.0;
     FmMode fmMode = FmMode::off;
     double fmAmount = 0.0;
     bool oscillatorSync = false;
@@ -93,6 +94,7 @@ inline Patch sanitized(Patch patch, double sampleRate) {
     for (auto& shape : patch.classicShapes) shape = bounded(shape, 0, 1, 0);
     for (auto& identity : patch.wavetableIds) identity = std::min<std::uint8_t>(identity, 99);
     for (auto& position : patch.wavetablePositions) position = bounded(position, 0, 1, 0);
+    patch.oscillatorSectionGain=bounded(patch.oscillatorSectionGain,0.0,2.0,1.0);
     patch.oscillatorMix = bounded(patch.oscillatorMix, 0.0, 1.0, 0.5);
     patch.detuneCents = bounded(patch.detuneCents, -100.0, 100.0, 0.0);
     patch.pulseWidth = bounded(patch.pulseWidth, 0.05, 0.95, 0.5);

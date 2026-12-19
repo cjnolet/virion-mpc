@@ -25,3 +25,6 @@ disassemble
 # Locally prepared sample libraries; source samples are personal-use only.
 *.vwt
 *.vcw
+
+# Generated overview artwork contains locally supplied wavetable samples.
+mpc/Virion/skins/table-perspective.png

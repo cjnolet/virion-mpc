@@ -15,10 +15,97 @@ int indexOf(const Virion& plugin,const char* id) {
 }
 double energy(const float* input,size_t count){double sum=0;for(size_t i=0;i<count;++i)sum+=input[i]*input[i];return sum;}
 
+// Model the MPC's cached parameter values: changes are visible only after the
+// plugin sends a VST host callback. Reading get() directly would miss this bug.
+struct CachedHost {
+    std::array<std::atomic<float>,kParamCount> values{};
+    std::atomic<int> notifications{0},audioCallbacks{0},rebuilds{0},tornFrames{0};
+    std::thread::id audioThread=std::this_thread::get_id();
+    static VstIntPtr callback(AEffect* effect,VstInt32 opcode,VstInt32 index,VstIntPtr,void*,float value) {
+        auto& host=*static_cast<CachedHost*>(effect->user);
+        if(opcode==audioMasterAutomate && index>=0 && index<kParamCount) {
+            if(index==kVisualFrameIndex) {
+                const auto& parameters=value>=.5f?kVisualBank1:kVisualBank0;
+                const auto* plugin=static_cast<Virion*>(effect->object);
+                for(const int p:parameters)if(host.values[size_t(p)].load()!=plugin->getNormalised(p))host.tornFrames.fetch_add(1);
+            }
+            host.values[size_t(index)].store(value);host.notifications.fetch_add(1);
+            if(std::this_thread::get_id()==host.audioThread)host.audioCallbacks.fetch_add(1);
+        }
+        if(opcode==audioMasterUpdateDisplay)host.rebuilds.fetch_add(1);
+        return 1;
+    }
+};
+void testCachedHostRefresh() {
+    CachedHost host;AEffect effect{};effect.user=&host;
+    auto plugin=std::make_unique<Virion>();
+    for(const int index:kEditableParameters)plugin->set(index,plugin->param(index).def);
+    plugin->set(indexOf(*plugin,"oscillator1"),2);plugin->set(indexOf(*plugin,"pulseWidth"),20);
+    plugin->set(indexOf(*plugin,"lfo0.tempoSync"),0);plugin->set(indexOf(*plugin,"lfo0.rateHz"),.5f);
+    for(int index=0;index<kParamCount;++index)host.values[size_t(index)].store(plugin->getNormalised(index));
+    effect.object=plugin.get();plugin->effect_=&effect;plugin->host_=&CachedHost::callback;plugin->prepare(48000,128);
+    std::array<float,128> left{},right{};float* output[]{left.data(),right.data()};
+    mpc::ProcessContext ctx;ctx.outputs=output;ctx.numOutputs=2;ctx.numFrames=128;ctx.sampleRate=48000;
+    const auto pump=[&](auto predicate) {
+        for(int n=0;n<400;++n){plugin->process(ctx);std::this_thread::sleep_for(std::chrono::milliseconds(5));if(predicate())return true;}
+        return false;
+    };
+    check(pump([&]{return host.notifications.load()>0 && plugin->visualsReady();}),"host receives initial graphic updates");
+    const auto graph=[&](int start) {
+        const auto& parameters=host.values[kVisualFrameIndex].load()>=.5f?kVisualBank1:kVisualBank0;
+        std::array<float,96> result{};for(int n=0;n<96;++n)result[size_t(n)]=host.values[size_t(parameters[size_t(start-virion_visual::visualStart+n)])].load();return result;
+    };
+    const auto changed=[&](int start,const auto& before) {
+        return pump([&]{
+            if(!plugin->visualsReady())return false;
+            bool different=false;const auto& parameters=host.values[kVisualFrameIndex].load()>=.5f?kVisualBank1:kVisualBank0;
+            for(int n=0;n<96;++n){const int p=parameters[size_t(start-virion_visual::visualStart+n)];const float v=host.values[size_t(p)].load();different=different || v!=before[size_t(n)];if(v!=plugin->getNormalised(p))return false;}
+            return different;
+        });
+    };
+    const int wave=indexOf(*plugin,"visual.wave.0.0"),filter=indexOf(*plugin,"visual.filter.0.0"),lfo=indexOf(*plugin,"visual.lfo.0.0");
+    const auto cycles=[](const auto& points){int count=0;for(size_t p=1;p<points.size();++p){const int a=int(std::lround(points[p-1]*4095))/64,b=int(std::lround(points[p]*4095))/64;if(a>=32 && b<32)++count;}return count;};
+    const int initialCycles=cycles(graph(wave));check(initialCycles>=2,"oscillator scope shows several periods at the C4 reference");
+    auto before=graph(wave);plugin->set(indexOf(*plugin,"oscillator1Semitones"),12);
+    check(changed(wave,before) && cycles(graph(wave))>initialCycles,"tuning changes the number of periods in the time window");
+    before=graph(wave);plugin->set(indexOf(*plugin,"pulseWidth"),80);
+    check(changed(wave,before),"oscillator edits reach the cached host waveform");
+    before=graph(filter);plugin->set(indexOf(*plugin,"cutoffHz"),7000);
+    check(changed(filter,before),"filter edits reach the cached host response");
+    before=graph(lfo);plugin->set(indexOf(*plugin,"lfo0.waveform"),1);
+    check(changed(lfo,before),"LFO shape edits reach the cached host display");
+    before=graph(lfo);plugin->set(indexOf(*plugin,"lfo0.rateHz"),3);
+    check(changed(lfo,before),"LFO rate changes the one-second display");
+    plugin->set(indexOf(*plugin,"lfo0.tempoSync"),1);plugin->set(indexOf(*plugin,"lfo0.beatsPerCycle"),2);
+    ctx.transport.tempoValid=true;ctx.transport.bpm=120;
+    check(pump([&]{return graph(lfo)!=before;}),"synced LFO reaches the host");
+    // Let the requested tempo frame reach the host before comparing another tempo.
+    for(int n=0;n<30;++n){plugin->process(ctx);std::this_thread::sleep_for(std::chrono::milliseconds(5));}
+    before=graph(lfo);ctx.transport.bpm=60;
+    check(changed(lfo,before),"transport tempo updates synced LFO graphics");
+    for(const int row:kBrowserRows)plugin->setNormalised(row,.73f);
+    plugin->process(ctx);
+    for(const int row:kBrowserRows)check(plugin->getInt(row)>0 && plugin->getInt(row)<=plugin->numPrograms(),"display-only browser rows are rebuilt after external writes");
+    plugin->set(kBrowserNextIndex,1);
+    check(pump([&]{return plugin->getInt(kBrowserPageIndex)==1 && host.values[kBrowserCountIndex].load()==plugin->getNormalised(kBrowserCountIndex);}),"browser page changes invalidate the host count display");
+    check(pump([&]{return plugin->visualsReady();}),"visuals settle before a saved-state test");
+    const auto saved=plugin->internalSaveState();std::array<float,kParamCount> savedValues{};
+    for(int p=0;p<kParamCount;++p)savedValues[size_t(p)]=plugin->getNormalised(p);
+    plugin->set(indexOf(*plugin,"cutoffHz"),300);std::this_thread::sleep_for(std::chrono::milliseconds(30));
+    check(plugin->internalLoadState(saved.data(),saved.size()),"state restores with an older graphic queued");plugin->reset();
+    plugin->process(ctx);plugin->process(ctx);
+    for(int p=0;p<kParamCount;++p)check(plugin->getNormalised(p)==savedValues[size_t(p)],"queued graphics do not overwrite freshly restored state");
+    for(int p=0;p<kParamCount;++p)host.values[size_t(p)].store(plugin->getNormalised(p));
+    check(pump([&]{return plugin->visualsReady();}),"restored patch produces a fresh complete display frame");
+    check(host.tornFrames.load()==0,"a graph becomes visible only after the host has its complete frame");
+    check(host.audioCallbacks.load()==0,"display host callbacks never run on the audio thread");
+    check(host.rebuilds.load()==0,"graphic updates do not rebuild and dismiss the active choice panel");
+}
+
 int main() {
     auto plugin=std::make_unique<Virion>();
     check(plugin->numParams()==kParamCount && plugin->numPrograms()==256,"stable parameters and all 256 EDM programs");
-    const auto init=[](Virion& p){for(const int i:kEditableParameters)p.set(i,p.param(i).def);p.reset();};
+    const auto init=[](Virion& p){for(const int i:kEditableParameters)p.set(i,p.param(i).def);for(const int i:kSourceTypeParameters)p.set(i,0);p.reset();};
     check(plugin->param(0).id=="gain","parameter 0 is safe master gain");
     // All native fields survive direct bindings; float host storage has float precision.
     auto native=virion::presets::make("motion");native.arpeggiator.pattern=0;
@@ -33,7 +120,7 @@ int main() {
         const double expected=original[offset++];
         check(std::abs(double(value)-expected)<1e-5*std::max(1.0,std::abs(expected)),"every native field has a correct direct binding");
     });
-    check(offset==kEditableParameters.size()-8,"all native fields inspected");
+    check(offset==kNativeFieldCount,"all native fields inspected");
     std::array<float,kParamCount> macroValues{};std::copy(values.begin(),values.end(),macroValues.begin());macroValues[3]=100;
     const auto macroPatch=Virion::makePatch(macroValues);
     check(macroPatch.modulation[31].source==native.modulation[31].source && macroPatch.modulation[31].amount==native.modulation[31].amount,"macros do not steal the final modulation slot");
@@ -72,5 +159,42 @@ int main() {
         check(allocation_probe::allocations==0,"parameter edits and rendering allocate no memory");
         for(int n=0;n<128;++n)check(std::isfinite(left[size_t(n)]) && std::isfinite(right[size_t(n)]),"parameter edits produce finite audio");
     }
-    std::cout<<"PASS: all "<<offset<<" bindings, "<<kEditableParameters.size()<<" editable parameters, full ranges, macros, sample offsets, host blocks and resource failure/recovery\n";
+    // Every table selection, including reselecting the current ID, activates
+    // the intended oscillator without changing another oscillator's mode.
+    init(*plugin);
+    for(size_t osc=0;osc<3;++osc) {
+        plugin->set(kOscillatorModeParameters[osc],1);plugin->process(ctx);
+        for(int table=0;table<100;++table) {
+            plugin->set(kWavetableIdParameters[osc],float(table));plugin->process(ctx);
+            check(plugin->getInt(kWavetableIdParameters[osc])==table && plugin->getInt(kOscillatorModeParameters[osc])==4,"all 100 individual wavetable IDs remain selectable");
+        }
+        plugin->set(kOscillatorModeParameters[osc],1);plugin->process(ctx);
+        plugin->set(kWavetableIdParameters[osc],99);plugin->process(ctx);
+        check(plugin->getInt(kOscillatorModeParameters[osc])==4,"reselecting the current table activates wavetable mode");
+    }
+    init(*plugin);
+    for(size_t osc=0;osc<3;++osc) {
+        plugin->set(kSourceTypeParameters[osc],0);plugin->process(ctx);
+        for(int shape=0;shape<5;++shape) {
+            plugin->set(kSourceShapeParameters[osc],float(shape));plugin->process(ctx);
+            check(plugin->getInt(kOscillatorModeParameters[osc])==(shape==4?5:shape),"waveform selector maps all native oscillator shapes");
+        }
+        plugin->set(kSourceTypeParameters[osc],1);plugin->process(ctx);
+        check(plugin->getInt(kOscillatorModeParameters[osc])==4,"wavetable family selects actual wavetable engine");
+        for(int grain=2;grain<=3;++grain) {
+            plugin->set(kSourceTypeParameters[osc],float(grain));plugin->process(ctx);
+            plugin->set(kWavetableIdParameters[osc],42);plugin->process(ctx);
+            check(plugin->getInt(kSourceTypeParameters[osc])==grain,"table selection preserves grain skin type");
+            check(plugin->getInt(kOscillatorModeParameters[osc])==4,"grain skin does not invent a DSP implementation");
+            const auto grainState=plugin->internalSaveState();
+            plugin->set(kSourceTypeParameters[osc],0);plugin->process(ctx);
+            check(plugin->internalLoadState(grainState.data(),grainState.size()),"grain skin state reloads");
+            plugin->reset();plugin->process(ctx);
+            check(plugin->getInt(kSourceTypeParameters[osc])==grain,"grain skin type survives project state restore");
+        }
+        plugin->set(kSourceTypeParameters[osc],0);plugin->process(ctx);
+        check(plugin->getInt(kOscillatorModeParameters[osc])==5,"leaving grain restores the chosen oscillator waveform");
+    }
+    testCachedHostRefresh();
+    std::cout<<"PASS: cached-host graphic refresh and notifications, all "<<offset<<" bindings, "<<kEditableParameters.size()<<" editable parameters, full ranges, macros, sample offsets, host blocks and resource failure/recovery\n";
 }

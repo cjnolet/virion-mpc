@@ -86,5 +86,23 @@ int main() {
     std::vector<float> left(1024),right(1024);engine.render(left.data(),right.data(),1024);
     engine.allNotesOff();engine.render(left.data(),right.data(),1024);
     check(engine.activeVoices()==0,"All unison lanes share note lifecycle");
-    std::cout<<"PASS: oscillator 3, transpose, ring/FM sidebands, sync, stereo unison, full polyphony and legacy presets\n";
+    // Section volume must affect every contribution, not just oscillators 1/2.
+    for(int source=0;source<6;++source) {
+        auto bus=base();bus.oscillator12Level=0;
+        if(source==0)bus.oscillator12Level=1;
+        if(source==1){bus.oscillator12Level=1;bus.oscillatorMix=1;}
+        if(source==2)bus.oscillator3Level=1;
+        if(source==3)bus.subLevel=1;
+        if(source==4)bus.noiseLevel=1;
+        if(source==5)bus.ringModLevel=1;
+        const auto reference=render(bus,4096);bus.oscillatorSectionGain=.5;const auto half=render(bus,4096);
+        bus.oscillatorSectionGain=0;const auto mute=render(bus,4096);
+        double energy=0,halfEnergy=0;
+        for(size_t n=0;n<reference.left.size();++n){energy+=reference.left[n]*reference.left[n];halfEnergy+=half.left[n]*half.left[n];check(mute.left[n]==0 && mute.right[n]==0,"Section volume zero mutes every oscillator-bus source");}
+        check(energy>0 && std::abs(halfEnergy/energy-.25)<1e-5,"Section volume scales all six mixer contributions equally");
+    }
+    auto previous=base();std::ostringstream oldVersion2;virion::savePreset(oldVersion2,previous);
+    auto oldText=oldVersion2.str();const auto start=oldText.find("oscillatorSectionGain ");oldText.erase(start,oldText.find('\n',start)-start+1);
+    std::istringstream oldBus(oldText);check(virion::loadPreset(oldBus,loaded)&&loaded.oscillatorSectionGain==1,"Earlier version 2 presets keep neutral section volume");
+    std::cout<<"PASS: section mixer volume, oscillator 3, transpose, ring/FM sidebands, sync, stereo unison, full polyphony and legacy presets\n";
 }

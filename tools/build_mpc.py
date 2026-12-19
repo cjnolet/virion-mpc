@@ -69,7 +69,15 @@ def main():
         folder=PROJECT/'build/FreqHeads - VST - Virion'
         # Preserve the framework's required notice with the compiled plugin.
         shutil.copy2(PROJECT/'README.md',folder/'README.md')
-    if args.package:run([sys.executable,sdk/'tools/package.py',PROJECT])
+    if args.package:
+        run([sys.executable,sdk/'tools/package.py',PROJECT])
+        exporter=ROOT/'build/export-mpc-presets';states=ROOT/'build/mpc-preset-states'
+        run([compiler,*flags,'-I'+str(sdk/'framework'),ROOT/'tools/export_mpc_presets.cpp','-o',exporter])
+        run([exporter,states])
+        version=json.loads((PROJECT/'plugin.json').read_text())['version']
+        run([sys.executable,ROOT/'tools/package_mpc_presets.py','--states',states,
+             '--plugin-folder','/media/Samsung USB/VST2 Plugins/FreqHeads - VST - Virion',
+             '--out',PROJECT/'dist'/f'virion-{version}-category-presets.zip'])
     print(f'Validation log: {log}')
 
 
