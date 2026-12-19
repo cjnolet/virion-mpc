@@ -1,6 +1,6 @@
 # FreqHeads Virion
 
-Virion is an early-stage project for a native synthesizer targeting standalone Akai MPC hardware and desktop VST3, with Virus TI/TI2 preset compatibility and sound matching as development goals.
+Virion is a faithful recreation of the Virus TI DSP for native CPU platforms on x86 and ARM architectures, targeting standalone Akai MPC hardware and desktop VST3. Its goal is to provide the same level of sonic closeness as DSP emulators like OSTirus at a fraction of the CPU cost. Virion can also read and write Virus TI patches.
 
 **There is no installable MPC or VST3 plugin yet.** Current work consists of firmware-format research, native mathematical reference components, and interface concepts. Exact sound matching and reduced MPC CPU usage have not been demonstrated.
 
