@@ -89,7 +89,13 @@ def descriptor(field):
 
 
 def generate_header(parameters):
-    lines=['// Generated from parameters.json; IDs/order are permanent.','#pragma once',f'constexpr int kParamCount={len(parameters)};',
+    editable=[i for i,p in enumerate(parameters) if not p.get('readonly') and not p['id'].startswith('browser.')]
+    byid={p['id']:i for i,p in enumerate(parameters)}
+    lines=['// Generated from parameters.json; IDs/order are permanent.','#pragma once','#include <array>',f'constexpr int kParamCount={len(parameters)};',
+           f'inline constexpr std::array<int,{len(editable)}> kEditableParameters{{'+','.join(map(str,editable))+'};',
+           'inline constexpr std::array<int,4> kAmpParameters{'+','.join(str(byid['amplitude.'+s]) for s in ['attack','decay','sustain','release'])+'};',
+           'inline constexpr std::array<int,4> kRawAmpParameters{'+','.join(str(byid['ti2Amplitude'+str(i)]) for i in [0,1,2,4])+'};',
+           f'constexpr int kTI2AmplitudeIndex={byid["ti2Amplitude"]};',
            'constexpr int kMacroStart=1;', 'inline void declareParameters(mpc::Plugin& plugin) {']
     for p in parameters:
         args=[json.dumps(p['id']),json.dumps(p['name'])]
@@ -114,6 +120,13 @@ def generate_header(parameters):
         value=f'float(double(patch.{p["expression"]})/{p["scale"]})' if 'expression' in p else str(p['default'])
         lines.append(f'    values[{i}]={value};')
     lines+=['    return values;','}']
+    if 'browser.category' in byid:
+        for key,cpp in [('category','Category'),('page','Page'),('previous','Previous'),('next','Next'),('current','Current'),('count','Count'),('status','Status')]:
+            lines.append(f'constexpr int kBrowser{cpp}Index={byid["browser."+key]};')
+        lines.append('inline constexpr std::array<int,7> kBrowserRows{'+','.join(str(byid[f'browser.row.{i}']) for i in range(7))+'};')
+        lines.append('inline constexpr std::array<int,7> kBrowserLoads{'+','.join(str(byid[f'browser.load.{i}']) for i in range(7))+'};')
+    lines+=['constexpr int kArpPatternIndex='+str(byid['arpeggiator.pattern'])+';',
+            'inline constexpr std::array<int,96> kArpStepParameters{'+','.join(str(byid[f'arpStep{i}.{field}']) for i in range(32) for field in ['length','velocity','enabled'])+'};']
     (PROJECT/'src/Parameters.hpp').write_text('\n'.join(lines)+'\n')
 
 
@@ -128,8 +141,34 @@ def main():
     present={p.get('field') for p in parameters}
     for field in fields:
         if field['field'] not in present:parameters.append(descriptor(field))
+    preset_source=ROOT/'build/mpc-presets.json'
+    if preset_source.exists():
+        presets=json.loads(preset_source.read_text())
+        names=['Uncategorized','Lead','Bass','Pad','Decay','Pluck','Acid','Classic','Arpeggiator','Effects','Drums','Percussion','Input','Vocoder','Favourite 1','Favourite 2','Favourite 3','Organ','Piano','String','FM','Digital','Atomizer']
+        categories=[dict(name='All',programs=list(range(len(presets)))),dict(name='User Files',programs=[])]
+        for tag,name in enumerate(names):
+            matches=[i for i,preset in enumerate(presets) if tag in ([c for c in preset['categories'] if 0<c<len(names)] or [0])]
+            categories.append(dict(name=name,programs=matches))
+        catalog=dict(presets=presets,categories=categories);(PROJECT/'preset-catalog.json').write_text(json.dumps(catalog,indent=2)+'\n')
+        existing={p['id'] for p in parameters}
+        specs=[dict(id='browser.category',name='Preset Category',kind='choice',choices=[c['name'] for c in categories],min=0,max=len(categories)-1),
+               dict(id='browser.page',name='Preset Page',kind='int',min=0,max=1170,readonly=True),
+               dict(id='browser.previous',name='Previous Presets',kind='bool',min=0,max=1),
+               dict(id='browser.next',name='Next Presets',kind='bool',min=0,max=1)]
+        specs += [dict(id=f'browser.load.{i}',name=f'Load Preset Row {i+1}',kind='bool',min=0,max=1) for i in range(7)]
+        specs += [dict(id='browser.'+key,name=key.title(),kind='float',min=0,max=8192,readonly=True) for key in ['current','count','status']+[f'row.{i}' for i in range(7)]]
+        for spec in specs:
+            if spec['id'] not in existing:parameters.append(dict(**spec,default=0,scale=1,unit=''))
     if {p.get('field') for p in parameters if 'field' in p}!={f['field'] for f in fields}:
         raise ValueError('Native fields were removed: preserve the ABI and migrate explicitly')
+    for parameter in parameters:
+        key=parameter['id']
+        if key=='unison':parameter['menuChoices']=[str(n) for n in range(1,9)]
+        elif key=='arpeggiator.octaves':parameter['menuChoices']=[str(n) for n in range(1,5)]
+        elif key=='arpeggiator.pattern':parameter['menuChoices']=['User']+[f'Factory {n:02d}' for n in range(1,64)]
+        elif key=='arpeggiator.clock':parameter['menuChoices']=['Default','1/128','1/64','1/32','1/16','1/8','1/4','3/128','3/64','3/32','3/16','1/48','1/24','1/12','1/6','1/3','3/8','1/2']
+        elif key.startswith('wavetable') and key.endswith('.id'):parameter['menuChoices']=[f'WT {n:02d}' for n in range(100)]
+        elif key.startswith('classic') and key.endswith('.id'):parameter['menuChoices']=['Sine','Triangle']+[f'Classic {n:02d}' for n in range(2,64)]
     schema.write_text(json.dumps(parameters,indent=2)+'\n');generate_header(parameters)
     print(f'{len(fields)} native fields, {len(parameters)} total parameters; every native field bound.')
 

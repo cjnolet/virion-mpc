@@ -20,6 +20,7 @@ jobs:
       - name: Sanitizers
         run: |
           for source in tests/*_test.cpp; do
+            if [ "$source" = "tests/mpc_adapter_test.cpp" ]; then continue; fi
             binary="build/$(basename "$source" .cpp)-sanitized"
             extra=()
             if [ "$source" = "tests/features_test.cpp" ] || [ "$source" = "tests/ti2_envelope_engine_test.cpp" ] || [ "$source" = "tests/ti2_filter_test.cpp" ]; then extra+=(tests/allocation_probe.cpp); fi

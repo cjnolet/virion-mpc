@@ -1,6 +1,11 @@
 // Generated from parameters.json; IDs/order are permanent.
 #pragma once
-constexpr int kParamCount=307;
+#include <array>
+constexpr int kParamCount=1003;
+inline constexpr std::array<int,309> kEditableParameters{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,1000,1001,1002};
+inline constexpr std::array<int,4> kAmpParameters{186,187,188,189};
+inline constexpr std::array<int,4> kRawAmpParameters{10,11,12,14};
+constexpr int kTI2AmplitudeIndex=9;
 constexpr int kMacroStart=1;
 inline void declareParameters(mpc::Plugin& plugin) {
     plugin.addParam(mpc::floatParam("gain","Master",0,100,18.0,"%",0,1));
@@ -310,6 +315,702 @@ inline void declareParameters(mpc::Plugin& plugin) {
     plugin.addParam(mpc::choiceParam("mod31.destination","Route 32 destination",{"Pitch","Cutoff 1","Cutoff 2","Pulse Width","Osc Mix","Amplitude","Pan","WT Position 1","WT Position 2","WT Position 3","Classic Shape 1","Classic Shape 2","Classic Shape 3"},1));
     plugin.addParam(mpc::floatParam("mod31.amount","Route 32 amount",-48,48,0,"",2,1));
     {auto p=mpc::floatParam("resource.status","Resource Status",0,1,0,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.0","Wave 1 Point 0",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.1","Wave 1 Point 1",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.2","Wave 1 Point 2",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.3","Wave 1 Point 3",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.4","Wave 1 Point 4",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.5","Wave 1 Point 5",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.6","Wave 1 Point 6",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.7","Wave 1 Point 7",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.8","Wave 1 Point 8",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.9","Wave 1 Point 9",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.10","Wave 1 Point 10",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.11","Wave 1 Point 11",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.12","Wave 1 Point 12",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.13","Wave 1 Point 13",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.14","Wave 1 Point 14",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.15","Wave 1 Point 15",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.16","Wave 1 Point 16",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.17","Wave 1 Point 17",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.18","Wave 1 Point 18",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.19","Wave 1 Point 19",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.20","Wave 1 Point 20",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.21","Wave 1 Point 21",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.22","Wave 1 Point 22",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.23","Wave 1 Point 23",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.24","Wave 1 Point 24",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.25","Wave 1 Point 25",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.26","Wave 1 Point 26",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.27","Wave 1 Point 27",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.28","Wave 1 Point 28",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.29","Wave 1 Point 29",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.30","Wave 1 Point 30",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.31","Wave 1 Point 31",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.32","Wave 1 Point 32",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.33","Wave 1 Point 33",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.34","Wave 1 Point 34",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.35","Wave 1 Point 35",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.36","Wave 1 Point 36",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.37","Wave 1 Point 37",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.38","Wave 1 Point 38",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.39","Wave 1 Point 39",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.40","Wave 1 Point 40",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.41","Wave 1 Point 41",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.42","Wave 1 Point 42",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.43","Wave 1 Point 43",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.44","Wave 1 Point 44",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.45","Wave 1 Point 45",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.46","Wave 1 Point 46",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.47","Wave 1 Point 47",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.48","Wave 1 Point 48",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.49","Wave 1 Point 49",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.50","Wave 1 Point 50",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.51","Wave 1 Point 51",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.52","Wave 1 Point 52",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.53","Wave 1 Point 53",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.54","Wave 1 Point 54",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.55","Wave 1 Point 55",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.56","Wave 1 Point 56",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.57","Wave 1 Point 57",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.58","Wave 1 Point 58",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.59","Wave 1 Point 59",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.60","Wave 1 Point 60",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.61","Wave 1 Point 61",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.62","Wave 1 Point 62",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.63","Wave 1 Point 63",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.64","Wave 1 Point 64",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.65","Wave 1 Point 65",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.66","Wave 1 Point 66",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.67","Wave 1 Point 67",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.68","Wave 1 Point 68",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.69","Wave 1 Point 69",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.70","Wave 1 Point 70",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.71","Wave 1 Point 71",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.72","Wave 1 Point 72",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.73","Wave 1 Point 73",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.74","Wave 1 Point 74",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.75","Wave 1 Point 75",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.76","Wave 1 Point 76",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.77","Wave 1 Point 77",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.78","Wave 1 Point 78",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.79","Wave 1 Point 79",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.80","Wave 1 Point 80",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.81","Wave 1 Point 81",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.82","Wave 1 Point 82",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.83","Wave 1 Point 83",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.84","Wave 1 Point 84",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.85","Wave 1 Point 85",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.86","Wave 1 Point 86",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.87","Wave 1 Point 87",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.88","Wave 1 Point 88",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.89","Wave 1 Point 89",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.90","Wave 1 Point 90",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.91","Wave 1 Point 91",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.92","Wave 1 Point 92",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.93","Wave 1 Point 93",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.94","Wave 1 Point 94",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.0.95","Wave 1 Point 95",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.0","Wave 2 Point 0",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.1","Wave 2 Point 1",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.2","Wave 2 Point 2",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.3","Wave 2 Point 3",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.4","Wave 2 Point 4",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.5","Wave 2 Point 5",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.6","Wave 2 Point 6",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.7","Wave 2 Point 7",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.8","Wave 2 Point 8",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.9","Wave 2 Point 9",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.10","Wave 2 Point 10",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.11","Wave 2 Point 11",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.12","Wave 2 Point 12",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.13","Wave 2 Point 13",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.14","Wave 2 Point 14",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.15","Wave 2 Point 15",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.16","Wave 2 Point 16",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.17","Wave 2 Point 17",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.18","Wave 2 Point 18",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.19","Wave 2 Point 19",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.20","Wave 2 Point 20",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.21","Wave 2 Point 21",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.22","Wave 2 Point 22",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.23","Wave 2 Point 23",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.24","Wave 2 Point 24",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.25","Wave 2 Point 25",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.26","Wave 2 Point 26",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.27","Wave 2 Point 27",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.28","Wave 2 Point 28",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.29","Wave 2 Point 29",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.30","Wave 2 Point 30",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.31","Wave 2 Point 31",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.32","Wave 2 Point 32",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.33","Wave 2 Point 33",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.34","Wave 2 Point 34",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.35","Wave 2 Point 35",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.36","Wave 2 Point 36",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.37","Wave 2 Point 37",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.38","Wave 2 Point 38",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.39","Wave 2 Point 39",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.40","Wave 2 Point 40",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.41","Wave 2 Point 41",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.42","Wave 2 Point 42",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.43","Wave 2 Point 43",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.44","Wave 2 Point 44",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.45","Wave 2 Point 45",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.46","Wave 2 Point 46",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.47","Wave 2 Point 47",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.48","Wave 2 Point 48",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.49","Wave 2 Point 49",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.50","Wave 2 Point 50",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.51","Wave 2 Point 51",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.52","Wave 2 Point 52",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.53","Wave 2 Point 53",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.54","Wave 2 Point 54",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.55","Wave 2 Point 55",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.56","Wave 2 Point 56",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.57","Wave 2 Point 57",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.58","Wave 2 Point 58",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.59","Wave 2 Point 59",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.60","Wave 2 Point 60",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.61","Wave 2 Point 61",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.62","Wave 2 Point 62",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.63","Wave 2 Point 63",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.64","Wave 2 Point 64",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.65","Wave 2 Point 65",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.66","Wave 2 Point 66",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.67","Wave 2 Point 67",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.68","Wave 2 Point 68",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.69","Wave 2 Point 69",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.70","Wave 2 Point 70",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.71","Wave 2 Point 71",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.72","Wave 2 Point 72",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.73","Wave 2 Point 73",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.74","Wave 2 Point 74",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.75","Wave 2 Point 75",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.76","Wave 2 Point 76",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.77","Wave 2 Point 77",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.78","Wave 2 Point 78",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.79","Wave 2 Point 79",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.80","Wave 2 Point 80",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.81","Wave 2 Point 81",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.82","Wave 2 Point 82",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.83","Wave 2 Point 83",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.84","Wave 2 Point 84",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.85","Wave 2 Point 85",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.86","Wave 2 Point 86",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.87","Wave 2 Point 87",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.88","Wave 2 Point 88",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.89","Wave 2 Point 89",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.90","Wave 2 Point 90",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.91","Wave 2 Point 91",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.92","Wave 2 Point 92",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.93","Wave 2 Point 93",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.94","Wave 2 Point 94",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.1.95","Wave 2 Point 95",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.0","Wave 3 Point 0",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.1","Wave 3 Point 1",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.2","Wave 3 Point 2",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.3","Wave 3 Point 3",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.4","Wave 3 Point 4",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.5","Wave 3 Point 5",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.6","Wave 3 Point 6",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.7","Wave 3 Point 7",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.8","Wave 3 Point 8",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.9","Wave 3 Point 9",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.10","Wave 3 Point 10",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.11","Wave 3 Point 11",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.12","Wave 3 Point 12",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.13","Wave 3 Point 13",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.14","Wave 3 Point 14",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.15","Wave 3 Point 15",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.16","Wave 3 Point 16",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.17","Wave 3 Point 17",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.18","Wave 3 Point 18",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.19","Wave 3 Point 19",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.20","Wave 3 Point 20",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.21","Wave 3 Point 21",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.22","Wave 3 Point 22",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.23","Wave 3 Point 23",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.24","Wave 3 Point 24",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.25","Wave 3 Point 25",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.26","Wave 3 Point 26",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.27","Wave 3 Point 27",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.28","Wave 3 Point 28",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.29","Wave 3 Point 29",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.30","Wave 3 Point 30",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.31","Wave 3 Point 31",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.32","Wave 3 Point 32",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.33","Wave 3 Point 33",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.34","Wave 3 Point 34",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.35","Wave 3 Point 35",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.36","Wave 3 Point 36",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.37","Wave 3 Point 37",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.38","Wave 3 Point 38",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.39","Wave 3 Point 39",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.40","Wave 3 Point 40",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.41","Wave 3 Point 41",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.42","Wave 3 Point 42",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.43","Wave 3 Point 43",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.44","Wave 3 Point 44",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.45","Wave 3 Point 45",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.46","Wave 3 Point 46",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.47","Wave 3 Point 47",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.48","Wave 3 Point 48",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.49","Wave 3 Point 49",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.50","Wave 3 Point 50",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.51","Wave 3 Point 51",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.52","Wave 3 Point 52",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.53","Wave 3 Point 53",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.54","Wave 3 Point 54",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.55","Wave 3 Point 55",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.56","Wave 3 Point 56",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.57","Wave 3 Point 57",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.58","Wave 3 Point 58",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.59","Wave 3 Point 59",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.60","Wave 3 Point 60",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.61","Wave 3 Point 61",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.62","Wave 3 Point 62",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.63","Wave 3 Point 63",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.64","Wave 3 Point 64",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.65","Wave 3 Point 65",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.66","Wave 3 Point 66",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.67","Wave 3 Point 67",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.68","Wave 3 Point 68",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.69","Wave 3 Point 69",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.70","Wave 3 Point 70",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.71","Wave 3 Point 71",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.72","Wave 3 Point 72",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.73","Wave 3 Point 73",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.74","Wave 3 Point 74",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.75","Wave 3 Point 75",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.76","Wave 3 Point 76",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.77","Wave 3 Point 77",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.78","Wave 3 Point 78",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.79","Wave 3 Point 79",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.80","Wave 3 Point 80",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.81","Wave 3 Point 81",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.82","Wave 3 Point 82",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.83","Wave 3 Point 83",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.84","Wave 3 Point 84",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.85","Wave 3 Point 85",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.86","Wave 3 Point 86",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.87","Wave 3 Point 87",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.88","Wave 3 Point 88",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.89","Wave 3 Point 89",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.90","Wave 3 Point 90",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.91","Wave 3 Point 91",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.92","Wave 3 Point 92",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.93","Wave 3 Point 93",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.94","Wave 3 Point 94",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.wave.2.95","Wave 3 Point 95",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.0","Filter 1 Point 0",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.1","Filter 1 Point 1",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.2","Filter 1 Point 2",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.3","Filter 1 Point 3",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.4","Filter 1 Point 4",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.5","Filter 1 Point 5",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.6","Filter 1 Point 6",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.7","Filter 1 Point 7",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.8","Filter 1 Point 8",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.9","Filter 1 Point 9",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.10","Filter 1 Point 10",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.11","Filter 1 Point 11",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.12","Filter 1 Point 12",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.13","Filter 1 Point 13",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.14","Filter 1 Point 14",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.15","Filter 1 Point 15",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.16","Filter 1 Point 16",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.17","Filter 1 Point 17",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.18","Filter 1 Point 18",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.19","Filter 1 Point 19",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.20","Filter 1 Point 20",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.21","Filter 1 Point 21",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.22","Filter 1 Point 22",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.23","Filter 1 Point 23",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.24","Filter 1 Point 24",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.25","Filter 1 Point 25",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.26","Filter 1 Point 26",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.27","Filter 1 Point 27",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.28","Filter 1 Point 28",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.29","Filter 1 Point 29",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.30","Filter 1 Point 30",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.31","Filter 1 Point 31",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.32","Filter 1 Point 32",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.33","Filter 1 Point 33",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.34","Filter 1 Point 34",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.35","Filter 1 Point 35",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.36","Filter 1 Point 36",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.37","Filter 1 Point 37",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.38","Filter 1 Point 38",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.39","Filter 1 Point 39",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.40","Filter 1 Point 40",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.41","Filter 1 Point 41",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.42","Filter 1 Point 42",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.43","Filter 1 Point 43",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.44","Filter 1 Point 44",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.45","Filter 1 Point 45",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.46","Filter 1 Point 46",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.47","Filter 1 Point 47",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.48","Filter 1 Point 48",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.49","Filter 1 Point 49",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.50","Filter 1 Point 50",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.51","Filter 1 Point 51",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.52","Filter 1 Point 52",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.53","Filter 1 Point 53",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.54","Filter 1 Point 54",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.55","Filter 1 Point 55",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.56","Filter 1 Point 56",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.57","Filter 1 Point 57",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.58","Filter 1 Point 58",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.59","Filter 1 Point 59",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.60","Filter 1 Point 60",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.61","Filter 1 Point 61",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.62","Filter 1 Point 62",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.63","Filter 1 Point 63",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.64","Filter 1 Point 64",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.65","Filter 1 Point 65",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.66","Filter 1 Point 66",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.67","Filter 1 Point 67",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.68","Filter 1 Point 68",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.69","Filter 1 Point 69",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.70","Filter 1 Point 70",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.71","Filter 1 Point 71",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.72","Filter 1 Point 72",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.73","Filter 1 Point 73",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.74","Filter 1 Point 74",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.75","Filter 1 Point 75",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.76","Filter 1 Point 76",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.77","Filter 1 Point 77",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.78","Filter 1 Point 78",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.79","Filter 1 Point 79",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.80","Filter 1 Point 80",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.81","Filter 1 Point 81",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.82","Filter 1 Point 82",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.83","Filter 1 Point 83",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.84","Filter 1 Point 84",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.85","Filter 1 Point 85",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.86","Filter 1 Point 86",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.87","Filter 1 Point 87",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.88","Filter 1 Point 88",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.89","Filter 1 Point 89",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.90","Filter 1 Point 90",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.91","Filter 1 Point 91",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.92","Filter 1 Point 92",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.93","Filter 1 Point 93",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.94","Filter 1 Point 94",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.0.95","Filter 1 Point 95",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.0","Filter 2 Point 0",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.1","Filter 2 Point 1",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.2","Filter 2 Point 2",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.3","Filter 2 Point 3",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.4","Filter 2 Point 4",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.5","Filter 2 Point 5",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.6","Filter 2 Point 6",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.7","Filter 2 Point 7",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.8","Filter 2 Point 8",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.9","Filter 2 Point 9",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.10","Filter 2 Point 10",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.11","Filter 2 Point 11",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.12","Filter 2 Point 12",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.13","Filter 2 Point 13",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.14","Filter 2 Point 14",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.15","Filter 2 Point 15",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.16","Filter 2 Point 16",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.17","Filter 2 Point 17",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.18","Filter 2 Point 18",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.19","Filter 2 Point 19",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.20","Filter 2 Point 20",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.21","Filter 2 Point 21",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.22","Filter 2 Point 22",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.23","Filter 2 Point 23",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.24","Filter 2 Point 24",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.25","Filter 2 Point 25",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.26","Filter 2 Point 26",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.27","Filter 2 Point 27",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.28","Filter 2 Point 28",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.29","Filter 2 Point 29",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.30","Filter 2 Point 30",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.31","Filter 2 Point 31",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.32","Filter 2 Point 32",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.33","Filter 2 Point 33",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.34","Filter 2 Point 34",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.35","Filter 2 Point 35",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.36","Filter 2 Point 36",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.37","Filter 2 Point 37",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.38","Filter 2 Point 38",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.39","Filter 2 Point 39",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.40","Filter 2 Point 40",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.41","Filter 2 Point 41",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.42","Filter 2 Point 42",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.43","Filter 2 Point 43",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.44","Filter 2 Point 44",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.45","Filter 2 Point 45",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.46","Filter 2 Point 46",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.47","Filter 2 Point 47",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.48","Filter 2 Point 48",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.49","Filter 2 Point 49",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.50","Filter 2 Point 50",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.51","Filter 2 Point 51",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.52","Filter 2 Point 52",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.53","Filter 2 Point 53",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.54","Filter 2 Point 54",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.55","Filter 2 Point 55",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.56","Filter 2 Point 56",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.57","Filter 2 Point 57",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.58","Filter 2 Point 58",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.59","Filter 2 Point 59",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.60","Filter 2 Point 60",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.61","Filter 2 Point 61",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.62","Filter 2 Point 62",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.63","Filter 2 Point 63",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.64","Filter 2 Point 64",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.65","Filter 2 Point 65",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.66","Filter 2 Point 66",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.67","Filter 2 Point 67",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.68","Filter 2 Point 68",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.69","Filter 2 Point 69",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.70","Filter 2 Point 70",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.71","Filter 2 Point 71",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.72","Filter 2 Point 72",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.73","Filter 2 Point 73",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.74","Filter 2 Point 74",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.75","Filter 2 Point 75",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.76","Filter 2 Point 76",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.77","Filter 2 Point 77",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.78","Filter 2 Point 78",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.79","Filter 2 Point 79",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.80","Filter 2 Point 80",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.81","Filter 2 Point 81",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.82","Filter 2 Point 82",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.83","Filter 2 Point 83",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.84","Filter 2 Point 84",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.85","Filter 2 Point 85",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.86","Filter 2 Point 86",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.87","Filter 2 Point 87",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.88","Filter 2 Point 88",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.89","Filter 2 Point 89",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.90","Filter 2 Point 90",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.91","Filter 2 Point 91",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.92","Filter 2 Point 92",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.93","Filter 2 Point 93",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.94","Filter 2 Point 94",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.filter.1.95","Filter 2 Point 95",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.0","LFO 1 Point 0",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.1","LFO 1 Point 1",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.2","LFO 1 Point 2",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.3","LFO 1 Point 3",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.4","LFO 1 Point 4",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.5","LFO 1 Point 5",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.6","LFO 1 Point 6",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.7","LFO 1 Point 7",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.8","LFO 1 Point 8",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.9","LFO 1 Point 9",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.10","LFO 1 Point 10",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.11","LFO 1 Point 11",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.12","LFO 1 Point 12",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.13","LFO 1 Point 13",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.14","LFO 1 Point 14",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.15","LFO 1 Point 15",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.16","LFO 1 Point 16",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.17","LFO 1 Point 17",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.18","LFO 1 Point 18",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.19","LFO 1 Point 19",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.20","LFO 1 Point 20",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.21","LFO 1 Point 21",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.22","LFO 1 Point 22",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.23","LFO 1 Point 23",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.24","LFO 1 Point 24",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.25","LFO 1 Point 25",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.26","LFO 1 Point 26",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.27","LFO 1 Point 27",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.28","LFO 1 Point 28",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.29","LFO 1 Point 29",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.30","LFO 1 Point 30",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.31","LFO 1 Point 31",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.32","LFO 1 Point 32",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.33","LFO 1 Point 33",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.34","LFO 1 Point 34",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.35","LFO 1 Point 35",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.36","LFO 1 Point 36",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.37","LFO 1 Point 37",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.38","LFO 1 Point 38",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.39","LFO 1 Point 39",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.40","LFO 1 Point 40",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.41","LFO 1 Point 41",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.42","LFO 1 Point 42",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.43","LFO 1 Point 43",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.44","LFO 1 Point 44",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.45","LFO 1 Point 45",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.46","LFO 1 Point 46",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.47","LFO 1 Point 47",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.48","LFO 1 Point 48",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.49","LFO 1 Point 49",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.50","LFO 1 Point 50",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.51","LFO 1 Point 51",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.52","LFO 1 Point 52",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.53","LFO 1 Point 53",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.54","LFO 1 Point 54",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.55","LFO 1 Point 55",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.56","LFO 1 Point 56",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.57","LFO 1 Point 57",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.58","LFO 1 Point 58",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.59","LFO 1 Point 59",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.60","LFO 1 Point 60",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.61","LFO 1 Point 61",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.62","LFO 1 Point 62",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.63","LFO 1 Point 63",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.64","LFO 1 Point 64",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.65","LFO 1 Point 65",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.66","LFO 1 Point 66",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.67","LFO 1 Point 67",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.68","LFO 1 Point 68",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.69","LFO 1 Point 69",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.70","LFO 1 Point 70",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.71","LFO 1 Point 71",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.72","LFO 1 Point 72",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.73","LFO 1 Point 73",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.74","LFO 1 Point 74",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.75","LFO 1 Point 75",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.76","LFO 1 Point 76",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.77","LFO 1 Point 77",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.78","LFO 1 Point 78",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.79","LFO 1 Point 79",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.80","LFO 1 Point 80",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.81","LFO 1 Point 81",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.82","LFO 1 Point 82",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.83","LFO 1 Point 83",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.84","LFO 1 Point 84",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.85","LFO 1 Point 85",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.86","LFO 1 Point 86",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.87","LFO 1 Point 87",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.88","LFO 1 Point 88",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.89","LFO 1 Point 89",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.90","LFO 1 Point 90",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.91","LFO 1 Point 91",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.92","LFO 1 Point 92",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.93","LFO 1 Point 93",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.94","LFO 1 Point 94",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.0.95","LFO 1 Point 95",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.0","LFO 2 Point 0",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.1","LFO 2 Point 1",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.2","LFO 2 Point 2",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.3","LFO 2 Point 3",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.4","LFO 2 Point 4",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.5","LFO 2 Point 5",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.6","LFO 2 Point 6",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.7","LFO 2 Point 7",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.8","LFO 2 Point 8",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.9","LFO 2 Point 9",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.10","LFO 2 Point 10",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.11","LFO 2 Point 11",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.12","LFO 2 Point 12",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.13","LFO 2 Point 13",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.14","LFO 2 Point 14",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.15","LFO 2 Point 15",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.16","LFO 2 Point 16",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.17","LFO 2 Point 17",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.18","LFO 2 Point 18",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.19","LFO 2 Point 19",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.20","LFO 2 Point 20",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.21","LFO 2 Point 21",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.22","LFO 2 Point 22",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.23","LFO 2 Point 23",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.24","LFO 2 Point 24",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.25","LFO 2 Point 25",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.26","LFO 2 Point 26",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.27","LFO 2 Point 27",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.28","LFO 2 Point 28",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.29","LFO 2 Point 29",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.30","LFO 2 Point 30",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.31","LFO 2 Point 31",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.32","LFO 2 Point 32",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.33","LFO 2 Point 33",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.34","LFO 2 Point 34",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.35","LFO 2 Point 35",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.36","LFO 2 Point 36",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.37","LFO 2 Point 37",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.38","LFO 2 Point 38",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.39","LFO 2 Point 39",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.40","LFO 2 Point 40",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.41","LFO 2 Point 41",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.42","LFO 2 Point 42",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.43","LFO 2 Point 43",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.44","LFO 2 Point 44",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.45","LFO 2 Point 45",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.46","LFO 2 Point 46",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.47","LFO 2 Point 47",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.48","LFO 2 Point 48",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.49","LFO 2 Point 49",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.50","LFO 2 Point 50",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.51","LFO 2 Point 51",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.52","LFO 2 Point 52",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.53","LFO 2 Point 53",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.54","LFO 2 Point 54",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.55","LFO 2 Point 55",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.56","LFO 2 Point 56",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.57","LFO 2 Point 57",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.58","LFO 2 Point 58",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.59","LFO 2 Point 59",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.60","LFO 2 Point 60",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.61","LFO 2 Point 61",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.62","LFO 2 Point 62",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.63","LFO 2 Point 63",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.64","LFO 2 Point 64",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.65","LFO 2 Point 65",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.66","LFO 2 Point 66",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.67","LFO 2 Point 67",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.68","LFO 2 Point 68",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.69","LFO 2 Point 69",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.70","LFO 2 Point 70",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.71","LFO 2 Point 71",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.72","LFO 2 Point 72",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.73","LFO 2 Point 73",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.74","LFO 2 Point 74",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.75","LFO 2 Point 75",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.76","LFO 2 Point 76",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.77","LFO 2 Point 77",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.78","LFO 2 Point 78",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.79","LFO 2 Point 79",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.80","LFO 2 Point 80",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.81","LFO 2 Point 81",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.82","LFO 2 Point 82",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.83","LFO 2 Point 83",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.84","LFO 2 Point 84",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.85","LFO 2 Point 85",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.86","LFO 2 Point 86",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.87","LFO 2 Point 87",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.88","LFO 2 Point 88",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.89","LFO 2 Point 89",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.90","LFO 2 Point 90",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.91","LFO 2 Point 91",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.92","LFO 2 Point 92",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.93","LFO 2 Point 93",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.94","LFO 2 Point 94",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("visual.lfo.1.95","LFO 2 Point 95",0,1,0.5,"",2,1);p.automatable=false;plugin.addParam(p);}
+    plugin.addParam(mpc::choiceParam("browser.category","Preset Category",{"All","User Files","Uncategorized","Lead","Bass","Pad","Decay","Pluck","Acid","Classic","Arpeggiator","Effects","Drums","Percussion","Input","Vocoder","Favourite 1","Favourite 2","Favourite 3","Organ","Piano","String","FM","Digital","Atomizer"},0));
+    {auto p=mpc::intParam("browser.page","Preset Page",0,1170,0,"");p.automatable=false;plugin.addParam(p);}
+    plugin.addParam(mpc::boolParam("browser.previous","Previous Presets",false));
+    plugin.addParam(mpc::boolParam("browser.next","Next Presets",false));
+    plugin.addParam(mpc::boolParam("browser.load.0","Load Preset Row 1",false));
+    plugin.addParam(mpc::boolParam("browser.load.1","Load Preset Row 2",false));
+    plugin.addParam(mpc::boolParam("browser.load.2","Load Preset Row 3",false));
+    plugin.addParam(mpc::boolParam("browser.load.3","Load Preset Row 4",false));
+    plugin.addParam(mpc::boolParam("browser.load.4","Load Preset Row 5",false));
+    plugin.addParam(mpc::boolParam("browser.load.5","Load Preset Row 6",false));
+    plugin.addParam(mpc::boolParam("browser.load.6","Load Preset Row 7",false));
+    {auto p=mpc::floatParam("browser.current","Current",0,8192,0,"",0,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("browser.count","Count",0,8192,0,"",0,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("browser.status","Status",0,8192,0,"",0,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("browser.row.0","Row.0",0,8192,0,"",0,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("browser.row.1","Row.1",0,8192,0,"",0,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("browser.row.2","Row.2",0,8192,0,"",0,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("browser.row.3","Row.3",0,8192,0,"",0,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("browser.row.4","Row.4",0,8192,0,"",0,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("browser.row.5","Row.5",0,8192,0,"",0,1);p.automatable=false;plugin.addParam(p);}
+    {auto p=mpc::floatParam("browser.row.6","Row.6",0,8192,0,"",0,1);p.automatable=false;plugin.addParam(p);}
+    plugin.addParam(mpc::boolParam("ti2ClassicFilters","Ti2Classic Filters",true));
+    plugin.addParam(mpc::boolParam("ti2Serial6","Ti2Serial6",false));
+    plugin.addParam(mpc::intParam("analogDriveRaw","Analog Drive Raw",0,127,64,""));
 }
 template<class Read> inline void applyNative(virion::Patch& patch,Read read) {
     patch.gain=static_cast<std::decay_t<decltype(patch.gain)>>(read(0)*0.01);
@@ -610,6 +1311,9 @@ template<class Read> inline void applyNative(virion::Patch& patch,Read read) {
     patch.modulation[31].source=static_cast<std::decay_t<decltype(patch.modulation[31].source)>>(read(303)*1);
     patch.modulation[31].destination=static_cast<std::decay_t<decltype(patch.modulation[31].destination)>>(read(304)*1);
     patch.modulation[31].amount=static_cast<std::decay_t<decltype(patch.modulation[31].amount)>>(read(305)*1);
+    patch.ti2ClassicFilters=static_cast<std::decay_t<decltype(patch.ti2ClassicFilters)>>(read(1000)*1);
+    patch.ti2Serial6=static_cast<std::decay_t<decltype(patch.ti2Serial6)>>(read(1001)*1);
+    patch.analogDriveRaw=static_cast<std::decay_t<decltype(patch.analogDriveRaw)>>(read(1002)*1);
 }
 inline std::vector<float> valuesForPatch(const virion::Patch& patch) {
     std::vector<float> values(kParamCount);
@@ -920,5 +1624,712 @@ inline std::vector<float> valuesForPatch(const virion::Patch& patch) {
     values[304]=float(double(patch.modulation[31].destination)/1);
     values[305]=float(double(patch.modulation[31].amount)/1);
     values[306]=0;
+    values[307]=0.5;
+    values[308]=0.5;
+    values[309]=0.5;
+    values[310]=0.5;
+    values[311]=0.5;
+    values[312]=0.5;
+    values[313]=0.5;
+    values[314]=0.5;
+    values[315]=0.5;
+    values[316]=0.5;
+    values[317]=0.5;
+    values[318]=0.5;
+    values[319]=0.5;
+    values[320]=0.5;
+    values[321]=0.5;
+    values[322]=0.5;
+    values[323]=0.5;
+    values[324]=0.5;
+    values[325]=0.5;
+    values[326]=0.5;
+    values[327]=0.5;
+    values[328]=0.5;
+    values[329]=0.5;
+    values[330]=0.5;
+    values[331]=0.5;
+    values[332]=0.5;
+    values[333]=0.5;
+    values[334]=0.5;
+    values[335]=0.5;
+    values[336]=0.5;
+    values[337]=0.5;
+    values[338]=0.5;
+    values[339]=0.5;
+    values[340]=0.5;
+    values[341]=0.5;
+    values[342]=0.5;
+    values[343]=0.5;
+    values[344]=0.5;
+    values[345]=0.5;
+    values[346]=0.5;
+    values[347]=0.5;
+    values[348]=0.5;
+    values[349]=0.5;
+    values[350]=0.5;
+    values[351]=0.5;
+    values[352]=0.5;
+    values[353]=0.5;
+    values[354]=0.5;
+    values[355]=0.5;
+    values[356]=0.5;
+    values[357]=0.5;
+    values[358]=0.5;
+    values[359]=0.5;
+    values[360]=0.5;
+    values[361]=0.5;
+    values[362]=0.5;
+    values[363]=0.5;
+    values[364]=0.5;
+    values[365]=0.5;
+    values[366]=0.5;
+    values[367]=0.5;
+    values[368]=0.5;
+    values[369]=0.5;
+    values[370]=0.5;
+    values[371]=0.5;
+    values[372]=0.5;
+    values[373]=0.5;
+    values[374]=0.5;
+    values[375]=0.5;
+    values[376]=0.5;
+    values[377]=0.5;
+    values[378]=0.5;
+    values[379]=0.5;
+    values[380]=0.5;
+    values[381]=0.5;
+    values[382]=0.5;
+    values[383]=0.5;
+    values[384]=0.5;
+    values[385]=0.5;
+    values[386]=0.5;
+    values[387]=0.5;
+    values[388]=0.5;
+    values[389]=0.5;
+    values[390]=0.5;
+    values[391]=0.5;
+    values[392]=0.5;
+    values[393]=0.5;
+    values[394]=0.5;
+    values[395]=0.5;
+    values[396]=0.5;
+    values[397]=0.5;
+    values[398]=0.5;
+    values[399]=0.5;
+    values[400]=0.5;
+    values[401]=0.5;
+    values[402]=0.5;
+    values[403]=0.5;
+    values[404]=0.5;
+    values[405]=0.5;
+    values[406]=0.5;
+    values[407]=0.5;
+    values[408]=0.5;
+    values[409]=0.5;
+    values[410]=0.5;
+    values[411]=0.5;
+    values[412]=0.5;
+    values[413]=0.5;
+    values[414]=0.5;
+    values[415]=0.5;
+    values[416]=0.5;
+    values[417]=0.5;
+    values[418]=0.5;
+    values[419]=0.5;
+    values[420]=0.5;
+    values[421]=0.5;
+    values[422]=0.5;
+    values[423]=0.5;
+    values[424]=0.5;
+    values[425]=0.5;
+    values[426]=0.5;
+    values[427]=0.5;
+    values[428]=0.5;
+    values[429]=0.5;
+    values[430]=0.5;
+    values[431]=0.5;
+    values[432]=0.5;
+    values[433]=0.5;
+    values[434]=0.5;
+    values[435]=0.5;
+    values[436]=0.5;
+    values[437]=0.5;
+    values[438]=0.5;
+    values[439]=0.5;
+    values[440]=0.5;
+    values[441]=0.5;
+    values[442]=0.5;
+    values[443]=0.5;
+    values[444]=0.5;
+    values[445]=0.5;
+    values[446]=0.5;
+    values[447]=0.5;
+    values[448]=0.5;
+    values[449]=0.5;
+    values[450]=0.5;
+    values[451]=0.5;
+    values[452]=0.5;
+    values[453]=0.5;
+    values[454]=0.5;
+    values[455]=0.5;
+    values[456]=0.5;
+    values[457]=0.5;
+    values[458]=0.5;
+    values[459]=0.5;
+    values[460]=0.5;
+    values[461]=0.5;
+    values[462]=0.5;
+    values[463]=0.5;
+    values[464]=0.5;
+    values[465]=0.5;
+    values[466]=0.5;
+    values[467]=0.5;
+    values[468]=0.5;
+    values[469]=0.5;
+    values[470]=0.5;
+    values[471]=0.5;
+    values[472]=0.5;
+    values[473]=0.5;
+    values[474]=0.5;
+    values[475]=0.5;
+    values[476]=0.5;
+    values[477]=0.5;
+    values[478]=0.5;
+    values[479]=0.5;
+    values[480]=0.5;
+    values[481]=0.5;
+    values[482]=0.5;
+    values[483]=0.5;
+    values[484]=0.5;
+    values[485]=0.5;
+    values[486]=0.5;
+    values[487]=0.5;
+    values[488]=0.5;
+    values[489]=0.5;
+    values[490]=0.5;
+    values[491]=0.5;
+    values[492]=0.5;
+    values[493]=0.5;
+    values[494]=0.5;
+    values[495]=0.5;
+    values[496]=0.5;
+    values[497]=0.5;
+    values[498]=0.5;
+    values[499]=0.5;
+    values[500]=0.5;
+    values[501]=0.5;
+    values[502]=0.5;
+    values[503]=0.5;
+    values[504]=0.5;
+    values[505]=0.5;
+    values[506]=0.5;
+    values[507]=0.5;
+    values[508]=0.5;
+    values[509]=0.5;
+    values[510]=0.5;
+    values[511]=0.5;
+    values[512]=0.5;
+    values[513]=0.5;
+    values[514]=0.5;
+    values[515]=0.5;
+    values[516]=0.5;
+    values[517]=0.5;
+    values[518]=0.5;
+    values[519]=0.5;
+    values[520]=0.5;
+    values[521]=0.5;
+    values[522]=0.5;
+    values[523]=0.5;
+    values[524]=0.5;
+    values[525]=0.5;
+    values[526]=0.5;
+    values[527]=0.5;
+    values[528]=0.5;
+    values[529]=0.5;
+    values[530]=0.5;
+    values[531]=0.5;
+    values[532]=0.5;
+    values[533]=0.5;
+    values[534]=0.5;
+    values[535]=0.5;
+    values[536]=0.5;
+    values[537]=0.5;
+    values[538]=0.5;
+    values[539]=0.5;
+    values[540]=0.5;
+    values[541]=0.5;
+    values[542]=0.5;
+    values[543]=0.5;
+    values[544]=0.5;
+    values[545]=0.5;
+    values[546]=0.5;
+    values[547]=0.5;
+    values[548]=0.5;
+    values[549]=0.5;
+    values[550]=0.5;
+    values[551]=0.5;
+    values[552]=0.5;
+    values[553]=0.5;
+    values[554]=0.5;
+    values[555]=0.5;
+    values[556]=0.5;
+    values[557]=0.5;
+    values[558]=0.5;
+    values[559]=0.5;
+    values[560]=0.5;
+    values[561]=0.5;
+    values[562]=0.5;
+    values[563]=0.5;
+    values[564]=0.5;
+    values[565]=0.5;
+    values[566]=0.5;
+    values[567]=0.5;
+    values[568]=0.5;
+    values[569]=0.5;
+    values[570]=0.5;
+    values[571]=0.5;
+    values[572]=0.5;
+    values[573]=0.5;
+    values[574]=0.5;
+    values[575]=0.5;
+    values[576]=0.5;
+    values[577]=0.5;
+    values[578]=0.5;
+    values[579]=0.5;
+    values[580]=0.5;
+    values[581]=0.5;
+    values[582]=0.5;
+    values[583]=0.5;
+    values[584]=0.5;
+    values[585]=0.5;
+    values[586]=0.5;
+    values[587]=0.5;
+    values[588]=0.5;
+    values[589]=0.5;
+    values[590]=0.5;
+    values[591]=0.5;
+    values[592]=0.5;
+    values[593]=0.5;
+    values[594]=0.5;
+    values[595]=0.5;
+    values[596]=0.5;
+    values[597]=0.5;
+    values[598]=0.5;
+    values[599]=0.5;
+    values[600]=0.5;
+    values[601]=0.5;
+    values[602]=0.5;
+    values[603]=0.5;
+    values[604]=0.5;
+    values[605]=0.5;
+    values[606]=0.5;
+    values[607]=0.5;
+    values[608]=0.5;
+    values[609]=0.5;
+    values[610]=0.5;
+    values[611]=0.5;
+    values[612]=0.5;
+    values[613]=0.5;
+    values[614]=0.5;
+    values[615]=0.5;
+    values[616]=0.5;
+    values[617]=0.5;
+    values[618]=0.5;
+    values[619]=0.5;
+    values[620]=0.5;
+    values[621]=0.5;
+    values[622]=0.5;
+    values[623]=0.5;
+    values[624]=0.5;
+    values[625]=0.5;
+    values[626]=0.5;
+    values[627]=0.5;
+    values[628]=0.5;
+    values[629]=0.5;
+    values[630]=0.5;
+    values[631]=0.5;
+    values[632]=0.5;
+    values[633]=0.5;
+    values[634]=0.5;
+    values[635]=0.5;
+    values[636]=0.5;
+    values[637]=0.5;
+    values[638]=0.5;
+    values[639]=0.5;
+    values[640]=0.5;
+    values[641]=0.5;
+    values[642]=0.5;
+    values[643]=0.5;
+    values[644]=0.5;
+    values[645]=0.5;
+    values[646]=0.5;
+    values[647]=0.5;
+    values[648]=0.5;
+    values[649]=0.5;
+    values[650]=0.5;
+    values[651]=0.5;
+    values[652]=0.5;
+    values[653]=0.5;
+    values[654]=0.5;
+    values[655]=0.5;
+    values[656]=0.5;
+    values[657]=0.5;
+    values[658]=0.5;
+    values[659]=0.5;
+    values[660]=0.5;
+    values[661]=0.5;
+    values[662]=0.5;
+    values[663]=0.5;
+    values[664]=0.5;
+    values[665]=0.5;
+    values[666]=0.5;
+    values[667]=0.5;
+    values[668]=0.5;
+    values[669]=0.5;
+    values[670]=0.5;
+    values[671]=0.5;
+    values[672]=0.5;
+    values[673]=0.5;
+    values[674]=0.5;
+    values[675]=0.5;
+    values[676]=0.5;
+    values[677]=0.5;
+    values[678]=0.5;
+    values[679]=0.5;
+    values[680]=0.5;
+    values[681]=0.5;
+    values[682]=0.5;
+    values[683]=0.5;
+    values[684]=0.5;
+    values[685]=0.5;
+    values[686]=0.5;
+    values[687]=0.5;
+    values[688]=0.5;
+    values[689]=0.5;
+    values[690]=0.5;
+    values[691]=0.5;
+    values[692]=0.5;
+    values[693]=0.5;
+    values[694]=0.5;
+    values[695]=0.5;
+    values[696]=0.5;
+    values[697]=0.5;
+    values[698]=0.5;
+    values[699]=0.5;
+    values[700]=0.5;
+    values[701]=0.5;
+    values[702]=0.5;
+    values[703]=0.5;
+    values[704]=0.5;
+    values[705]=0.5;
+    values[706]=0.5;
+    values[707]=0.5;
+    values[708]=0.5;
+    values[709]=0.5;
+    values[710]=0.5;
+    values[711]=0.5;
+    values[712]=0.5;
+    values[713]=0.5;
+    values[714]=0.5;
+    values[715]=0.5;
+    values[716]=0.5;
+    values[717]=0.5;
+    values[718]=0.5;
+    values[719]=0.5;
+    values[720]=0.5;
+    values[721]=0.5;
+    values[722]=0.5;
+    values[723]=0.5;
+    values[724]=0.5;
+    values[725]=0.5;
+    values[726]=0.5;
+    values[727]=0.5;
+    values[728]=0.5;
+    values[729]=0.5;
+    values[730]=0.5;
+    values[731]=0.5;
+    values[732]=0.5;
+    values[733]=0.5;
+    values[734]=0.5;
+    values[735]=0.5;
+    values[736]=0.5;
+    values[737]=0.5;
+    values[738]=0.5;
+    values[739]=0.5;
+    values[740]=0.5;
+    values[741]=0.5;
+    values[742]=0.5;
+    values[743]=0.5;
+    values[744]=0.5;
+    values[745]=0.5;
+    values[746]=0.5;
+    values[747]=0.5;
+    values[748]=0.5;
+    values[749]=0.5;
+    values[750]=0.5;
+    values[751]=0.5;
+    values[752]=0.5;
+    values[753]=0.5;
+    values[754]=0.5;
+    values[755]=0.5;
+    values[756]=0.5;
+    values[757]=0.5;
+    values[758]=0.5;
+    values[759]=0.5;
+    values[760]=0.5;
+    values[761]=0.5;
+    values[762]=0.5;
+    values[763]=0.5;
+    values[764]=0.5;
+    values[765]=0.5;
+    values[766]=0.5;
+    values[767]=0.5;
+    values[768]=0.5;
+    values[769]=0.5;
+    values[770]=0.5;
+    values[771]=0.5;
+    values[772]=0.5;
+    values[773]=0.5;
+    values[774]=0.5;
+    values[775]=0.5;
+    values[776]=0.5;
+    values[777]=0.5;
+    values[778]=0.5;
+    values[779]=0.5;
+    values[780]=0.5;
+    values[781]=0.5;
+    values[782]=0.5;
+    values[783]=0.5;
+    values[784]=0.5;
+    values[785]=0.5;
+    values[786]=0.5;
+    values[787]=0.5;
+    values[788]=0.5;
+    values[789]=0.5;
+    values[790]=0.5;
+    values[791]=0.5;
+    values[792]=0.5;
+    values[793]=0.5;
+    values[794]=0.5;
+    values[795]=0.5;
+    values[796]=0.5;
+    values[797]=0.5;
+    values[798]=0.5;
+    values[799]=0.5;
+    values[800]=0.5;
+    values[801]=0.5;
+    values[802]=0.5;
+    values[803]=0.5;
+    values[804]=0.5;
+    values[805]=0.5;
+    values[806]=0.5;
+    values[807]=0.5;
+    values[808]=0.5;
+    values[809]=0.5;
+    values[810]=0.5;
+    values[811]=0.5;
+    values[812]=0.5;
+    values[813]=0.5;
+    values[814]=0.5;
+    values[815]=0.5;
+    values[816]=0.5;
+    values[817]=0.5;
+    values[818]=0.5;
+    values[819]=0.5;
+    values[820]=0.5;
+    values[821]=0.5;
+    values[822]=0.5;
+    values[823]=0.5;
+    values[824]=0.5;
+    values[825]=0.5;
+    values[826]=0.5;
+    values[827]=0.5;
+    values[828]=0.5;
+    values[829]=0.5;
+    values[830]=0.5;
+    values[831]=0.5;
+    values[832]=0.5;
+    values[833]=0.5;
+    values[834]=0.5;
+    values[835]=0.5;
+    values[836]=0.5;
+    values[837]=0.5;
+    values[838]=0.5;
+    values[839]=0.5;
+    values[840]=0.5;
+    values[841]=0.5;
+    values[842]=0.5;
+    values[843]=0.5;
+    values[844]=0.5;
+    values[845]=0.5;
+    values[846]=0.5;
+    values[847]=0.5;
+    values[848]=0.5;
+    values[849]=0.5;
+    values[850]=0.5;
+    values[851]=0.5;
+    values[852]=0.5;
+    values[853]=0.5;
+    values[854]=0.5;
+    values[855]=0.5;
+    values[856]=0.5;
+    values[857]=0.5;
+    values[858]=0.5;
+    values[859]=0.5;
+    values[860]=0.5;
+    values[861]=0.5;
+    values[862]=0.5;
+    values[863]=0.5;
+    values[864]=0.5;
+    values[865]=0.5;
+    values[866]=0.5;
+    values[867]=0.5;
+    values[868]=0.5;
+    values[869]=0.5;
+    values[870]=0.5;
+    values[871]=0.5;
+    values[872]=0.5;
+    values[873]=0.5;
+    values[874]=0.5;
+    values[875]=0.5;
+    values[876]=0.5;
+    values[877]=0.5;
+    values[878]=0.5;
+    values[879]=0.5;
+    values[880]=0.5;
+    values[881]=0.5;
+    values[882]=0.5;
+    values[883]=0.5;
+    values[884]=0.5;
+    values[885]=0.5;
+    values[886]=0.5;
+    values[887]=0.5;
+    values[888]=0.5;
+    values[889]=0.5;
+    values[890]=0.5;
+    values[891]=0.5;
+    values[892]=0.5;
+    values[893]=0.5;
+    values[894]=0.5;
+    values[895]=0.5;
+    values[896]=0.5;
+    values[897]=0.5;
+    values[898]=0.5;
+    values[899]=0.5;
+    values[900]=0.5;
+    values[901]=0.5;
+    values[902]=0.5;
+    values[903]=0.5;
+    values[904]=0.5;
+    values[905]=0.5;
+    values[906]=0.5;
+    values[907]=0.5;
+    values[908]=0.5;
+    values[909]=0.5;
+    values[910]=0.5;
+    values[911]=0.5;
+    values[912]=0.5;
+    values[913]=0.5;
+    values[914]=0.5;
+    values[915]=0.5;
+    values[916]=0.5;
+    values[917]=0.5;
+    values[918]=0.5;
+    values[919]=0.5;
+    values[920]=0.5;
+    values[921]=0.5;
+    values[922]=0.5;
+    values[923]=0.5;
+    values[924]=0.5;
+    values[925]=0.5;
+    values[926]=0.5;
+    values[927]=0.5;
+    values[928]=0.5;
+    values[929]=0.5;
+    values[930]=0.5;
+    values[931]=0.5;
+    values[932]=0.5;
+    values[933]=0.5;
+    values[934]=0.5;
+    values[935]=0.5;
+    values[936]=0.5;
+    values[937]=0.5;
+    values[938]=0.5;
+    values[939]=0.5;
+    values[940]=0.5;
+    values[941]=0.5;
+    values[942]=0.5;
+    values[943]=0.5;
+    values[944]=0.5;
+    values[945]=0.5;
+    values[946]=0.5;
+    values[947]=0.5;
+    values[948]=0.5;
+    values[949]=0.5;
+    values[950]=0.5;
+    values[951]=0.5;
+    values[952]=0.5;
+    values[953]=0.5;
+    values[954]=0.5;
+    values[955]=0.5;
+    values[956]=0.5;
+    values[957]=0.5;
+    values[958]=0.5;
+    values[959]=0.5;
+    values[960]=0.5;
+    values[961]=0.5;
+    values[962]=0.5;
+    values[963]=0.5;
+    values[964]=0.5;
+    values[965]=0.5;
+    values[966]=0.5;
+    values[967]=0.5;
+    values[968]=0.5;
+    values[969]=0.5;
+    values[970]=0.5;
+    values[971]=0.5;
+    values[972]=0.5;
+    values[973]=0.5;
+    values[974]=0.5;
+    values[975]=0.5;
+    values[976]=0.5;
+    values[977]=0.5;
+    values[978]=0.5;
+    values[979]=0;
+    values[980]=0;
+    values[981]=0;
+    values[982]=0;
+    values[983]=0;
+    values[984]=0;
+    values[985]=0;
+    values[986]=0;
+    values[987]=0;
+    values[988]=0;
+    values[989]=0;
+    values[990]=0;
+    values[991]=0;
+    values[992]=0;
+    values[993]=0;
+    values[994]=0;
+    values[995]=0;
+    values[996]=0;
+    values[997]=0;
+    values[998]=0;
+    values[999]=0;
+    values[1000]=float(double(patch.ti2ClassicFilters)/1);
+    values[1001]=float(double(patch.ti2Serial6)/1);
+    values[1002]=float(double(patch.analogDriveRaw)/1);
     return values;
 }
+constexpr int kBrowserCategoryIndex=979;
+constexpr int kBrowserPageIndex=980;
+constexpr int kBrowserPreviousIndex=981;
+constexpr int kBrowserNextIndex=982;
+constexpr int kBrowserCurrentIndex=990;
+constexpr int kBrowserCountIndex=991;
+constexpr int kBrowserStatusIndex=992;
+inline constexpr std::array<int,7> kBrowserRows{993,994,995,996,997,998,999};
+inline constexpr std::array<int,7> kBrowserLoads{983,984,985,986,987,988,989};
+constexpr int kArpPatternIndex=42;
+inline constexpr std::array<int,96> kArpStepParameters{51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146};

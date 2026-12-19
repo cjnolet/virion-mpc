@@ -1,0 +1,7 @@
+# Local playback resources are kept out of source control.
+*.vwt
+*.vcw
+*.tables
+*.patterns
+# The two user-selected EDM banks are already distributed by this repository.
+!Presets/*.mid

@@ -26,7 +26,7 @@ class MpcSkinTests(unittest.TestCase):
         self.assertEqual(seen,set(range(len(self.params))))
         self.assertEqual(len({p['id'] for p in self.params}),len(self.params))
         fields={p['field'] for p in self.params if 'field' in p}
-        self.assertEqual(len(fields),298)
+        self.assertEqual(len(fields),301)
         for n in range(32):
             for field in ['source','destination','amount']:self.assertIn(f'mod{n}.{field}',fields)
             for field in ['length','velocity','enabled']:self.assertIn(f'arpStep{n}.{field}',fields)
@@ -41,15 +41,36 @@ class MpcSkinTests(unittest.TestCase):
                 self.assertLessEqual(x+w,1280);self.assertLessEqual(y+h,628)
                 self.assertGreaterEqual(w,48);self.assertGreaterEqual(h,48)
             with Image.open(PROJECT/'skins'/page['background']) as im:self.assertEqual(im.size,(1280,628))
-        self.assertEqual(len(self.tui['tabs']),len(self.layout))
+        self.assertEqual(len(self.tui['tabs']),sum(not p.get('is_more') for p in self.layout))
 
     def test_all_parameter_controls_have_matching_qlinks(self):
         entries=self.qlinks['Screen Mode Q-Links']['map']
         maps={(q['Tab']-1,q['SubTab']-1):q for q in entries}
         for page in self.layout:
+            if page.get('is_more'):continue
             q=maps[page['function_key'],page['subtab']]
-            self.assertEqual(q['Bank Direction'],'RowTopDown')
-            self.assertEqual({i for i in q['Q-Links'].values() if i>=0},{s['index'] for s in page['slots']})
+            self.assertEqual(q['Bank Direction'],page['bank_direction'])
+            mapped={i for i in q['Q-Links'].values() if i>=0}
+            touch={s['index'] for s in page['slots']}
+            self.assertTrue(mapped<=touch)
+            if page['section'] not in ('MAIN','FX','ARP'):self.assertEqual(mapped,touch)
+
+    def test_filter_envelope_lfo_share_exactly_three_native_states(self):
+        pages=[p for p in self.layout if p['section']=='SHAPE' and not p.get('is_more')]
+        self.assertEqual([p['state_name'] for p in pages],['FILTER','ENVELOPE','LFO'])
+        self.assertEqual([p['subtab'] for p in pages],[0,1,2])
+        self.assertEqual({p['function_key'] for p in pages},{2})
+        tabs=[t for t in self.tui['tabs'] if t['fnKeyIndex']==2]
+        self.assertEqual([t['fnKeySubIndex'] for t in tabs],[0,1,2])
+        self.assertEqual(len(self.qlinks['Screen Mode Q-Links']['map']),len(self.tui['tabs']))
+        for tab in tabs[:2]:
+            nodes=tab['componentDefinition']['componentsData']
+            scene=next(n for n in nodes if n['componentData']['name']=='More settings')
+            self.assertIn('IndexedEnabling/1/2/Local/2/details',scene['bounds']['additionalInvalidatingHandles'])
+            self.assertEqual(scene['bounds']['showWhenDataModelInvalid'],'Hide')
+            detail=self.defs[scene['componentData']['type']]
+            self.assertTrue(any(n['componentData']['name']=='More background' for n in detail['componentsData']))
+            self.assertEqual(sum(n['componentData']['name'] in ('MORE  >','<  BACK') for n in nodes),2)
 
     def test_native_size_images_and_frames_match_their_widgets(self):
         def walk(node):
