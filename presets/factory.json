@@ -1,0 +1,2290 @@
+{
+  "format": 1,
+  "default_bank": "ti-edm",
+  "display_name": "Virus TI EDM Soundbank 2015",
+  "source_archive": "Virus_TI_EDM_Soundbank_2015.zip",
+  "source_archive_sha256": "aa51f5d0df8f027c648d08a85ca1b548205c016b3a98f4cd48cab363c6936f09",
+  "banks": [
+    {
+      "id": "ti-edm-1",
+      "path": "ti-edm/EDM-Soundbank-1.mid",
+      "sha256": "1a0897577b8a41bee1b59feecce6694cf8da8f18885a738e076c5434f4bedbf7",
+      "presets": [
+        {
+          "program": 0,
+          "name": "Cut KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 1,
+          "name": "DirtyBitKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 2,
+          "name": "Plugged KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 3,
+          "name": "ES Groovy",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "arpeggiator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 4,
+          "name": "Modern UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 5,
+          "name": "Squashy",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_complex"
+          ]
+        },
+        {
+          "program": 6,
+          "name": "BaliaRp BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "arpeggiator",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 7,
+          "name": "Disco KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 8,
+          "name": "Elevate",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 9,
+          "name": "Milano KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 10,
+          "name": "Membrane",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex"
+          ]
+        },
+        {
+          "program": 11,
+          "name": "MwaveLd BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 12,
+          "name": "Console KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_2_wavetable",
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 13,
+          "name": "ELEFO KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 14,
+          "name": "ES Polar",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "arpeggiator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 15,
+          "name": "HappyLd BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 16,
+          "name": "PlukSwl1BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "oscillator_2_wavetable"
+          ]
+        },
+        {
+          "program": 17,
+          "name": "PlukSwl2BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 18,
+          "name": "Pacific KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_hypersaw",
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 19,
+          "name": "StcatoBsBC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "oscillator_2_wavetable"
+          ]
+        },
+        {
+          "program": 20,
+          "name": "DirtyLd BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 21,
+          "name": "ES Perc Ar",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "arpeggiator",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 22,
+          "name": "ElectricKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 23,
+          "name": "DarksideKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 24,
+          "name": "Kill KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 25,
+          "name": "Time KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 26,
+          "name": "Legacy KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 27,
+          "name": "ES LoVerb",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 28,
+          "name": "Dogwood HS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 29,
+          "name": "FatAnn  BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw"
+          ]
+        },
+        {
+          "program": 30,
+          "name": "Cherie KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 31,
+          "name": "WhinePadBB",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 32,
+          "name": "Offline KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "oscillator_2_formant_complex",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 33,
+          "name": "Padza   BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 34,
+          "name": "Wobble KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "oscillator_2_formant_complex",
+            "unison",
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 35,
+          "name": "E-Bass11BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw"
+          ]
+        },
+        {
+          "program": 36,
+          "name": "Uno2SoftBB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 37,
+          "name": "BassLeadBB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 38,
+          "name": "HousemenKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 39,
+          "name": "DarksideKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 40,
+          "name": "Terminated",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "unison"
+          ]
+        },
+        {
+          "program": 41,
+          "name": "Beam KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "unison",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 42,
+          "name": "MiniLeadBC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_hypersaw"
+          ]
+        },
+        {
+          "program": 43,
+          "name": "PD Bass BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_complex",
+            "oscillator_2_wavetable"
+          ]
+        },
+        {
+          "program": 44,
+          "name": "Pensive KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 45,
+          "name": "DanceFloor",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 46,
+          "name": "Chippy7 BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "oscillator_2_wavetable",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 47,
+          "name": "Opener1 BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 48,
+          "name": "Killer KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_2_hypersaw",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 49,
+          "name": "DreamnPdBB",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 50,
+          "name": "ES MoogWar",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 51,
+          "name": "GaceBs  BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 52,
+          "name": "Beam KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "unison",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 53,
+          "name": "UltimateKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 54,
+          "name": "Landing BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 55,
+          "name": "AerosyncBC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_complex"
+          ]
+        },
+        {
+          "program": 56,
+          "name": "PressureKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 57,
+          "name": "Polytix HS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 58,
+          "name": "Chief KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 59,
+          "name": "AhJo KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 60,
+          "name": "EleasticKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_2_hypersaw",
+            "unison",
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 61,
+          "name": "Dee Pad BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 62,
+          "name": "Kiss Me KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 63,
+          "name": "VeloRingBC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_complex",
+            "oscillator_2_wavetable"
+          ]
+        },
+        {
+          "program": 64,
+          "name": "FrmCmp1 BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_complex",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 65,
+          "name": "AlarmingBC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 66,
+          "name": "FMLikeBsBB",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 67,
+          "name": "Tron KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_complex",
+            "unison"
+          ]
+        },
+        {
+          "program": 68,
+          "name": "RotationKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 69,
+          "name": "E-Bass  BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 70,
+          "name": "Phloid  HS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 71,
+          "name": "Freaks KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 72,
+          "name": "Rollin' BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wave_pwm",
+            "oscillator_2_hypersaw",
+            "arpeggiator"
+          ]
+        },
+        {
+          "program": 73,
+          "name": "FibocadeBC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wave_pwm",
+            "oscillator_2_wave_pwm"
+          ]
+        },
+        {
+          "program": 74,
+          "name": "Beatbox KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 75,
+          "name": "Yesman",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 76,
+          "name": "AquarionKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 77,
+          "name": "TekSlap BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 78,
+          "name": "Skull KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "unison",
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 79,
+          "name": "FmPrcKt2BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 80,
+          "name": "SurPad  BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 81,
+          "name": "Quarry",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 82,
+          "name": "HypnoDrnBC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 83,
+          "name": "Pine",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 84,
+          "name": "Clubing KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 85,
+          "name": "PhatBassBB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 86,
+          "name": "FutrHeliBB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 87,
+          "name": "ES Bass Up",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "arpeggiator",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 88,
+          "name": "Werkish2",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 89,
+          "name": "Opener3 BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 90,
+          "name": "NghtTme JL",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 91,
+          "name": "Modern KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 92,
+          "name": "FutzLd  BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 93,
+          "name": "BadWasp  b",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 94,
+          "name": "MutasticBC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 95,
+          "name": "Padder  BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "third_oscillator",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 96,
+          "name": "FM-SEQ",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 97,
+          "name": "Voxid   BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 98,
+          "name": "Flood",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 99,
+          "name": "Smasher",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 100,
+          "name": "SomeCordKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 101,
+          "name": "Werkish1",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 102,
+          "name": "Uhm     BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 103,
+          "name": "Callip",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 104,
+          "name": "DgtlPlk BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 105,
+          "name": "Oddity KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 106,
+          "name": "Cream",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 107,
+          "name": "SinSquarBB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 108,
+          "name": "Hemmend JS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 109,
+          "name": "Basssss",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 110,
+          "name": "SizeMtrsBC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 111,
+          "name": "Bassic",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw"
+          ]
+        },
+        {
+          "program": 112,
+          "name": "Arabia",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 113,
+          "name": "Aiyn",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_complex",
+            "oscillator_2_formant_simple",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 114,
+          "name": "Windown BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "oscillator_2_wavetable",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 115,
+          "name": "Pheonix",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex",
+            "unison"
+          ]
+        },
+        {
+          "program": 116,
+          "name": "Theory",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 117,
+          "name": "ES Very Lo",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 118,
+          "name": "UnoSixtyBB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 119,
+          "name": "DystanceBE",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 120,
+          "name": "PressureKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 121,
+          "name": "BassdrumBB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 122,
+          "name": "Crash   BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 123,
+          "name": "WoodblckBB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 124,
+          "name": "KiKk    BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex",
+            "oscillator_2_wavetable"
+          ]
+        },
+        {
+          "program": 125,
+          "name": "Clap    BB",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 126,
+          "name": "Clap$(- BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 127,
+          "name": "FunkyhatBC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "oscillator_2_wavetable",
+            "arpeggiator",
+            "oscillator_fm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ti-edm-2",
+      "path": "ti-edm/EDM-Soundbank-2.mid",
+      "sha256": "350de0ff6132babfcc68e1bf63820db38ccb455d0de254b1d574905493911052",
+      "presets": [
+        {
+          "program": 0,
+          "name": "ES Clasynt",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 1,
+          "name": "ChampionKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 2,
+          "name": "Chip KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 3,
+          "name": "ES Highpas",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw"
+          ]
+        },
+        {
+          "program": 4,
+          "name": "303Friends",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "arpeggiator"
+          ]
+        },
+        {
+          "program": 5,
+          "name": "Airwave",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_hypersaw",
+            "arpeggiator",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 6,
+          "name": "Clubing KS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 7,
+          "name": "Overtones",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex"
+          ]
+        },
+        {
+          "program": 8,
+          "name": "Android",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex"
+          ]
+        },
+        {
+          "program": 9,
+          "name": "Sadness",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "arpeggiator",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 10,
+          "name": "Heave   HS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "unison",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 11,
+          "name": "RETRO XM",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 12,
+          "name": "BASE 06 XM",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 13,
+          "name": "BsDo3Notes",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_hypersaw",
+            "arpeggiator",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 14,
+          "name": "IcefieldMH",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 15,
+          "name": "T-X BassMH",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "third_oscillator",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 16,
+          "name": "ES DTheate",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "arpeggiator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 17,
+          "name": "Zen     QR",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 18,
+          "name": "Thalium",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "oscillator_2_wavetable",
+            "third_oscillator",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 19,
+          "name": "SEBTRANCXM",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_hypersaw",
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 20,
+          "name": "HyperLd QR",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_wavetable",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 21,
+          "name": "Nik'Robots",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "arpeggiator",
+            "third_oscillator",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 22,
+          "name": "VerbPad BC",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 23,
+          "name": "PVDChordQR",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "arpeggiator",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 24,
+          "name": "LA BASS4FZ",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 25,
+          "name": "DisasterMH",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "oscillator_2_wavetable",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 26,
+          "name": "Frippz  MH",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "oscillator_2_wavetable",
+            "arpeggiator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 27,
+          "name": "Wedding",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex",
+            "oscillator_2_grain_complex",
+            "arpeggiator",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 28,
+          "name": "PVDLead QR",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 29,
+          "name": "ESQbass MH",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 30,
+          "name": "TriChordQR",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_2_hypersaw",
+            "arpeggiator",
+            "third_oscillator",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 31,
+          "name": "bsDamnHot@",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "arpeggiator",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 32,
+          "name": "Shaven",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 33,
+          "name": "BASE 15 XM",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 34,
+          "name": "Scream Att",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 35,
+          "name": "ES Emotion",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 36,
+          "name": "DigiForm",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex",
+            "unison"
+          ]
+        },
+        {
+          "program": 37,
+          "name": "Leader",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_complex",
+            "oscillator_2_formant_complex",
+            "unison",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 38,
+          "name": "Plastio",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 39,
+          "name": "StarWind",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex",
+            "oscillator_2_grain_complex",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 40,
+          "name": "BloopChat",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "unison"
+          ]
+        },
+        {
+          "program": 41,
+          "name": "KM Bass2",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison"
+          ]
+        },
+        {
+          "program": 42,
+          "name": "Droplet",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 43,
+          "name": "Heligo",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wave_pwm",
+            "oscillator_2_wave_pwm"
+          ]
+        },
+        {
+          "program": 44,
+          "name": "DayZero TU",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "arpeggiator"
+          ]
+        },
+        {
+          "program": 45,
+          "name": "Paradigm",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex",
+            "oscillator_2_formant_complex",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 46,
+          "name": "KM Plk2",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 47,
+          "name": "BUILD UP 2",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_2_wavetable",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 48,
+          "name": "7th Sin QR",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "oscillator_2_wavetable",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 49,
+          "name": "Blub",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 50,
+          "name": "SkyObserve",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex",
+            "oscillator_2_formant_complex"
+          ]
+        },
+        {
+          "program": 51,
+          "name": "BASSLINE9",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "arpeggiator"
+          ]
+        },
+        {
+          "program": 52,
+          "name": "SimmFill @",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wave_pwm",
+            "oscillator_2_wavetable",
+            "arpeggiator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 53,
+          "name": "BodyROX",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 54,
+          "name": "SEAPAD3 FZ",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 55,
+          "name": "EZPluck dt",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 56,
+          "name": "StrNewW@ve",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_hypersaw"
+          ]
+        },
+        {
+          "program": 57,
+          "name": "ChillEP dt",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex",
+            "oscillator_2_formant_complex",
+            "unison",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 58,
+          "name": "Hymn",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_2_grain_complex",
+            "arpeggiator",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 59,
+          "name": "JB TriLead",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 60,
+          "name": "SW_HseChrd",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 61,
+          "name": "Gr@ceWheel",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_hypersaw"
+          ]
+        },
+        {
+          "program": 62,
+          "name": "E-GUIT. FZ",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_2_wave_pwm"
+          ]
+        },
+        {
+          "program": 63,
+          "name": "Arkhis UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 64,
+          "name": "MachineUXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 65,
+          "name": "ExoDecay",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 66,
+          "name": "NoiseArpQR",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_wavetable",
+            "arpeggiator",
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 67,
+          "name": "Time   UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 68,
+          "name": "ED209",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 69,
+          "name": "E.D.M  UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 70,
+          "name": "The Matrix",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_complex",
+            "oscillator_2_formant_simple",
+            "arpeggiator"
+          ]
+        },
+        {
+          "program": 71,
+          "name": "Brutal UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 72,
+          "name": "Atom",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "unison",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 73,
+          "name": "OblivioUXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 74,
+          "name": "SpaceLift",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_simple",
+            "oscillator_2_grain_complex",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 75,
+          "name": "A-Bass UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 76,
+          "name": "Energy UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 77,
+          "name": "OverdrveQR",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable"
+          ]
+        },
+        {
+          "program": 78,
+          "name": "Arnold UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_complex",
+            "oscillator_2_formant_complex",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 79,
+          "name": "NuMoog UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_2_hypersaw",
+            "unison",
+            "third_oscillator",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 80,
+          "name": "Zeno Space",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 81,
+          "name": "DLAY SAW",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw"
+          ]
+        },
+        {
+          "program": 82,
+          "name": "HERE I AM",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "arpeggiator",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 83,
+          "name": "Paradigm",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex",
+            "oscillator_2_formant_complex",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 84,
+          "name": "CHUNK O'",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 85,
+          "name": "CYCLE",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "third_oscillator",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 86,
+          "name": "Tech   UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 87,
+          "name": "SPOON  UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 88,
+          "name": "Thelepathy",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_simple"
+          ]
+        },
+        {
+          "program": 89,
+          "name": "BoomBA UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_2_formant_simple"
+          ]
+        },
+        {
+          "program": 90,
+          "name": "Trance UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_simple",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 91,
+          "name": "3RD RUMBLE",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_simple",
+            "oscillator_2_wavetable",
+            "arpeggiator",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 92,
+          "name": "Indonesia",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 93,
+          "name": "Mini   UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison"
+          ]
+        },
+        {
+          "program": 94,
+          "name": "Hard 1 UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_hypersaw",
+            "unison"
+          ]
+        },
+        {
+          "program": 95,
+          "name": "Mafia  UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 96,
+          "name": "ME LOW",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 97,
+          "name": "Spacious 1",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_hypersaw"
+          ]
+        },
+        {
+          "program": 98,
+          "name": "Lift   UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison"
+          ]
+        },
+        {
+          "program": 99,
+          "name": "Minoris LD",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 100,
+          "name": "EUROlead",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 101,
+          "name": "Vortex",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_complex",
+            "oscillator_2_grain_complex",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 102,
+          "name": "CXS JP900",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_hypersaw",
+            "unison",
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 103,
+          "name": "Kraft  UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_hypersaw"
+          ]
+        },
+        {
+          "program": 104,
+          "name": "CXS Blure",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_wavetable",
+            "unison",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 105,
+          "name": "CXS Vintag",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_formant_simple",
+            "unison",
+            "third_oscillator",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 106,
+          "name": "Beuford",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison"
+          ]
+        },
+        {
+          "program": 107,
+          "name": "Titan  UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_formant_simple",
+            "unison",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 108,
+          "name": "CLASSICARP",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "oscillator_2_wavetable",
+            "arpeggiator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 109,
+          "name": "<(\" \")>UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 110,
+          "name": "FullonTB",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 111,
+          "name": "Osyth   MI",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw",
+            "unison",
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 112,
+          "name": "CXS BASS11",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_2_wavetable",
+            "unison",
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 113,
+          "name": "Diva   UXS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 114,
+          "name": "CXS Narrow",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_2_formant_complex",
+            "unison",
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 115,
+          "name": "HousemenKS",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 116,
+          "name": "CXS SQ2",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "unison",
+            "third_oscillator",
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 117,
+          "name": "Pheonix",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_grain_complex",
+            "unison"
+          ]
+        },
+        {
+          "program": 118,
+          "name": "DRY DRUM",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 119,
+          "name": "HARD DRUM",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_1_hypersaw"
+          ]
+        },
+        {
+          "program": 120,
+          "name": "HAT1",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 121,
+          "name": "HAT2",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 122,
+          "name": "TrncHat QR",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 123,
+          "name": "TrncKickQR",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator",
+            "oscillator_fm"
+          ]
+        },
+        {
+          "program": 124,
+          "name": "KICK 01 XM",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "oscillator_sync"
+          ]
+        },
+        {
+          "program": 125,
+          "name": "KICK 02 XM",
+          "native_playback": "pending_validation",
+          "required_engine_features": [
+            "third_oscillator"
+          ]
+        },
+        {
+          "program": 126,
+          "name": "KICK 03 XM",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        },
+        {
+          "program": 127,
+          "name": "ELHIHAT XM",
+          "native_playback": "pending_validation",
+          "required_engine_features": []
+        }
+      ]
+    }
+  ]
+}
