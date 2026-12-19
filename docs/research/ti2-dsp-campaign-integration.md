@@ -123,3 +123,52 @@ raw setter words, 65,536 randomized working-control words and 128 live working
 pairs. It remains a standalone native component. The actual HyperSaw sample
 generator, density weighting, detune and phase laws are still missing; none of
 the audible-bank results above includes a HyperSaw implementation.
+
+## Final independent-agent validation
+
+All **100 new distinct workers (`c201`–`c300`) completed** their independent
+probe renders and firmware/native implementation reviews. The frozen all-filter
+baseline stays separate from concurrent engine work. Each fresh TI2 reference
+matches its historical fixture byte-for-byte; no reference audio was reused.
+The public [worker ledger and baseline measurements](edm-experiment-campaign-v2.md)
+record identities, analysis hashes, binary/resource hashes and known gaps.
+
+A separate final-candidate pass rerendered all 100 authored probes against those
+fresh references. These are three-second diagnostic probes, distinct from the
+six-second, 256-preset EDM-bank fixture above.
+
+| Metric across 100 diagnostic probes | Frozen all-filter baseline | Final native candidate |
+| --- | ---: | ---: |
+| Median spectral magnitude RMSE | 7.400 dB | 5.842 dB |
+| Median absolute envelope RMSE | 0.006893 | 0.001176 |
+| Median signed level delta | +3.008 dB | −0.001 dB |
+| Silent / clipped / failed cases | 0 / 0 / 0 | 0 / 0 / 0 |
+
+Spectral error improves on 67 probes. Large individual errors remain; a near-zero
+median signed level difference is not an all-case gain or sound match. Baseline
+native-audio collisions with differing reference audio expose ineffective
+advanced-oscillator controls. The HyperSaw control recovery above does not fix
+its missing sample generator. Final-candidate metrics and provenance are in
+[edm-campaign-candidate.json](edm-campaign-candidate.json).
+
+## Current DSP CPU measurements
+
+After all worker activity and candidate rendering stopped, five serial trials
+per engine/patch measured eight held notes at 48 kHz/256 frames on Apple M2 Pro.
+Each trial covers three seconds after one second of sounding warmup. Resource
+loading, FFT preparation, device startup and file I/O are outside timing. The
+native benchmark loads the same recovered envelope and version 3 filter data.
+Numbers are aggregate process CPU as a percentage of one core.
+
+| Original EDM patch | Native median CPU | Ostirus TI2 core median CPU | Observed ratio |
+| --- | ---: | ---: | ---: |
+| Cut KS | 5.376% | 37.391% | 6.96× |
+| ES Clasynt | 1.973% | 36.829% | 18.66× |
+| Cherie KS, analog filter | 8.775% | 34.190% | 3.90× |
+
+Native CPU is lower in every measured trial for these workloads, with nonoverlapping
+trial ranges. **The audible implementations still differ.** This does not
+establish a CPU advantage at equal sound, a formal significance result, peak
+callback behavior, plugin-host overhead or MPC performance. These CPU fixtures
+also differ from the audio fixture above. Full trials, source/binary/resource
+hashes and hardware details are in [edm-current-dsp-cpu.json](edm-current-dsp-cpu.json).

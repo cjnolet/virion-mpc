@@ -10,7 +10,11 @@ clipping presets increase from 11 to 13. See the
 [integration report](research/ti2-dsp-campaign-integration.md) and
 [strict equality audit](research/edm-native-parity-audit.json).
 The [second independent-agent campaign](research/edm-experiment-campaign-v2.md)
-uses a frozen earlier baseline; its ledger states actual completion counts.
+completed all 100 new workers on a frozen earlier baseline. A separate final
+candidate improves median diagnostic spectral error from 7.400 to 5.842 dB.
+[CPU trials](research/edm-current-dsp-cpu.json) show lower current native cost on
+three source patches; sound is unequal, so matching-sound CPU savings remain
+unproved.
 The development checkpoints below are historical.
 
 ## Firmware-internal 100-agent campaign

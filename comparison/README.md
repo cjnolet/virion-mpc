@@ -347,3 +347,8 @@ FROZEN_RENDERER --filter-library PRIVATE_FILTERS --output PRIVATE_AUDIO_DIR --re
 NUMERIC_REPORT.json`. It validates all source/event/reference/resource hashes
 before rendering and requires the full 100-case campaign. Its authored probes
 are separate from the 256-preset EDM-bank fixture.
+
+The completed second campaign has 100 distinct worker reviews and fresh reference
+renders. Final native-candidate measurements and serial resource-enabled CPU
+trials are linked from the [integration report](../docs/research/ti2-dsp-campaign-integration.md).
+The measured full-bank equality failure remains the current result.
