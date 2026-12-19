@@ -36,7 +36,9 @@ int main(int argc, char** argv) {
     little(out, rate * 4, 4); little(out, 4, 2); little(out, 16, 2);
     out.write("data", 4); little(out, dataBytes, 4);
     virion::Engine engine(rate);
-    patch.gain = std::min(patch.gain, 0.12); engine.setPatch(patch); engine.setTempo(tempo);
+    patch.gain = std::min(patch.gain, 0.12);
+    if (!engine.setPatch(patch)) { std::cerr << "Patch requires external resources; use render-sequence with its libraries\n"; return 1; }
+    engine.setTempo(tempo);
     const std::array<std::array<int, 3>, 4> chords{{{{48, 55, 63}}, {{44, 51, 60}}, {{51, 58, 65}}, {{46, 53, 62}}}};
     std::array<float, 256> left{}, right{};
     for (std::uint32_t frame = 0; frame < frames;) {

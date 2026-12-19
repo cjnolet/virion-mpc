@@ -1,0 +1,241 @@
+# TI2 reference comparison
+
+These tools render the current native engine and measure differences against
+local Ostirus audio. They do not establish Virus preset compatibility, sound
+identity or lower CPU at feature parity. Keep firmware and reference presets in
+`private/` (ignored by Git).
+
+## Setup and native fixtures
+
+```sh
+make all test
+python3 -m venv build/comparison-venv
+build/comparison-venv/bin/pip install -r comparison/requirements.txt
+build/comparison-venv/bin/python tests/comparison_test.py
+build/comparison-venv/bin/python comparison/suite.py build/comparison
+```
+
+On a macOS Command Line Tools installation that cannot find C++ headers, add
+`CXXFLAGS="-O2 -std=c++17 -Wall -Wextra -Werror -pedantic -isystem $(xcrun --show-sdk-path)/usr/include/c++/v1"`
+to `make`.
+
+The suite creates 12 five-second stereo 24-bit PCM renders, native patches,
+sample-offset event TSVs, standard MIDI files and a manifest. Stimuli include
+sine/saw/pulse at MIDI 36/60/84, a filter-envelope sweep, velocity steps and
+bend/sustain. MIDI is 120 BPM; set both engines' bend range to +/-2 semitones.
+Native rendering has no output fade, gain replacement, normalization or dither.
+All event offsets are relative to the first exported frame. Renders include
+500 ms initial silence and a release tail. Native patch targets initialize
+before playback. Existing demo exports retain their listening gain and fade.
+
+The event renderer also accepts other sequences:
+
+```sh
+build/render-sequence output.wav patch.virion events.tsv 48000 240000 256
+```
+
+Rows are `frame event note value`, ordered by frame. Supported events are
+`note_on`, `note_off`, `wheel`, `pressure`, `sustain`, `bend`. Bend uses semitones;
+wheel/pressure/pedal use 0..1. Notes and velocities are MIDI 0..127. Event values
+are validated before creating the output file. Notes at the final frame affect
+state after the audio. All tools can overwrite their requested outputs.
+
+## Reference rendering
+
+Use the official [Ostirus release](https://github.com/dsp56300/gearmulator/releases)
+and your own firmware. Put the `.bin` beside the local `.vst3` bundle. The
+firmware container contains several models; Ostirus selects the TI2 model by
+default. Record the release, firmware checksum, embedded version and model.
+A mapping's `device_model` field records the intended model; it does not query
+or change the plugin's actual model. Verify model selection separately.
+
+Copy `ostirus-mapping.example.json` to `private/` and review a complete reference
+patch mapping. The example covers only three middle-C oscillator probes. It is
+provisional: opening Virus filters is not an exact equivalent of native bypass,
+and firmware envelope times, gain, modulation and cutoff are not calibrated.
+Unmapped fixtures are explicitly skipped. Every raw normalized parameter value
+and its displayed value is recorded. Pedalboard 0.9.26 is pinned because the
+adapter accesses its low-level parameter API to avoid probing thousands of
+multipart parameters through its convenience wrapper.
+
+```sh
+build/comparison-venv/bin/python comparison/render_ostirus.py \
+  --plugin private/ostirus/vst3/OsTIrus.vst3 \
+  --suite build/comparison --mapping private/ti2-mapping.json
+```
+
+A successful load alone is insufficient. The renderer rejects silent/nonfinite
+reference audio. Firmware startup, controller initialization and plugin host
+compatibility must work before sound or CPU comparisons are credible. As an
+alternative, import each generated MIDI into a DAW hosting Ostirus, configure the
+reviewed patch and bounce exactly five seconds, stereo 48 kHz integer PCM,
+without effects on the master, normalization, dither or silence trimming.
+
+## Measurements
+
+```sh
+build/comparison-venv/bin/python comparison/compare.py \
+  build/comparison/saw-60-ostirus.wav build/comparison/saw-60-virion.wav \
+  --output build/comparison/saw-60-report.json
+```
+
+Reports include input hashes, RMS/peak/DC, near-full-scale sample count, level
+difference, residual RMS, correlation, 10 ms envelope error and averaged spectral
+magnitude error over reference bins above -80 dB relative to the strongest bin.
+Spectral analysis uses 4096-frame Hann windows (or shorter for short inputs) and
+50% overlap. Stereo channels remain separate. Silence is flagged and undefined
+ratios use JSON null. The numerical dB floor is -240 dBFS; it does not measure a
+physical noise floor. Sample rates and durations must match exactly.
+
+No automatic time, gain or polarity fit hides errors. `--offset-frames N`
+explicitly removes N leading candidate frames when it arrives late, and trims
+the reference end; negative values reverse that operation. The report records
+the chosen offset and remaining overlap. Preserve an unaligned report too.
+Oscillator phase randomness makes residual/correlation unsuitable as sole
+sound-matching criteria. Spectral and envelope errors require a reviewed patch
+mapping as well; there is no automatic compatibility pass/fail threshold.
+
+## CPU benchmark
+
+```sh
+build/benchmark build/comparison/saw-60.virion 48000 256 8 10 5
+build/comparison-venv/bin/python comparison/benchmark.py \
+  --plugin private/ostirus/vst3/OsTIrus.vst3 \
+  --patch build/comparison/saw-60.virion \
+  --mapping private/ti2-mapping.json --case saw-60 \
+  --voices 8 --seconds 10 --trials 5 \
+  --output build/comparison/cpu-8voices.json
+```
+
+Both paths sustain the same consecutive MIDI pitches starting at 48, velocity
+100, with one second of sounding warmup. Startup and file I/O are excluded.
+Compare 0/1/8/16 voices and 64/256/1024-frame buffers on an otherwise idle machine.
+Process CPU sums all threads; 100% means one full core for the audio duration.
+Wall-time/audio-duration is reported separately as offline real-time load.
+Multiple trials report median and range; all native trials below all reference
+trials is an observed separation, not a statistical significance test.
+
+The native benchmark is standalone C++; Ostirus runs in Pedalboard and includes
+host/output-array overhead. This measures their current implementations, with
+unequal feature coverage. It does not prove lower CPU at identical sound, peak
+callback safety, power efficiency or MPC performance. A silent reference is an
+error and cannot support a reduction claim. Re-run comparisons as sound matching
+and missing synthesis modes are implemented.
+
+## Requested TI EDM bank and tested reference path
+
+The direct reference-core adapter is the tested path on this machine. The
+Pedalboard VST3 adapter returned silence, and the approved Audio Unit attempt
+crashed during initialization. Keep those adapters experimental. The direct
+adapter uses the same TI2 device implementation as Ostirus 2.2.30, without GUI,
+plugin hosting or sample-rate-conversion overhead.
+
+```sh
+build/comparison-venv/bin/python comparison/bank.py \
+  /Users/cnolet/Downloads/Virus_TI_EDM_Soundbank_2015.zip private/edm
+```
+
+The catalog validates both checksums of every 512-byte TI dump, preserves the
+original archive, records patch names/positions and unsupported engine modes,
+and writes local edit-buffer SysEx with correctly recomputed checksums. It is
+not a native preset translator. All 256 patches in the requested bank validate.
+Do not publish the generated bank dumps or include them in a plugin package.
+
+Build the optional adapter against a separate pinned upstream checkout. No
+upstream library is included in the native engine or committed to this repo.
+The linked reference binary is subject to Gearmulator's GPL license; review
+upstream licensing before distributing that binary.
+
+```sh
+git clone --depth 1 --branch 2.2.30 https://github.com/dsp56300/gearmulator.git private/gearmulator
+git -C private/gearmulator submodule update --init --depth 1 --recursive source/cpu/dsp56300
+build/comparison-venv/bin/pip install cmake ninja
+build/comparison-venv/bin/cmake -S comparison/reference -B build/reference -G Ninja \
+  -DCMAKE_MAKE_PROGRAM="$PWD/build/comparison-venv/bin/ninja" \
+  -DGEARMULATOR_SOURCE="$PWD/private/gearmulator" \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+build/comparison-venv/bin/cmake --build build/reference --target ti2-reference -j 6
+```
+
+For macOS CLT missing-header installations, add the CMake argument
+`-DCMAKE_CXX_FLAGS="-isystem $(xcrun --show-sdk-path)/usr/include/c++/v1"`.
+Provide a local unzipped firmware `.bin`. Example calls:
+
+```sh
+build/reference/ti2-reference render private/firmware.bin \
+  private/edm/bank01-patch008.syx build/comparison/saw-60.tsv \
+  48000 240000 256 build/edm-elevate.wav
+build/reference/ti2-reference bench private/firmware.bin \
+  private/edm/bank01-patch008.syx 48000 256 8 3 5 build/edm-elevate-cpu.json
+build/comparison-venv/bin/python comparison/render_bank.py \
+  --bank private/edm --firmware private/firmware.bin \
+  --renderer build/reference/ti2-reference --output build/edm-reference --count 12
+```
+
+`render` uses the shared sample-offset event format, validates reference audio,
+and writes exact-length stereo 24-bit PCM without normalization. Internal
+firmware MIDI latency is retained; measure and record alignment explicitly.
+Bend probes assume the patch's bend range is +/-2 semitones; bank presets can
+choose other ranges. The reference samplerate is checked after patch warmup.
+`bench` repeats fresh-device initialization and one second of sounding warmup
+outside timing, then measures rendering only. Original EDM patches retain their
+unison, effects and modulation. Silent final blocks reject the sustained-note
+benchmark; use a sustaining patch. A batch selects each bank's first patch,
+then maximizes coverage of unsupported modes. Use `--count 256` for the full bank.
+Native EDM renders and sound-matched CPU ratios remain blocked by the missing
+native Virus preset decoder and calibrated synthesis/effects.
+
+See [recorded results and limits](../docs/comparison-status.md).
+
+## Native sample resources and oscillator probes
+
+The Adam Szabo sample archive is personal-use only and prohibits bundling or
+re-uploading the WAVs. Keep original samples and derived resources in `private/`.
+The importer preserves their float payloads and source notice. It recognizes all
+99 supplied TI table IDs and adds analytic sine at ID 0, and provides the 64
+classic slots with analytic sine/triangle for the two absent elementary waves.
+
+```sh
+build/comparison-venv/bin/python comparison/wavetables.py \
+  /Users/cnolet/Downloads/Adam-Szabo-Virus-Waves.zip private/virus-wave-library
+build/wave-tool inspect private/virus-wave-library/ti-wavetables.vwt
+build/wave-tool preset wavetable 1 0.5 build/harmonic-sweep.virion
+build/render-sequence build/harmonic-sweep.wav build/harmonic-sweep.virion \
+  build/comparison/saw-60.tsv 48000 240000 256 - \
+  private/virus-wave-library/ti-wavetables.vwt -
+```
+
+The three optional resource arguments after block size are arp library, TI
+wavetable library and classic-wave library; `-` means absent. `benchmark` accepts
+the same three trailing resources after its existing arguments. Missing required
+resources reject a patch instead of rendering a different sound. Preparing FFT
+levels and loading files happen before rendering/timing.
+
+For classic waves, use `wave-tool preset classic ID SHAPE OUTPUT`, where ID 0/1
+are sine/triangle and 2–63 correspond to Wave 03–64. Shape 0 selects the spectral
+wave; 64/127 selects saw; 1 selects pulse. This native shape implementation and
+its scaling are not established equivalent to the TI.
+
+## Native arp data and reference-scheduler checks
+
+```sh
+python3 research/extract_arp_patterns.py \
+  private/firmware-analysis/private/vti_2/command.words private/ti2-arpeggiator.patterns
+build/arpeggiator-test private/ti2-arpeggiator.patterns
+build/comparison-venv/bin/cmake --build build/reference --target ti2-arp-check -j 6
+build/reference/ti2-arp-check private/firmware.bin private/ti2-arpeggiator.patterns \
+  presets/ti-edm/EDM-Soundbank-1.mid
+```
+
+The command stream is the local output of `research/inspect_firmware.py` with
+`--private-images`. Extraction emits pattern data only. Pattern 0 lives in each
+patch; the resource supplies patterns 1–63. The optional check uses the upstream
+reference scheduler and compares actual due times, including MIDI lead. Current
+runs pass 105/116 cases for the two banks, including 12 changing-key/hold cases
+per run. Matching note counts/pitches/velocities and times within one sample are
+required. These tests do not validate Arp>Matrix transfer behavior or host
+position/seek behavior against the DSP.
+
+The experimental Pedalboard adapters require the separate optional dependency
+file `comparison/requirements-plugin-host.txt`; the tested direct-core tools do
+not require Pedalboard or an installed plugin.

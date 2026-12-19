@@ -18,3 +18,10 @@ disassemble
 *.asm
 *-memory.json
 *.zip
+
+# User-selected factory preset banks, included by explicit request.
+!presets/ti-edm/*.mid
+
+# Locally prepared sample libraries; source samples are personal-use only.
+*.vwt
+*.vcw

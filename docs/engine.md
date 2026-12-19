@@ -29,11 +29,13 @@ the same engine as the tests and sets output gain to 0.12 for listening headroom
 
 Both tools overwrite their requested output files. Factory patches are `init`,
 `pluck`, `pad`, `bass`, `brass` and `motion`. Native `.virion` files start with
-`VirionPatch 1` and store every patch setting as a named numeric field. Enum values
+`VirionPatch 2` and store every patch setting as a named numeric field. Enum values
 follow their declaration order in `dsp.hpp` and `patch.hpp`. Loading rejects unknown
 versions/fields, duplicates, missing fields, invalid enums/bools, nonfinite numbers,
-and lines longer than 255 bytes. Failure leaves the destination patch unchanged;
-finite continuous values are clamped to supported ranges. Serialization supports
+and lines longer than 255 bytes. Failure leaves the destination patch unchanged.
+Older files may omit the later independent tuning/second-width controls. Missing
+legacy tuning defaults to zero; missing second width inherits the first width.
+Finite continuous values are clamped to supported ranges. Serialization supports
 CRLF and uses a fixed decimal locale. It stores settings, not sounding voices,
 effect buffers, pedal, bend, host tempo or controller positions. These are native
 Virion presets. Native Virus SysEx/MIDI banks also load through the separate [SysEx importer](virus-sysex.md), with partial playback mapping and lossless original export.
@@ -49,7 +51,7 @@ after the last voice releases. `panic()` clears voices and all effect buffers.
 
 | Oscillator and output control | Range | Sound and CPU implications |
 | --- | --- | --- |
-| Oscillator 1/2 | Sine, saw, pulse | Saw/pulse use polynomial discontinuity correction to reduce aliasing. Sine is smooth. |
+| Oscillator 1/2 | Sine, saw, pulse, triangle, classic morph, wavetable | Saw/pulse use polynomial discontinuity correction to reduce aliasing. Sine is smooth; triangle uses a polynomial slope correction. |
 | Oscillator mix | 0–1 | 0 selects oscillator 1, 1 selects oscillator 2; both always process. |
 | Oscillator 1/2 tuning | −96 to +96 semitones | Independent pitch offsets, including imported transpose. |
 | Detune | −100 to +100 cents | Offsets oscillator 2 and produces beating. |
@@ -59,8 +61,8 @@ after the last voice releases. `panic()` clears voices and all effect buffers.
 | Gain | 0–1 | Scales the voice sum before effects. The final output clamps to ±1. |
 
 The oscillators clamp increments to 0.45 × sample rate. Tuning ceases to be exact
-beyond that limit. No oversampling, triangle/wavetable oscillator, oscillator FM,
-hard sync or unison stack is implemented. The output clamp and oscillator
+beyond that limit. Oversampling and TI-specific HyperSaw, grain and formant oscillator models remain unimplemented.
+Native wavetable/classic-morph, FM, hard sync and stereo unison paths are described below; TI sound equivalence is unverified. The output clamp and oscillator
 correction do not eliminate aliasing. High resonance, distortion and polyphony
 can clip; lower gain when necessary.
 
@@ -97,7 +99,7 @@ Rates range from 0.01–40 Hz. Tempo sync uses `beatsPerCycle` (0.0625–64 beat
 host tempo (20–300 BPM), clamped to the same LFO rate range. Notes do not retrigger
 the LFOs. `prepare()` and `panic()` reset their phases.
 
-Eight matrix slots add a source multiplied by an amount to a destination:
+Thirty-two matrix slots add a source multiplied by an amount to a destination:
 
 | Sources | Value |
 | --- | --- |
@@ -114,6 +116,8 @@ Eight matrix slots add a source multiplied by an amount to a destination:
 | Oscillator mix | Additive fraction; final mix limited to 0–1 |
 | Amplitude | Added to unity gain; resulting multiplier limited to 0–2 |
 | Pan | Additive position; final position limited to −1..+1 |
+| Wavetable position 1/2/3 | Additive normalized frame position, limited to 0–1 |
+| Classic shape 1/2/3 | Additive normalized spectral→saw→pulse shape, limited to 0–1 |
 
 Each slot amount accepts −48..+48; choose small fractions for width, pan and mix.
 Dedicated envelope, velocity and key cutoff modulation adds to the matrix routes.
@@ -193,6 +197,53 @@ the listening WAVs. Local sanitizer runs disable LeakSanitizer because this
 environment uses ptrace; memory-access and undefined-behavior checks remain on.
 
 Remaining work includes MPC/VST3 SDK adapters, production UI and control mappings,
-target-device performance tests, oscillator expansion, smoother discrete changes,
-and expanded Virus parameter translation/reference sound comparisons. The native engine's
+target-device performance tests, remaining TI oscillator/effect models, smoother
+discrete changes, and complete Virus-to-native parameter conversion and sound matching. The native engine's
 complete signal path does not establish complete Virus TI feature compatibility.
+
+## Reference and CPU comparison
+
+See [comparison tools](../comparison/README.md) for sample-timed PCM/MIDI fixtures,
+Ostirus reference rendering, audio metrics and repeated CPU throughput measurements.
+Triangle adds enum value 3; original version 1 waveform values 0–2 retain their meaning.
+Older Virion builds reject presets using the new waveform.
+
+## Native oscillator and arp expansion
+
+Version 2 native presets add independent transposition of oscillators 1/2,
+oscillator 3 with its own waveform/transpose/fine detune/level, ring modulation,
+linear and exponential FM, fractional hard sync and 1–8 stereo unison lanes per
+note. Each lane has independent oscillators, noise, filters and pan. The engine
+retains 16 note slots, up to 128 physical unison lanes; levels are divided by the
+lane count. These are original native algorithms with functional tests; the TI's
+wave-shaping, detune distributions, gain curves and numerical behavior have not
+been established equivalent. Strong FM/sync can still alias.
+
+The native wavetable reader supports 100 slots, variable frame counts and
+continuous frame interpolation, with harmonic-limited levels prepared off the
+audio thread. A separate 64-wave library supports classic spectral/saw/pulse
+morphing. Three independent table/shape positions can be modulation destinations.
+Sampled source resources are local personal-use assets, not bundled with the
+code. The converter preserves source floats; sine and triangle missing from the
+archive are generated analytically. See [the archive findings](research/sampled-wavetables.md).
+
+`setWavetables`, `setClassicWaveforms` and `setArpPatterns` attach immutable
+resources whose lifetime must cover rendering. Build/load resources outside the
+audio thread, and hand pointers over while rendering is stopped or through the
+host's audio-thread command queue. Resource attachment/preset edits do not load
+files in the callback. `setPatch` now returns false atomically when a required
+resource is absent. It does not substitute a sine or a default patch.
+
+The native arp implements Up, Down, Up&Down, As Played, Random, Chord and a matrix
+source, hold, 1–4 octaves, all 18 raw clock values, note length, swing, 32-step user
+patterns with rests/velocities, and the 63 factory rhythm patterns extracted
+locally from the user's firmware. Its fixed event queue plans notes ahead and
+plays them at their due samples. Dynamic key/hold decisions account for the
+TI2's growing lead, capped at 896 samples. Pattern compilation reproduces the
+firmware's fixed-point tick rounding. The matrix-source transfer function and
+host PPQ start/seek behavior are not TI-validated; current sync follows tempo.
+
+Version 1 native patches remain readable with advanced features disabled.
+Version 2 files preserve the new settings and 32 modulation slots; older builds
+reject that version. Classic/wavetable resource readers and preset bank I/O
+allocate and must not run in an audio callback.

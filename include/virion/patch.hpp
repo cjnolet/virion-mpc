@@ -1,11 +1,15 @@
 #pragma once
 #include "dsp.hpp"
+#include "arp_settings.hpp"
 
 namespace virion {
+enum class FmMode { off, linear, exponential };
+enum class UnisonCount { one = 1, two, three, four, five, six, seven, eight };
 enum class FilterRouting { serial, parallel };
 enum class ModSource { none, lfo1, lfo2, filterEnvelope, envelope1, envelope2,
-                       velocity, key, modWheel, aftertouch, amplitudeEnvelope };
-enum class ModDestination { pitch, cutoff1, cutoff2, pulseWidth, oscillatorMix, amplitude, pan };
+                       velocity, key, modWheel, aftertouch, amplitudeEnvelope, arpeggiator };
+enum class ModDestination { pitch, cutoff1, cutoff2, pulseWidth, oscillatorMix, amplitude, pan,
+    wavetablePosition1, wavetablePosition2, wavetablePosition3, classicShape1, classicShape2, classicShape3 };
 struct ModSlot {
     ModSource source = ModSource::none;
     ModDestination destination = ModDestination::cutoff1;
@@ -24,6 +28,18 @@ struct Patch {
     double oscillatorMix = 0.5, detuneCents = 7.0, pulseWidth = 0.5;
     double oscillator1Semitones = 0.0, oscillator2Semitones = 0.0, pulseWidth2 = 0.5;
     double subLevel = 0.0, noiseLevel = 0.0;
+    Waveform oscillator3 = Waveform::saw;
+    std::array<std::uint8_t, 3> wavetableIds{}, classicWaveIds{};
+    std::array<double, 3> classicShapes{};
+    std::array<double, 3> wavetablePositions{};
+    std::array<bool, 3> wavetableInterpolation{{true, true, true}};
+    double oscillator3Level = 0.0, oscillator3Semitones = 0.0, oscillator3DetuneCents = 0.0;
+    double ringModLevel = 0.0, oscillator12Level = 1.0;
+    FmMode fmMode = FmMode::off;
+    double fmAmount = 0.0;
+    bool oscillatorSync = false;
+    UnisonCount unison = UnisonCount::one;
+    double unisonDetuneCents = 12.0, unisonStereoSpread = 0.7, unisonPhaseSpread = 0.75;
     double cutoffHz = 5000.0, resonanceQ = 0.707, gain = 0.18;
     FilterMode filter1Mode = FilterMode::lowpass12;
     FilterMode filter2Mode = FilterMode::bypass;
@@ -37,8 +53,9 @@ struct Patch {
     EnvelopeSettings filterEnvelope{0.005, 0.25, 0.0, 0.2};
     std::array<EnvelopeSettings, 2> modulationEnvelopes{};
     std::array<LfoSettings, 2> lfos{};
-    std::array<ModSlot, 8> modulation{};
+    std::array<ModSlot, 32> modulation{};
     EffectsSettings effects;
+    ArpSettings arpeggiator;
 };
 
 inline void sanitize(EnvelopeSettings& env) {
@@ -63,6 +80,10 @@ inline EffectsSettings sanitized(EffectsSettings fx) {
     return fx;
 }
 inline Patch sanitized(Patch patch, double sampleRate) {
+    for (auto& identity : patch.classicWaveIds) identity = std::min<std::uint8_t>(identity, 63);
+    for (auto& shape : patch.classicShapes) shape = bounded(shape, 0, 1, 0);
+    for (auto& identity : patch.wavetableIds) identity = std::min<std::uint8_t>(identity, 99);
+    for (auto& position : patch.wavetablePositions) position = bounded(position, 0, 1, 0);
     patch.oscillatorMix = bounded(patch.oscillatorMix, 0.0, 1.0, 0.5);
     patch.detuneCents = bounded(patch.detuneCents, -100.0, 100.0, 0.0);
     patch.pulseWidth = bounded(patch.pulseWidth, 0.05, 0.95, 0.5);
@@ -71,6 +92,16 @@ inline Patch sanitized(Patch patch, double sampleRate) {
     patch.oscillator2Semitones = bounded(patch.oscillator2Semitones, -96.0, 96.0, 0.0);
     patch.subLevel = bounded(patch.subLevel, 0.0, 1.0, 0.0);
     patch.noiseLevel = bounded(patch.noiseLevel, 0.0, 1.0, 0.0);
+    patch.oscillator3Level = bounded(patch.oscillator3Level, 0.0, 1.0, 0.0);
+    patch.oscillator3Semitones = bounded(patch.oscillator3Semitones, -48.0, 48.0, 0.0);
+    patch.oscillator3DetuneCents = bounded(patch.oscillator3DetuneCents, -100.0, 100.0, 0.0);
+    patch.ringModLevel = bounded(patch.ringModLevel, 0.0, 1.0, 0.0);
+    patch.fmAmount = bounded(patch.fmAmount, 0.0, 48.0, 0.0);
+    patch.oscillator12Level = bounded(patch.oscillator12Level, 0.0, 1.0, 1.0);
+    if (static_cast<int>(patch.unison) < 1 || static_cast<int>(patch.unison) > 8) patch.unison = UnisonCount::one;
+    patch.unisonDetuneCents = bounded(patch.unisonDetuneCents, 0.0, 100.0, 12.0);
+    patch.unisonStereoSpread = bounded(patch.unisonStereoSpread, 0.0, 1.0, 0.7);
+    patch.unisonPhaseSpread = bounded(patch.unisonPhaseSpread, 0.0, 1.0, 0.75);
     patch.cutoffHz = bounded(patch.cutoffHz, 20.0, sampleRate * 0.45, 1000.0);
     patch.cutoff2Hz = bounded(patch.cutoff2Hz, 20.0, sampleRate * 0.45, 1200.0);
     patch.resonanceQ = bounded(patch.resonanceQ, 0.5, 10.0, 0.707);
@@ -89,6 +120,7 @@ inline Patch sanitized(Patch patch, double sampleRate) {
     }
     for (auto& slot : patch.modulation) slot.amount = bounded(slot.amount, -48.0, 48.0, 0.0);
     patch.effects = sanitized(patch.effects);
+    patch.arpeggiator = sanitized(patch.arpeggiator);
     return patch;
 }
 } // namespace virion

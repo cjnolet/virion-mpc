@@ -2,7 +2,7 @@
 
 Virion is a faithful recreation of the Virus TI DSP for native CPU platforms on x86 and ARM architectures, targeting standalone Akai MPC hardware and desktop VST3. Its goal is to provide the same level of sonic closeness as DSP emulators like OSTirus at a fraction of the CPU cost. Virion can also read and write Virus TI patches.
 
-**There is no installable MPC or VST3 plugin yet.** The portable native engine now renders a complete subtractive signal path: 16 voices, dual oscillators plus sub/noise, two routable multimode filters, four ADSR envelopes per voice, two LFOs, eight modulation slots, and stereo distortion/chorus/delay/reverb. It also has sustain, pitch bend, sample-accurate events, control smoothing, native preset save/load and Virus TI SysEx/MIDI bank import. Native SysEx playback maps a subset with approximations; full Virus sound compatibility and reduced MPC CPU usage have not been demonstrated.
+**There is no installable MPC or VST3 plugin yet.** The portable native engine now renders a complete subtractive signal path: 16 voices, dual oscillators plus sub/noise, two routable multimode filters, four ADSR envelopes per voice, two LFOs, 32 modulation slots, and stereo distortion/chorus/delay/reverb. It also has sustain, pitch bend, sample-accurate events, control smoothing, native preset save/load and Virus TI SysEx/MIDI bank import. Native SysEx playback maps a subset with approximations; full Virus sound compatibility and reduced MPC CPU usage have not been demonstrated.
 
 ## Build the synth prototype
 
@@ -87,4 +87,26 @@ The full check compares all 130 generated lookup entries with the supplied image
 4. Compare single oscillator/filter patches with a running reference engine before claiming sound compatibility.
 5. Expand Virus parameter translation and remaining synthesis modes, modulation and effects incrementally.
 
-Firmware, preset payloads, waveform dumps, raw disassembly, compiled binaries and downloaded vendor source are excluded from this repository. Generated interface images are mockups; MPC host framing remains illustrative until verified on a running device.
+Firmware, waveform dumps, raw disassembly, compiled binaries and downloaded vendor source are excluded from this repository. The user-selected TI EDM preset banks are included under `presets/` as the default library; native playback validation is in progress. Generated interface images are mockups; MPC host framing remains illustrative until verified on a running device.
+
+## TI2 comparison tools
+
+See [comparison/README.md](comparison/README.md) for shared native/MIDI stimuli,
+24-bit exports, explicit Ostirus parameter mappings, audio difference reports
+and repeated CPU benchmarks. Triangle oscillators are also available. These tools
+do not establish complete TI2 synthesis/preset compatibility or CPU savings at
+equivalent sound. Firmware and downloaded reference software remain local.
+
+Current validation, CPU baselines and outstanding compatibility work are recorded
+in [the comparison checkpoint](docs/comparison-status.md).
+
+The [default preset library](presets/README.md) now contains both TI EDM banks
+and an index of all 256 patches. Native playback remains pending validation.
+
+Native expansion now includes oscillator 3, stereo unison, ring/FM/sync,
+32 modulation routes, a sample-based 100-slot wavetable player, classic spectral
+morphing, and a native TI-pattern arpeggiator. Both default MIDI banks parse in
+C++ without Python. These components do not yet make all EDM patches play with
+correct TI2 sound: complete parameter conversion and several oscillator/effect
+models remain unfinished. Sampled wave resources stay local under their
+personal-use terms. See [sample archive findings](docs/research/sampled-wavetables.md).

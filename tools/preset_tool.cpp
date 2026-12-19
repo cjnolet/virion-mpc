@@ -1,6 +1,7 @@
 #include "virion/preset_io.hpp"
 #include "virion/presets.hpp"
 #include "patch_files.hpp"
+#include "virion/virus_bank.hpp"
 #include <fstream>
 #include <iostream>
 
@@ -62,10 +63,16 @@ int main(int argc, char** argv) {
         if (!saved || !output) { std::cerr << "Preset write failed\n"; return 1; }
         return 0;
     }
+    if (argc == 3 && std::string(argv[1]) == "bank-info") {
+        std::ifstream input(argv[2], std::ios::binary); std::vector<virion::VirusPreset> presets; std::string error;
+        if (!virion::loadVirusBank(input, presets, &error)) { std::cerr << error << '\n'; return 1; }
+        for (const auto& preset : presets) std::cout << static_cast<int>(preset.program) << '\t' << preset.name << '\n';
+        std::cout << presets.size() << " validated TI presets; native sound mapping pending\n"; return 0;
+    }
     if (argc == 3 && std::string(argv[1]) == "validate") {
         std::ifstream input(argv[2]); virion::Patch patch; std::string error;
         if (!virion::loadPreset(input, patch, &error)) { std::cerr << error << '\n'; return 1; }
         std::cout << "Valid Virion native preset\n"; return 0;
     }
-    std::cerr << "Usage: preset-tool list | save NAME FILE | validate FILE | list-virus FILE | report-virus FILE INDEX | convert-virus FILE INDEX OUT.virion | extract-virus FILE INDEX OUT.syx\n"; return 1;
+    std::cerr << "Usage: preset-tool list | save NAME FILE | validate FILE | bank-info MIDI_OR_SYSEX | list-virus FILE | report-virus FILE INDEX | convert-virus FILE INDEX OUT.virion | extract-virus FILE INDEX OUT.syx\n"; return 1;
 }

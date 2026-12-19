@@ -1,0 +1,32 @@
+{
+  "device_model": "TI2",
+  "notes": "Example only. Supply a complete reviewed init patch mapping before drawing sound-matching conclusions. Raw values are normalized 0..1; envelope times and cutoff have not been calibrated.",
+  "common": {
+    "Ch 1 Master Volume": 1.0,
+    "Ch 1 Channel Volume": 1.0,
+    "Ch 1 Patch Volume": 0.7874015748031497,
+    "Ch 1 Oscillator Balance": 0.0,
+    "Ch 1 Oscillator 1 Model": 0.0,
+    "Ch 1 Oscillator 1 Detune In Semitones": 0.5,
+    "Ch 1 Oscillator 1 Keyfollow": 0.7559055118110236,
+    "Ch 1 Oscillator 1 Wave Select": 0.0,
+    "Ch 1 Amplifier Envelope/Attack": 0.0,
+    "Ch 1 Amplifier Envelope/Sustain": 1.0,
+    "Ch 1 Amplifier Envelope/Sustain Slope": 0.5039370078740157,
+    "Ch 1 Amplifier Envelope/Release": 0.031496062992125984,
+    "Ch 1 Filter 1 Cutoff": 1.0,
+    "Ch 1 Filter 2 Cutoff": 1.0,
+    "Ch 1 Filter 1 Resonance": 0.0,
+    "Ch 1 Filter 2 Resonance": 0.0,
+    "Ch 1 Chorus/Mix": 0.0,
+    "Ch 1 Delay Mode": 0.0,
+    "Ch 1 Reverb/Mode": 0.0,
+    "Ch 1 Unison Mode": 0.0,
+    "Ch 1 Arpeggiator Mode": 0.0
+  },
+  "cases": {
+    "sine-60": {"Ch 1 Oscillator 1 Waveform Shape": 0.0},
+    "saw-60": {"Ch 1 Oscillator 1 Waveform Shape": 0.5039370078740157},
+    "pulse-60": {"Ch 1 Oscillator 1 Waveform Shape": 1.0}
+  }
+}

@@ -187,6 +187,14 @@ int main() {
         realtime.render(left.data(), right.data(), left.size());
         realtime.noteOff(40 + i % 40);
     }
+    auto expanded = fullPatch(); expanded.unison = virion::UnisonCount::eight;
+    expanded.oscillator3Level = .3; expanded.oscillator3 = virion::Waveform::triangle;
+    expanded.oscillatorSync = true; expanded.fmMode = virion::FmMode::linear; expanded.fmAmount = .5;
+    expanded.arpeggiator.mode = virion::ArpMode::up; expanded.arpeggiator.pattern = 0;
+    expanded.arpeggiator.userLength = 2;
+    check(realtime.setPatch(expanded), "advanced user-arp patch configures");
+    realtime.noteOn(60, 100); realtime.noteOn(64, 100);
+    for (int i = 0; i < 128; ++i) realtime.render(left.data(), right.data(), left.size());
     realtime.setPatch(fullPatch()); realtime.allNotesOff(); realtime.panic();
     trackAllocations = false;
     check(allocations == 0, "render, events, patch edits and panic do not allocate");

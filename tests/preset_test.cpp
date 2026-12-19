@@ -18,6 +18,30 @@ void rejected(const std::string& text) {
 }
 }
 int main() {
+    // Both branches published earlier schemas: retain the independent controls
+    // from main and accept files written before those fields existed.
+    for (const bool advanced : {false, true}) {
+        virion::Patch patch;patch.pulseWidth=.25;patch.pulseWidth2=.75;
+        patch.oscillator1Semitones=72;patch.oscillator2Semitones=-72;
+        std::ostringstream document;document << "VirionPatch " << (advanced ? 2 : 1) << '\n';
+        virion::detail::visitPatch(patch,[&](const auto& name,auto& field) {
+            document << name << ' ' << static_cast<double>(field) << '\n';
+        },advanced);
+        virion::Patch loaded;std::istringstream current(document.str());
+        check(virion::loadPreset(current,loaded),"both schemas preserve independent controls");
+        check(loaded.oscillator1Semitones==72 && loaded.oscillator2Semitones==-72 && loaded.pulseWidth2==.75,
+            "import tuning range and second pulse width preserved");
+        std::istringstream rows(document.str());std::ostringstream earlier;std::string line;
+        while(std::getline(rows,line)) {
+            if(line.rfind("pulseWidth2 ",0)==0 || (!advanced &&
+                (line.rfind("oscillator1Semitones ",0)==0 || line.rfind("oscillator2Semitones ",0)==0))) continue;
+            earlier << line << '\n';
+        }
+        std::istringstream previous(earlier.str());
+        check(virion::loadPreset(previous,loaded),"earlier schemas remain readable");
+        check(loaded.pulseWidth2==.25,"earlier shared pulse width retained");
+        if(!advanced) check(loaded.oscillator1Semitones==0 && loaded.oscillator2Semitones==0,"earlier tuning defaults retained");
+    }
     for (const auto name : virion::presets::names) {
         auto patch = virion::presets::make(name);
         patch.modulation[7] = {virion::ModSource::amplitudeEnvelope, virion::ModDestination::amplitude, 0.3};
