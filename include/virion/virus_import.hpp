@@ -97,11 +97,12 @@ inline VirusImport importVirusSingle(const VirusSingle& source) {
     patch.amplitudeVelocityAmount = bipolar(get(188));
     if(patch.amplitudeVelocityAmount!=0) warn("Nonzero Virus amp-velocity depth uses a native linear sensitivity curve; TI depth law remains uncalibrated.");
     patch.ti2Amplitude=true;
+    patch.ti2FilterEnvelope=true;
+    for(std::size_t i=0;i<5;++i)patch.ti2FilterEnvelopeControls[i]=static_cast<std::uint8_t>(get(54+i));
     for(std::size_t i=0;i<5;++i)patch.ti2AmplitudeControls[i]=static_cast<std::uint8_t>(get(59+i));
     warn("TI2 amplitude controls retained; installing the private envelope resource enables recovered native amplitude stages (full voice matching remains unverified).");
     patch.amplitude = envelope(59); patch.filterEnvelope = envelope(54);
-    if (source.parameters[57] != 64 || source.parameters[62] != 64)
-        warn("Envelope sustain-time/slope is not reproduced.");
+    warn("TI2 filter-envelope controls retained; installing the private envelope resource enables recovered native filter attack, decay, sustain, slope and release (modulation depth and routing remain approximate).");
     patch.cutoffHz = cutoff(get(40));
     const unsigned cutoff2Value = get(41);
     patch.cutoff2Hz = get(160) ? patch.cutoffHz * std::exp2((static_cast<double>(cutoff2Value) - 64.0) / 12.0) : cutoff(cutoff2Value);
@@ -110,6 +111,7 @@ inline VirusImport importVirusSingle(const VirusSingle& source) {
     const unsigned routing = get(53);
     patch.ti2Serial6=routing==1;
     patch.ti2ClassicFilters=source.parameters[51]<8 && source.parameters[52]<4 && routing<3 && source.parameters[49]==0;
+    patch.ti2ParallelMix=routing==2 && source.parameters[51]<4 && source.parameters[52]<4 && source.parameters[49]==0;
     patch.filterRouting = routing >= 2 ? FilterRouting::parallel : FilterRouting::serial;
     patch.filterBalance = normal(get(48));
     if (routing == 3) warn("Split routing is approximated by parallel filters without oscillator/channel separation.");

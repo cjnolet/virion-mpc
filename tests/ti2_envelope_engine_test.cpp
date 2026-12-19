@@ -51,6 +51,19 @@ int main(){
     auto partial=saved.str();const auto line=partial.find("ti2Amplitude0 ");
     partial.erase(line,partial.find('\n',line)-line+1);std::istringstream partialInput(partial);
     check(!loadPreset(partialInput,loaded),"partial raw control groups are rejected");
+    patch.ti2FilterEnvelope=true;patch.ti2FilterEnvelopeControls={32,64,32,48,96};
+    std::ostringstream filterSaved;check(savePreset(filterSaved,patch),"raw filter controls serialize");
+    std::istringstream filterInput(filterSaved.str());
+    check(loadPreset(filterInput,loaded)&&loaded.ti2FilterEnvelope &&
+        loaded.ti2FilterEnvelopeControls==patch.ti2FilterEnvelopeControls,"filter controls survive native preset round trip");
+    std::istringstream filterRows(filterSaved.str());std::ostringstream filterOld;
+    while(std::getline(filterRows,row))if(row.rfind("ti2FilterEnvelope",0)!=0)filterOld<<row<<'\n';
+    std::istringstream filterOldInput(filterOld.str());
+    check(loadPreset(filterOldInput,oldPatch)&&!oldPatch.ti2FilterEnvelope,"older presets retain legacy filter envelope");
+    auto filterPartial=filterSaved.str();const auto filterLine=filterPartial.find("ti2FilterEnvelope0 ");
+    filterPartial.erase(filterLine,filterPartial.find('\n',filterLine)-filterLine+1);std::istringstream filterPartialInput(filterPartial);
+    check(!loadPreset(filterPartialInput,loaded),"partial filter control group fails atomically");
+    patch.ti2FilterEnvelope=false;
     Engine a,b;auto resource=tables();
     check(a.setTI2EnvelopeTables(resource),"valid native resource installs");
     const auto originalResource=resource;resource.attack.fill(1);
@@ -73,5 +86,26 @@ int main(){
     a.prepare(44100);check(a.sampleRate()==44100,"validated second sample rate prepares");
     auto invalid=originalResource;invalid.decay[0]=-1;
     check(!a.setTI2EnvelopeTables(invalid),"invalid signed resources rejected");
+    // The filter envelope must reach audible cutoff modulation, not just metadata.
+    Engine fa,fb,legacy;const auto filterResource=tables();
+    check(fa.setTI2EnvelopeTables(filterResource)&&fb.setTI2EnvelopeTables(filterResource)&&
+        legacy.setTI2EnvelopeTables(filterResource),"filter envelope resources install");
+    Patch fp;fp.oscillator1=fp.oscillator2=Waveform::saw;fp.cutoffHz=200;
+    fp.filterEnvelopeOctaves=4;fp.amplitude={0,0,1,0};fp.ti2FilterEnvelope=true;
+    fp.ti2FilterEnvelopeControls={64,96,32,32,96};
+    check(fa.setPatch(fp)&&fb.setPatch(fp),"recovered filter envelope patch configures");
+    fp.ti2FilterEnvelope=false;check(legacy.setPatch(fp),"legacy comparison patch configures");
+    fa.noteOn(69,100);fb.noteOn(69,100);legacy.noteOn(69,100);
+    std::vector<float> ll(size),lr(size);
+    allocation_probe::allocations=0;allocation_probe::trackAllocations=true;
+    fa.render(al.data(),ar.data(),size);
+    for(unsigned i=0;i<size;){const unsigned n=std::min(37u,size-i);fb.render(bl.data()+i,br.data()+i,n);i+=n;}
+    allocation_probe::trackAllocations=false;
+    legacy.render(ll.data(),lr.data(),size);
+    check(allocation_probe::allocations==0&&al==bl&&ar==br,"filter-envelope rendering is allocation-free and host-block invariant");
+    check(al!=ll,"recovered filter envelope changes audible filter output");
+    const auto filterParameters=ti2::filterEnvelopeParameters(filterResource,{0,0,127,64,0},0x3e8000);
+    env.configure(filterParameters);env.start();for(unsigned i=0;i<16;++i)last=env.process();
+    check(last==8388607.0/8388608.0,"filter attack reaches its distinct full-scale firmware target");
     std::cout<<"PASS: audible TI2 stages, slopes, retrigger, lifecycle, preset controls, blocks, allocation and rates\n";
 }

@@ -21,6 +21,11 @@ virion::VirusSingle source() {
 }
 int main() {
     using namespace virion;
+    auto parallelProfile=source();parallelProfile.parameters[53]=2;
+    check(importVirusSingle(parallelProfile).patch.ti2ParallelMix,"unsaturated classic parallel profile retained");
+    parallelProfile.parameters[51]=4;check(!importVirusSingle(parallelProfile).patch.ti2ParallelMix,"analog mixer excluded from classic gain adapter");
+    parallelProfile.parameters[51]=0;parallelProfile.parameters[49]=1;
+    check(!importVirusSingle(parallelProfile).patch.ti2ParallelMix,"saturation mixer excluded from classic gain adapter");
     auto profile=source();profile.parameters[53]=1;
     check(importVirusSingle(profile).patch.ti2ClassicFilters && importVirusSingle(profile).patch.ti2Serial6,"classic Serial 6 profile retained");
     profile.parameters[51]=4;check(importVirusSingle(profile).patch.filter1Mode==FilterMode::analog1,"Analog 1 Pole preserved without lowpass aliasing");

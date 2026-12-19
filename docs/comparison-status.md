@@ -1,5 +1,18 @@
 # TI2 comparison checkpoint
 
+## Current recovered DSP checkpoint
+
+All 256 EDM presets have full native/reference fixture measurements. The latest
+native candidate adds recovered filter envelopes and a scoped nonlinear parallel
+balance adapter. Median spectral error improves from 25.24 to 22.39 dB; full equality still
+fails, with 217 different fixtures and 39 inconclusive due to clipping. Native
+clipping presets increase from 11 to 13. See the
+[integration report](research/ti2-dsp-campaign-integration.md) and
+[strict equality audit](research/edm-native-parity-audit.json).
+The [second independent-agent campaign](research/edm-experiment-campaign-v2.md)
+uses a frozen earlier baseline; its ledger states actual completion counts.
+The development checkpoints below are historical.
+
 ## Firmware-internal 100-agent campaign
 
 All 100 distinct experiment workers completed 20 DSP families at five settings each,

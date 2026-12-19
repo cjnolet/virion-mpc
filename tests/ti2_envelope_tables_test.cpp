@@ -20,6 +20,10 @@ int main(){
     check(attackCoefficient(tables,4,0x400000)==124 && attackCoefficient(tables,5,0x400000)==123,
         "quarter-index interpolation and identity rate scale");
     check(fallingCoefficient(tables,5,0x3e8000)==-60,"negative coefficient floors after negation");
+    check(filterAttackCoefficient(tables,0,0x400000)==0x7fffff &&
+        filterAttackCoefficient(tables,5,0x400000)==30,"filter attack uses falling table and immediate-zero endpoint");
+    check(filterSustainTarget(0)==256 && filterSustainTarget(4)==264464 &&
+        filterSustainTarget(127)==0x7fffff,"filter sustain expands linearly and saturates");
     auto maximum=tables;maximum.attack.fill(0x7fffff);
     check(attackCoefficient(maximum,0,0x4406f7)==0x7fffff,"data-word transfer saturates at faster rate scale");
     check(sustainTarget(tables,0)==256 && sustainTarget(tables,4)==137399,"expanded sustain coordinate and positive target floor");

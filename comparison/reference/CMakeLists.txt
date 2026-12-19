@@ -63,3 +63,11 @@ endif()
 add_executable(ti2-analog-controls-check analog_controls_check.cpp)
 target_include_directories(ti2-analog-controls-check PRIVATE "${CMAKE_CURRENT_LIST_DIR}/../../include")
 target_link_libraries(ti2-analog-controls-check PRIVATE dsp56kEmu)
+
+add_executable(ti2-filter-envelope-controls-check filter_envelope_controls_check.cpp)
+target_include_directories(ti2-filter-envelope-controls-check PRIVATE "${CMAKE_CURRENT_LIST_DIR}/../../include")
+target_link_libraries(ti2-filter-envelope-controls-check PRIVATE dsp56kEmu)
+
+add_executable(ti2-filter-balance-check filter_balance_check.cpp)
+target_include_directories(ti2-filter-balance-check PRIVATE "${CMAKE_CURRENT_LIST_DIR}/../../include")
+target_link_libraries(ti2-filter-balance-check PRIVATE dsp56kEmu)

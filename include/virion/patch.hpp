@@ -49,7 +49,7 @@ struct Patch {
     double cutoff2Hz = 1200.0, resonance2Q = 0.707;
     FilterRouting filterRouting = FilterRouting::serial;
     double filterBalance = 0.5;
-    bool ti2ClassicFilters=true,ti2Serial6=false;
+    bool ti2ClassicFilters=true,ti2Serial6=false,ti2ParallelMix=false;
     std::uint8_t analogDriveRaw=64;
     // Cutoff modulation units are octaves; key tracking 1 follows semitones 1:1.
     double filterEnvelopeOctaves = 0.0, keyTracking = 0.0, velocityToCutoff = 0.0;
@@ -59,6 +59,9 @@ struct Patch {
     // Used when the host installs the user's TI2 envelope resource.
     bool ti2Amplitude=false;
     std::array<std::uint8_t,5> ti2AmplitudeControls{{0,0,127,64,0}};
+    // Filter controls use distinct attack/sustain laws with the same private resource.
+    bool ti2FilterEnvelope=false;
+    std::array<std::uint8_t,5> ti2FilterEnvelopeControls{{0,0,0,64,0}};
     EnvelopeSettings filterEnvelope{0.005, 0.25, 0.0, 0.2};
     std::array<EnvelopeSettings, 2> modulationEnvelopes{};
     std::array<LfoSettings, 2> lfos{};
@@ -124,6 +127,7 @@ inline Patch sanitized(Patch patch, double sampleRate) {
     patch.filterBalance = bounded(patch.filterBalance, 0.0, 1.0, 0.5);
     patch.pan = bounded(patch.pan, -1.0, 1.0, 0.0);
     for(auto& raw:patch.ti2AmplitudeControls)raw=std::min(raw,std::uint8_t{127});
+    for(auto& raw:patch.ti2FilterEnvelopeControls)raw=std::min(raw,std::uint8_t{127});
     sanitize(patch.amplitude); sanitize(patch.filterEnvelope);
     for (auto& env : patch.modulationEnvelopes) sanitize(env);
     for (auto& lfo : patch.lfos) {

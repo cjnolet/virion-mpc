@@ -305,3 +305,45 @@ and records its hash. Version 2 filter resources enable all four analog pole mod
 control/sample/dither kernels; missing analog resources reject the patch. Split
 routing and separate saturation combinations remain partly approximate.
 See [filter integration and validation](../docs/research/ti2-filter-integration.md).
+
+## Complete-bank fixture equality audit
+
+Use the same hashed EDM sources and events when evaluating new native kernels.
+After rendering the whole bank, run:
+
+```sh
+python comparison/verify_bank_parity.py \
+  --reference build/edm-reference-envelope-full/reference-manifest.json \
+  --candidate build/edm-native-candidate/native-comparison.json \
+  --bank private/edm --output build/edm-native-candidate/parity-audit.json
+```
+
+The audit returns 1 when the fixture fails exact decoded PCM equality and 2 for
+invalid evidence. It checks the entire bank, source/audio/event hashes, reference
+calibration, rate/length and absence of fitting. It records mismatched sample
+counts, the first differing frame/channel and maximum error. Silence or clipping
+makes a case inconclusive even when PCM agrees. A successful audit establishes
+only that recorded fixture; it does not establish all-note/controller or hardware
+sound equivalence. Aggregate spectral/envelope improvements alone cannot pass it.
+
+Version 3 filter resources additionally enable a scoped nonlinear parallel-balance
+adapter for unsaturated classic parallel imports. Generate with
+`research/extract_filter_tables.py ... --version 3`. The existing envelope resource
+also enables recovered filter-specific envelope controls on newly imported patches.
+See [DSP integration and all-bank results](../docs/research/ti2-dsp-campaign-integration.md)
+for the component checks and remaining sound mismatches.
+
+`build/benchmark` accepts the same trailing `--ti2-envelopes` and `--ti2-filters`
+resource flags as `render-sequence`. Use these flags when measuring recovered
+native DSP; omitting them measures the earlier approximations and cannot describe
+the current audible path. Output records resource activation/version. Resource
+loading, setup and one second of sounding warmup remain outside the measured
+region. Run performance trials serially after experiment workers finish; keep
+same-patch sound errors alongside any CPU numbers.
+
+After all 100 campaign references exist, evaluate a frozen improved renderer with
+`comparison/evaluate_campaign_candidate.py --campaign PRIVATE_CAMPAIGN --renderer
+FROZEN_RENDERER --filter-library PRIVATE_FILTERS --output PRIVATE_AUDIO_DIR --report
+NUMERIC_REPORT.json`. It validates all source/event/reference/resource hashes
+before rendering and requires the full 100-case campaign. Its authored probes
+are separate from the 256-preset EDM-bank fixture.

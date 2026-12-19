@@ -58,6 +58,8 @@ public:
             if(!valid(tables.analogResonance)||!valid(tables.analogWarp)||!valid(tables.exponential))return false;
             if(std::any_of(tables.exponential.begin(),tables.exponential.end(),[](auto v){return v<=0;}))return false;
         } else if(analogFilterMode(patch_.filter1Mode)||analogFilterMode(patch_.filter2Mode))return false;
+        if(tables.hasParallelMix && (!valid(tables.balanceCurve)||!valid(tables.parallelProfile)||
+            int64_t(tables.parallelProfile[0])*2+tables.parallelProfile[1]<=0))return false;
         ti2FilterTables_=tables;ti2FiltersLoaded_=true;
         for(auto& voice:voices_)for(auto& lane:voice.lanes){lane.filter1={};lane.filter2={};}
         return true;
@@ -87,7 +89,9 @@ public:
             patch.filter2Mode != patch_.filter2Mode || patch.filterRouting != patch_.filterRouting ||
             patch.ti2ClassicFilters!=patch_.ti2ClassicFilters || patch.ti2Serial6!=patch_.ti2Serial6;
         const bool envelopeChanged=patch.ti2Amplitude!=patch_.ti2Amplitude ||
-            patch.ti2AmplitudeControls!=patch_.ti2AmplitudeControls;
+            patch.ti2AmplitudeControls!=patch_.ti2AmplitudeControls ||
+            patch.ti2FilterEnvelope!=patch_.ti2FilterEnvelope ||
+            patch.ti2FilterEnvelopeControls!=patch_.ti2FilterEnvelopeControls;
         patch_ = sanitized(patch, sampleRate_);
         refreshTI2Envelope();
         if(ti2TablesLoaded_ && envelopeChanged)panic();
@@ -120,14 +124,17 @@ public:
     }
 private:
     void refreshTI2Envelope() {
-        if(ti2TablesLoaded_)ti2Amplitude_=ti2::envelopeParameters(ti2Tables_,patch_.ti2AmplitudeControls,
-            sampleRate_==44100?0x4406f7:0x3e8000);
+        if(ti2TablesLoaded_) {
+            const auto scale=sampleRate_==44100?0x4406f7:0x3e8000;
+            ti2Amplitude_=ti2::envelopeParameters(ti2Tables_,patch_.ti2AmplitudeControls,scale);
+            ti2FilterEnvelope_=ti2::filterEnvelopeParameters(ti2Tables_,patch_.ti2FilterEnvelopeControls,scale);
+        }
     }
     ti2::AnalogDither analogDither_;
     ti2::FilterTables ti2FilterTables_{};
     bool ti2FiltersLoaded_=false;
     ti2::EnvelopeTables ti2Tables_{};
-    ti2::EnvelopeParameters ti2Amplitude_{};
+    ti2::EnvelopeParameters ti2Amplitude_{},ti2FilterEnvelope_{};
     bool ti2TablesLoaded_=false;
     void startVoice(int note, int velocity) {
         if (note < 0 || note > 127 || velocity < 0 || velocity > 127) return;
@@ -151,6 +158,7 @@ private:
             state.osc1.reset(phase); state.osc2.reset(phase); state.osc3.reset(phase); state.sub.reset(phase);
         }
         selected->envelope.configureTI2(ti2TablesLoaded_ && patch_.ti2Amplitude?&ti2Amplitude_:nullptr);
+        selected->filterEnvelope.configureTI2(ti2TablesLoaded_ && patch_.ti2FilterEnvelope?&ti2FilterEnvelope_:nullptr);
         selected->envelope.start(); selected->filterEnvelope.start();
         for (auto& env : selected->modEnvelopes) env.start();
     }
@@ -180,6 +188,9 @@ public:
     }
     // Overwrite separate L/R float buffers. No allocation, locks or file I/O.
     void render(float* left, float* right, std::size_t frames) {
+        const bool useParallelMix=ti2FiltersLoaded_ && ti2FilterTables_.hasParallelMix && patch_.ti2ParallelMix &&
+            patch_.ti2ClassicFilters && patch_.filterRouting==FilterRouting::parallel &&
+            !analogFilterMode(patch_.filter1Mode) && !analogFilterMode(patch_.filter2Mode);
         for (std::size_t i = 0; i < frames; ++i) {
             if (patch_.arpeggiator.mode != ArpMode::off)
                 arpeggiator_.tick(sampleRate_, tempo_, [this](bool on, int note, int velocity) {
@@ -189,6 +200,8 @@ public:
             for (std::size_t j = 0; j < c.size(); ++j) c[j] = controls_[j].next();
             const std::array<double, 2> lfo{{lfos_[0].process(patch_.lfos[0].waveform, c[lfoRate1], sampleRate_),
                 lfos_[1].process(patch_.lfos[1].waveform, c[lfoRate2], sampleRate_)}};
+            const auto parallelWeights=useParallelMix?ti2::parallelMixWeights(ti2FilterTables_,
+                int32_t(std::llround(c[balance]*127*65536))):std::array<double,2>{0,0};
             Stereo sum{};
             for (auto& voice : voices_) {
                 if (!voice.envelope.active() && voice.fade == 0.0) continue;
@@ -238,7 +251,8 @@ public:
                         double filtered = 0.0;
                         if (patch_.filterRouting == FilterRouting::parallel) {
                             const double second = lane.filter2.process(input, patch_.filter2Mode);
-                            filtered = first + c[balance] * (second - first);
+                            if(useParallelMix)filtered=parallelWeights[0]*first+parallelWeights[1]*second;
+                            else filtered = first + c[balance] * (second - first);
                         } else filtered = lane.filter2.process(first, patch_.filter2Mode);
                         sample.left += filtered * lane.panLeft;
                         sample.right += filtered * lane.panRight;

@@ -16,7 +16,9 @@ namespace detail {
 template<class Visitor> void visitPatch(Patch& patch, Visitor visit, bool advanced = true) {
 #define VIRION_FIELD(field) visit(#field, patch.field)
     if (advanced) {
-        VIRION_FIELD(ti2ClassicFilters);VIRION_FIELD(ti2Serial6);VIRION_FIELD(analogDriveRaw);
+        VIRION_FIELD(ti2ClassicFilters);VIRION_FIELD(ti2Serial6);VIRION_FIELD(ti2ParallelMix);VIRION_FIELD(analogDriveRaw);
+        VIRION_FIELD(ti2FilterEnvelope);
+        for(std::size_t i=0;i<5;++i)visit("ti2FilterEnvelope"+std::to_string(i),patch.ti2FilterEnvelopeControls[i]);
         VIRION_FIELD(ti2Amplitude);
         for(std::size_t i=0;i<5;++i)visit("ti2Amplitude"+std::to_string(i),patch.ti2AmplitudeControls[i]);
         VIRION_FIELD(subWaveform);
@@ -170,8 +172,11 @@ inline bool loadPreset(std::istream& input, Patch& destination, std::string* err
     if(advanced && !seen.count("analogDriveRaw"))--expected;
     if(advanced && !seen.count("ti2ClassicFilters"))--expected;
     if(advanced && !seen.count("ti2Serial6"))--expected;
+    if(advanced && !seen.count("ti2ParallelMix"))--expected;
     if(advanced && !seen.count("ti2Amplitude") &&
        std::none_of(seen.begin(),seen.end(),[](const auto& key){return key.rfind("ti2Amplitude",0)==0;}))expected-=6;
+    if(advanced && !seen.count("ti2FilterEnvelope") &&
+       std::none_of(seen.begin(),seen.end(),[](const auto& key){return key.rfind("ti2FilterEnvelope",0)==0;}))expected-=6;
     if (seen.size() != expected) return fail("Incomplete preset");
     destination = sanitized(candidate, 192000.0);
     if (error) error->clear();

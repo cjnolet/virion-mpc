@@ -1,5 +1,6 @@
 """Exercise the actual patch and rendering tools with an original synthetic dump."""
 import pathlib
+import json
 import struct
 import subprocess
 import tempfile
@@ -9,6 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 PRESET = ROOT / "build/preset-tool"
 RENDER = ROOT / "build/render-demo"
 SEQUENCE = ROOT / "build/render-sequence"
+BENCHMARK = ROOT / "build/benchmark"
 
 
 def run(*args, success=True):
@@ -120,6 +122,19 @@ def main():
         run(SEQUENCE,analog_direct,analog_source,events,48000,24000,256,'--ti2-filters',analog_resource)
         run(SEQUENCE,analog_converted,analog_native,events,48000,24000,37,'--ti2-filters',analog_resource)
         assert analog_direct.read_bytes()==analog_converted.read_bytes()
+        parallel_resource=work/'parallel.tables'
+        parallel_resource.write_text(analog_resource.read_text().replace('VirionFilterTables 2','VirionFilterTables 3')+
+            '\nbalanceCurve\n'+' '.join(str(min(8388607,-8388608+2097152*i)) for i in range(9))+
+            '\nparallelProfile\n1048576 2097152 0 2097152 -1048576 0\n')
+        run(SEQUENCE,combined,midi,events,48000,24000,256,'--ti2-filters',parallel_resource,'--ti2-envelopes',resource)
+        run(SEQUENCE,combined_native,native,events,48000,24000,37,'--ti2-envelopes',resource,'--ti2-filters',parallel_resource)
+        assert combined.read_bytes()==combined_native.read_bytes()
+        timed=run(BENCHMARK,'init',48000,256,1,1,1,'--ti2-envelopes',resource,'--ti2-filters',parallel_resource)
+        cpu=json.loads(timed.stdout)
+        assert cpu['ti2_envelope_resource'] and cpu['ti2_filter_resource_version']==3
+        assert len(cpu['trials'])==1 and cpu['trials'][0]['active_voices']==1 and cpu['trials'][0]['peak_final_block']>0
+        run(BENCHMARK,'init',96000,256,1,1,1,'--ti2-envelopes',resource,success=False)
+        run(BENCHMARK,'init',48000,256,1,1,1,'--ti2-filters',work/'missing.tables',success=False)
         damaged = bytearray(message)
         damaged[265] ^= 1
         syx.write_bytes(damaged)
