@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Build, verify and optionally package the real Virion standalone MPC plugin.
+
+Usage: .venv/bin/python tools/build_mpc.py --sdk /path/to/mpc-plugin-builder-sdk --package
+Requires a C++17 compiler, Pillow and the SDK's Zig toolchain.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parents[1]
+PROJECT=ROOT/'mpc/Virion'
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--sdk',type=Path,required=True)
+    parser.add_argument('--target',choices=['native','all'],default='all')
+    parser.add_argument('--package',action='store_true')
+    args=parser.parse_args();sdk=args.sdk.resolve()
+    if args.package and args.target!='all':parser.error('--package requires --target all')
+    if not (sdk/'framework/mpc_plugin.h').exists():parser.error('SDK framework not found')
+    (ROOT/'build').mkdir(exist_ok=True)
+    log=ROOT/'build/mpc-validation.txt'
+    compiler=shutil.which('c++') or shutil.which('g++')
+    if not compiler:parser.error('a C++17 compiler is required')
+    flags=['-std=c++17','-O2','-Wall','-Wextra','-Werror','-pedantic']
+    if platform.system()=='Darwin':
+        sdkroot=Path(subprocess.check_output(['xcrun','--show-sdk-path'],text=True).strip())
+        include=sdkroot/'usr/include/c++/v1'
+        if include.exists():flags+=['-isystem',str(include)]
+    env=os.environ.copy()
+    env['ZIG_GLOBAL_CACHE_DIR']=str(ROOT/'build/zig-global')
+    env['ZIG_LOCAL_CACHE_DIR']=str(ROOT/'build/zig-local')
+    def run(command):
+        result=subprocess.run([str(x) for x in command],cwd=ROOT,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        print(result.stdout,end='',flush=True)
+        with log.open('a') as output:output.write(result.stdout)
+        if result.returncode:raise subprocess.CalledProcessError(result.returncode,command)
+        return result.stdout
+    log.write_text('Virion MPC build and validation\n')
+    run([compiler,*flags,ROOT/'tools/dump_mpc_fields.cpp','-o',ROOT/'build/dump-mpc-fields'])
+    fields=subprocess.check_output([str(ROOT/'build/dump-mpc-fields')],text=True)
+    (ROOT/'build/mpc-fields.json').write_text(fields)
+    run([sys.executable,ROOT/'tools/configure_mpc.py',ROOT/'build/mpc-fields.json'])
+    run([sys.executable,ROOT/'tools/build_mpc_skin.py','--sdk',sdk])
+    run([sys.executable,sdk/'tools/build.py',PROJECT,'--target',args.target])
+    run([compiler,*flags,'-I'+str(sdk/'framework'),ROOT/'tests/mpc_adapter_test.cpp',ROOT/'tests/allocation_probe.cpp','-o',ROOT/'build/mpc-adapter-test'])
+    run([ROOT/'build/mpc-adapter-test'])
+    run([sys.executable,ROOT/'tests/mpc_skin_test.py'])
+    native=PROJECT/'build/native'/('virion.dylib' if platform.system()=='Darwin' else 'virion.dll' if platform.system()=='Windows' else 'virion.so')
+    host=sdk/'.sdk-tools'/('host_sim.exe' if platform.system()=='Windows' else 'host_sim')
+    run([host,native,'test','--seconds','3','--wav',ROOT/'build/virion-mpc-host.wav'])
+    if args.target=='all':
+        folder=PROJECT/'build/FreqHeads - VST - Virion'
+        # Preserve the framework's required notice with the compiled plugin.
+        shutil.copy2(PROJECT/'README.md',folder/'README.md')
+    if args.package:run([sys.executable,sdk/'tools/package.py',PROJECT])
+    print(f'Validation log: {log}')
+
+
+if __name__=='__main__':main()

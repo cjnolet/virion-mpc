@@ -2,7 +2,7 @@
 
 Virion aims to recreate the Virus TI DSP for native CPU platforms on x86 and ARM architectures, targeting standalone Akai MPC hardware and desktop VST3. Its goal is to provide the same level of sonic closeness as DSP emulators like OSTirus at a fraction of the CPU cost. Virion can also read and write Virus TI patches.
 
-**There is no installable MPC or VST3 plugin yet.** The portable native engine now renders a complete subtractive signal path: 16 voices, dual oscillators plus sub/noise, two routable multimode filters, four ADSR envelopes per voice, two LFOs, 32 modulation slots, and stereo distortion/chorus/delay/reverb. It also has sustain, pitch bend, sample-accurate events, control smoothing, native preset save/load and Virus TI SysEx/MIDI bank import. Native SysEx playback maps a subset with approximations; full Virus sound compatibility and reduced MPC CPU usage have not been demonstrated.
+**An experimental standalone MPC plugin and native skin are now available in [mpc/Virion](mpc/Virion/README.md).** The adapter exposes all 298 serializable native engine fields plus eight performance macros across 26 pages. It builds for ARM32 and ARM64; MPC XL hardware validation remains pending. There is no VST3 wrapper yet. The portable native engine renders a complete subtractive signal path: 16 voices, dual oscillators plus sub/noise, two routable multimode filters, four ADSR envelopes per voice, two LFOs, 32 modulation slots, and stereo distortion/chorus/delay/reverb. It also has sustain, pitch bend, sample-accurate events, control smoothing, native preset save/load and Virus TI SysEx/MIDI bank import. Native SysEx playback maps a subset with approximations; full Virus sound compatibility and reduced MPC CPU usage have not been demonstrated.
 
 ## Build the synth prototype
 
@@ -45,7 +45,7 @@ Raw SysEx and MIDI banks load directly, with both TI checksums validated and all
 - Added native Virus single/bank parsing, MIDI extraction, lossless source export and partial native-engine translation.
 - Verified filter responses, sample-accurate events, effect impulses/decay, preset round trips, and zero render/event allocations.
 
-See the [DSP findings](docs/research/virion-dsp-findings.md) and [recorded verification](docs/research/verification.json). Interface concept images remain in the separately saved design files; no production GUI is included here.
+See the [DSP findings](docs/research/virion-dsp-findings.md) and [recorded verification](docs/research/verification.json). The [MPC skin](mpc/Virion/README.md) has real parameter bindings; generated concept images remain separate design references.
 
 ## Run native checks
 
@@ -81,13 +81,13 @@ The full check compares all 130 generated lookup entries with the supplied image
 
 ## Next milestones
 
-1. Integrate MPC/VST3 wrappers, parameter mappings and the Virion interfaces; benchmark on actual MPC hardware.
+1. Validate the MPC wrapper and touchscreen skin on actual MPC hardware, benchmark CPU use, and implement a desktop VST3 wrapper.
 2. Expand oscillators and improve discrete parameter transitions and voice-steal crossfades.
 3. Continue tracing Virus filter coefficient generation, scaling, rounding and oscillator parameter mappings.
 4. Compare single oscillator/filter patches with a running reference engine before claiming sound compatibility.
 5. Expand Virus parameter translation and remaining synthesis modes, modulation and effects incrementally.
 
-Firmware, waveform dumps, raw disassembly, compiled binaries and downloaded vendor source are excluded from this repository. The user-selected TI EDM preset banks are included under `presets/` as the default library; native playback validation is in progress. Generated interface images are mockups; MPC host framing remains illustrative until verified on a running device.
+Firmware, waveform dumps, raw disassembly, compiled binaries and downloaded vendor source are excluded from this repository. The user-selected TI EDM preset banks are included under `presets/` as the default library for CLI research; native playback validation is in progress. The experimental MPC plugin ships six native factory programs. Concept images remain mockups; native skin previews show the generated controls with illustrative MPC host framing pending a running-device test.
 
 ## TI2 comparison tools
 

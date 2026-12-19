@@ -2,8 +2,9 @@
 
 Virion has an original C++17 subtractive synthesis engine with a complete signal
 path from note events through stereo effects. It renders without firmware or a
-plugin SDK. It is still a development engine: no installable MPC/VST3 adapter or
-production GUI is included, and full Virus sound compatibility is unverified.
+plugin SDK. An [experimental MPC adapter and native skin](../mpc/Virion/README.md)
+now expose the native engine on standalone hardware. A VST3 adapter, MPC XL hardware
+validation and full Virus sound compatibility remain outstanding.
 
 ## Build, listen and save patches
 
@@ -198,7 +199,7 @@ CI compiles all checks with AddressSanitizer/UndefinedBehaviorSanitizer and expo
 the listening WAVs. Local sanitizer runs disable LeakSanitizer because this
 environment uses ptrace; memory-access and undefined-behavior checks remain on.
 
-Remaining work includes MPC/VST3 SDK adapters, production UI and control mappings,
+Remaining work includes MPC hardware UI/control validation, a VST3 adapter,
 target-device performance tests, remaining TI oscillator/effect models, smoother
 discrete changes, and complete Virus-to-native parameter conversion and sound matching. The native engine's
 complete signal path does not establish complete Virus TI feature compatibility.

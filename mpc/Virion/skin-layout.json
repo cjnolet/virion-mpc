@@ -1,0 +1,3275 @@
+[
+  {
+    "section": "MAIN",
+    "title": "PERFORMANCE MACROS",
+    "params": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "kind": "macros",
+    "slots": [
+      {
+        "index": 1,
+        "x": 24,
+        "y": 98,
+        "w": 288,
+        "h": 216,
+        "style": "macro"
+      },
+      {
+        "index": 2,
+        "x": 334,
+        "y": 98,
+        "w": 288,
+        "h": 216,
+        "style": "macro"
+      },
+      {
+        "index": 3,
+        "x": 644,
+        "y": 98,
+        "w": 288,
+        "h": 216,
+        "style": "macro"
+      },
+      {
+        "index": 4,
+        "x": 954,
+        "y": 98,
+        "w": 288,
+        "h": 216,
+        "style": "macro"
+      },
+      {
+        "index": 5,
+        "x": 24,
+        "y": 344,
+        "w": 288,
+        "h": 216,
+        "style": "macro"
+      },
+      {
+        "index": 6,
+        "x": 334,
+        "y": 344,
+        "w": 288,
+        "h": 216,
+        "style": "macro"
+      },
+      {
+        "index": 7,
+        "x": 644,
+        "y": 344,
+        "w": 288,
+        "h": 216,
+        "style": "macro"
+      },
+      {
+        "index": 8,
+        "x": 954,
+        "y": 344,
+        "w": 288,
+        "h": 216,
+        "style": "macro"
+      }
+    ],
+    "background": "page-00.png",
+    "function_key": 0,
+    "subtab": 0,
+    "qlink_rects": [
+      "16 90 1234 232",
+      "16 336 1234 232"
+    ]
+  },
+  {
+    "section": "OSC",
+    "title": "OSCILLATORS",
+    "params": [
+      151,
+      158,
+      155,
+      153,
+      152,
+      159,
+      154,
+      160,
+      32,
+      34,
+      35,
+      33,
+      147,
+      148,
+      156,
+      157
+    ],
+    "kind": "grid",
+    "slots": [
+      {
+        "index": 151,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 158,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 155,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 153,
+        "x": 954,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 152,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 159,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 154,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 160,
+        "x": 954,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 32,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 34,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 35,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 33,
+        "x": 954,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 147,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 148,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 156,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 157,
+        "x": 954,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-01.png",
+    "function_key": 1,
+    "subtab": 0,
+    "qlink_rects": [
+      "16 86 1234 126",
+      "16 208 1234 126",
+      "16 330 1234 126",
+      "16 452 1234 126"
+    ]
+  },
+  {
+    "section": "OSC",
+    "title": "OSC DETAIL 1",
+    "params": [
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "kind": "grid",
+    "slots": [
+      {
+        "index": 15,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 17,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 18,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 19,
+        "x": 954,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 20,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 21,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 22,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 23,
+        "x": 954,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 24,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 25,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 26,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 27,
+        "x": 954,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 28,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 29,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 30,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 31,
+        "x": 954,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-02.png",
+    "function_key": 1,
+    "subtab": 1,
+    "qlink_rects": [
+      "16 86 1234 126",
+      "16 208 1234 126",
+      "16 330 1234 126",
+      "16 452 1234 126"
+    ]
+  },
+  {
+    "section": "OSC",
+    "title": "OSC DETAIL 2",
+    "params": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      149,
+      150
+    ],
+    "kind": "grid",
+    "slots": [
+      {
+        "index": 36,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 37,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 38,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 39,
+        "x": 954,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 40,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 149,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 150,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-03.png",
+    "function_key": 1,
+    "subtab": 2,
+    "qlink_rects": [
+      "16 86 1234 126",
+      "16 208 924 126"
+    ]
+  },
+  {
+    "section": "FILTER",
+    "title": "DUAL FILTERS",
+    "params": [
+      161,
+      162,
+      165,
+      166,
+      163,
+      164,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172
+    ],
+    "kind": "grid",
+    "slots": [
+      {
+        "index": 161,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 162,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 165,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 166,
+        "x": 954,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 163,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 164,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 167,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 168,
+        "x": 954,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 169,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 170,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 171,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 172,
+        "x": 954,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-04.png",
+    "function_key": 2,
+    "subtab": 0,
+    "qlink_rects": [
+      "16 86 1234 126",
+      "16 208 1234 126",
+      "16 330 1234 126"
+    ]
+  },
+  {
+    "section": "ENV",
+    "title": "FOUR ENVELOPES",
+    "params": [
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      202,
+      203,
+      204,
+      205
+    ],
+    "kind": "envelopes",
+    "slots": [
+      {
+        "index": 186,
+        "x": 420,
+        "y": 90,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 187,
+        "x": 630,
+        "y": 90,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 188,
+        "x": 840,
+        "y": 90,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 189,
+        "x": 1050,
+        "y": 90,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 190,
+        "x": 420,
+        "y": 214,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 191,
+        "x": 630,
+        "y": 214,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 192,
+        "x": 840,
+        "y": 214,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 193,
+        "x": 1050,
+        "y": 214,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 194,
+        "x": 420,
+        "y": 338,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 195,
+        "x": 630,
+        "y": 338,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 196,
+        "x": 840,
+        "y": 338,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 197,
+        "x": 1050,
+        "y": 338,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 202,
+        "x": 420,
+        "y": 462,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 203,
+        "x": 630,
+        "y": 462,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 204,
+        "x": 840,
+        "y": 462,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      },
+      {
+        "index": 205,
+        "x": 1050,
+        "y": 462,
+        "w": 200,
+        "h": 116,
+        "style": "envelope"
+      }
+    ],
+    "background": "page-05.png",
+    "function_key": 3,
+    "subtab": 0,
+    "qlink_rects": [
+      "412 88 844 120",
+      "412 212 844 120",
+      "412 336 844 120",
+      "412 460 844 120"
+    ]
+  },
+  {
+    "section": "ENV",
+    "title": "AMPLITUDE DETAIL",
+    "params": [
+      16,
+      9,
+      null,
+      null,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "kind": "grid",
+    "slots": [
+      {
+        "index": 16,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 9,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 10,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 11,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 12,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 13,
+        "x": 954,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 14,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-06.png",
+    "function_key": 3,
+    "subtab": 1,
+    "qlink_rects": [
+      "16 86 614 126",
+      "16 208 1234 126",
+      "16 330 304 126"
+    ]
+  },
+  {
+    "section": "LFO",
+    "title": "LOW FREQUENCY OSCILLATORS",
+    "params": [
+      198,
+      199,
+      200,
+      201,
+      206,
+      207,
+      208,
+      209
+    ],
+    "kind": "grid",
+    "slots": [
+      {
+        "index": 198,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 199,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 200,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 201,
+        "x": 954,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 206,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 207,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 208,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 209,
+        "x": 954,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-07.png",
+    "function_key": 4,
+    "subtab": 0,
+    "qlink_rects": [
+      "16 86 1234 126",
+      "16 208 1234 126"
+    ]
+  },
+  {
+    "section": "MOD",
+    "title": "MODULATION 01 - 04",
+    "params": [
+      210,
+      211,
+      212,
+      null,
+      213,
+      214,
+      215,
+      null,
+      216,
+      217,
+      218,
+      null,
+      219,
+      220,
+      221,
+      null
+    ],
+    "kind": "routes",
+    "slots": [
+      {
+        "index": 210,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 211,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 212,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 213,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 214,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 215,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 216,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 217,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 218,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 219,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 220,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 221,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-08.png",
+    "function_key": 5,
+    "subtab": 0,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "MOD",
+    "title": "MODULATION 05 - 08",
+    "params": [
+      222,
+      223,
+      224,
+      null,
+      225,
+      226,
+      227,
+      null,
+      228,
+      229,
+      230,
+      null,
+      231,
+      232,
+      233,
+      null
+    ],
+    "kind": "routes",
+    "slots": [
+      {
+        "index": 222,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 223,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 224,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 225,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 226,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 227,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 228,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 229,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 230,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 231,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 232,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 233,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-09.png",
+    "function_key": 5,
+    "subtab": 1,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "MOD",
+    "title": "MODULATION 09 - 12",
+    "params": [
+      234,
+      235,
+      236,
+      null,
+      237,
+      238,
+      239,
+      null,
+      240,
+      241,
+      242,
+      null,
+      243,
+      244,
+      245,
+      null
+    ],
+    "kind": "routes",
+    "slots": [
+      {
+        "index": 234,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 235,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 236,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 237,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 238,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 239,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 240,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 241,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 242,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 243,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 244,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 245,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-10.png",
+    "function_key": 5,
+    "subtab": 2,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "MOD",
+    "title": "MODULATION 13 - 16",
+    "params": [
+      246,
+      247,
+      248,
+      null,
+      249,
+      250,
+      251,
+      null,
+      252,
+      253,
+      254,
+      null,
+      255,
+      256,
+      257,
+      null
+    ],
+    "kind": "routes",
+    "slots": [
+      {
+        "index": 246,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 247,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 248,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 249,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 250,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 251,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 252,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 253,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 254,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 255,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 256,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 257,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-11.png",
+    "function_key": 5,
+    "subtab": 3,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "MOD",
+    "title": "MODULATION 17 - 20",
+    "params": [
+      258,
+      259,
+      260,
+      null,
+      261,
+      262,
+      263,
+      null,
+      264,
+      265,
+      266,
+      null,
+      267,
+      268,
+      269,
+      null
+    ],
+    "kind": "routes",
+    "slots": [
+      {
+        "index": 258,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 259,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 260,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 261,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 262,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 263,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 264,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 265,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 266,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 267,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 268,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 269,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-12.png",
+    "function_key": 5,
+    "subtab": 4,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "MOD",
+    "title": "MODULATION 21 - 24",
+    "params": [
+      270,
+      271,
+      272,
+      null,
+      273,
+      274,
+      275,
+      null,
+      276,
+      277,
+      278,
+      null,
+      279,
+      280,
+      281,
+      null
+    ],
+    "kind": "routes",
+    "slots": [
+      {
+        "index": 270,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 271,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 272,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 273,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 274,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 275,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 276,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 277,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 278,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 279,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 280,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 281,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-13.png",
+    "function_key": 5,
+    "subtab": 5,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "MOD",
+    "title": "MODULATION 25 - 28",
+    "params": [
+      282,
+      283,
+      284,
+      null,
+      285,
+      286,
+      287,
+      null,
+      288,
+      289,
+      290,
+      null,
+      291,
+      292,
+      293,
+      null
+    ],
+    "kind": "routes",
+    "slots": [
+      {
+        "index": 282,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 283,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 284,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 285,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 286,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 287,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 288,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 289,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 290,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 291,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 292,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 293,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-14.png",
+    "function_key": 5,
+    "subtab": 6,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "MOD",
+    "title": "MODULATION 29 - 32",
+    "params": [
+      294,
+      295,
+      296,
+      null,
+      297,
+      298,
+      299,
+      null,
+      300,
+      301,
+      302,
+      null,
+      303,
+      304,
+      305,
+      null
+    ],
+    "kind": "routes",
+    "slots": [
+      {
+        "index": 294,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 295,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 296,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 297,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 298,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 299,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 300,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 301,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 302,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 303,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 304,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 305,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-15.png",
+    "function_key": 5,
+    "subtab": 7,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "FX",
+    "title": "STEREO EFFECTS",
+    "params": [
+      173,
+      174,
+      null,
+      null,
+      175,
+      176,
+      177,
+      null,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185
+    ],
+    "kind": "grid",
+    "slots": [
+      {
+        "index": 173,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 174,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 175,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 176,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 177,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 178,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 179,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 180,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 181,
+        "x": 954,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 182,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 183,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 184,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 185,
+        "x": 954,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-16.png",
+    "function_key": 6,
+    "subtab": 0,
+    "qlink_rects": [
+      "16 86 614 126",
+      "16 208 924 126",
+      "16 330 1234 126",
+      "16 452 1234 126"
+    ]
+  },
+  {
+    "section": "ARP",
+    "title": "ARPEGGIATOR",
+    "params": [
+      41,
+      44,
+      43,
+      48,
+      45,
+      46,
+      47,
+      42,
+      49,
+      50
+    ],
+    "kind": "grid",
+    "slots": [
+      {
+        "index": 41,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 44,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 43,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 48,
+        "x": 954,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 45,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 46,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 47,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 42,
+        "x": 954,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 49,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 50,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-17.png",
+    "function_key": 7,
+    "subtab": 0,
+    "qlink_rects": [
+      "16 86 1234 126",
+      "16 208 1234 126",
+      "16 330 614 126"
+    ]
+  },
+  {
+    "section": "STEPS",
+    "title": "ARP STEPS 01 - 04",
+    "params": [
+      51,
+      52,
+      53,
+      null,
+      54,
+      55,
+      56,
+      null,
+      57,
+      58,
+      59,
+      null,
+      60,
+      61,
+      62,
+      null
+    ],
+    "kind": "steps",
+    "slots": [
+      {
+        "index": 51,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 52,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 53,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 54,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 55,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 56,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 57,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 58,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 59,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 60,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 61,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 62,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-18.png",
+    "function_key": 8,
+    "subtab": 0,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "STEPS",
+    "title": "ARP STEPS 05 - 08",
+    "params": [
+      63,
+      64,
+      65,
+      null,
+      66,
+      67,
+      68,
+      null,
+      69,
+      70,
+      71,
+      null,
+      72,
+      73,
+      74,
+      null
+    ],
+    "kind": "steps",
+    "slots": [
+      {
+        "index": 63,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 64,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 65,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 66,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 67,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 68,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 69,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 70,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 71,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 72,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 73,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 74,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-19.png",
+    "function_key": 8,
+    "subtab": 1,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "STEPS",
+    "title": "ARP STEPS 09 - 12",
+    "params": [
+      75,
+      76,
+      77,
+      null,
+      78,
+      79,
+      80,
+      null,
+      81,
+      82,
+      83,
+      null,
+      84,
+      85,
+      86,
+      null
+    ],
+    "kind": "steps",
+    "slots": [
+      {
+        "index": 75,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 76,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 77,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 78,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 79,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 80,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 81,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 82,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 83,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 84,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 85,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 86,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-20.png",
+    "function_key": 8,
+    "subtab": 2,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "STEPS",
+    "title": "ARP STEPS 13 - 16",
+    "params": [
+      87,
+      88,
+      89,
+      null,
+      90,
+      91,
+      92,
+      null,
+      93,
+      94,
+      95,
+      null,
+      96,
+      97,
+      98,
+      null
+    ],
+    "kind": "steps",
+    "slots": [
+      {
+        "index": 87,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 88,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 89,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 90,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 91,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 92,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 93,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 94,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 95,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 96,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 97,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 98,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-21.png",
+    "function_key": 8,
+    "subtab": 3,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "STEPS",
+    "title": "ARP STEPS 17 - 20",
+    "params": [
+      99,
+      100,
+      101,
+      null,
+      102,
+      103,
+      104,
+      null,
+      105,
+      106,
+      107,
+      null,
+      108,
+      109,
+      110,
+      null
+    ],
+    "kind": "steps",
+    "slots": [
+      {
+        "index": 99,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 100,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 101,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 102,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 103,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 104,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 105,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 106,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 107,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 108,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 109,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 110,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-22.png",
+    "function_key": 8,
+    "subtab": 4,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "STEPS",
+    "title": "ARP STEPS 21 - 24",
+    "params": [
+      111,
+      112,
+      113,
+      null,
+      114,
+      115,
+      116,
+      null,
+      117,
+      118,
+      119,
+      null,
+      120,
+      121,
+      122,
+      null
+    ],
+    "kind": "steps",
+    "slots": [
+      {
+        "index": 111,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 112,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 113,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 114,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 115,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 116,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 117,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 118,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 119,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 120,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 121,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 122,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-23.png",
+    "function_key": 8,
+    "subtab": 5,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "STEPS",
+    "title": "ARP STEPS 25 - 28",
+    "params": [
+      123,
+      124,
+      125,
+      null,
+      126,
+      127,
+      128,
+      null,
+      129,
+      130,
+      131,
+      null,
+      132,
+      133,
+      134,
+      null
+    ],
+    "kind": "steps",
+    "slots": [
+      {
+        "index": 123,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 124,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 125,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 126,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 127,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 128,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 129,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 130,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 131,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 132,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 133,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 134,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-24.png",
+    "function_key": 8,
+    "subtab": 6,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  },
+  {
+    "section": "STEPS",
+    "title": "ARP STEPS 29 - 32",
+    "params": [
+      135,
+      136,
+      137,
+      null,
+      138,
+      139,
+      140,
+      null,
+      141,
+      142,
+      143,
+      null,
+      144,
+      145,
+      146,
+      null
+    ],
+    "kind": "steps",
+    "slots": [
+      {
+        "index": 135,
+        "x": 24,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 136,
+        "x": 334,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 137,
+        "x": 644,
+        "y": 94,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 138,
+        "x": 24,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 139,
+        "x": 334,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 140,
+        "x": 644,
+        "y": 216,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 141,
+        "x": 24,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 142,
+        "x": 334,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 143,
+        "x": 644,
+        "y": 338,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 144,
+        "x": 24,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 145,
+        "x": 334,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      },
+      {
+        "index": 146,
+        "x": 644,
+        "y": 460,
+        "w": 288,
+        "h": 110,
+        "style": "normal"
+      }
+    ],
+    "background": "page-25.png",
+    "function_key": 8,
+    "subtab": 7,
+    "qlink_rects": [
+      "16 86 924 126",
+      "16 208 924 126",
+      "16 330 924 126",
+      "16 452 924 126"
+    ]
+  }
+]

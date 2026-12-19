@@ -1,0 +1,17 @@
+{
+  "name": "Virion",
+  "manufacturer": "FreqHeads",
+  "version": "0.1.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "FhVr",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/virion-arm32.so",
+  "file64": "VST/virion-arm64.so",
+  "description": "Experimental native Virion instrument with performance macros and complete native-engine editing. Full Virus TI compatibility is not implemented.",
+  "author": "FreqHeads",
+  "url": "https://github.com/cjnolet/virion-mpc",
+  "license": "UNLICENSED"
+}
