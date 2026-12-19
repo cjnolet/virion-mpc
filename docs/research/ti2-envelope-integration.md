@@ -128,8 +128,10 @@ unfitted comparison metrics. For example, decay64 shape RMSE improves from about
 0.137 to 0.0118, release64 from 0.188 to 0.0152, and sustain64 from 0.121 to 0.0158.
 Raw waveform and absolute level differences remain.
 
-The recursive filter kernel remains outside audible playback because its live
-coefficient assignment and routing have not been established. Filter-envelope
+At that checkpoint the recursive filter kernel remained outside audible playback.
+The later [classic filter integration](ti2-filter-integration.md) checks its
+coefficient assignment and adds an optional audible path; complete routing remains
+unmatched. Filter-envelope
 attack also follows a different conversion/special-stage path; applying the amp
 adapter to it would be unjustified. Oscillator transformations, filter behavior,
 output gain/routing, effects and several modulation/event details still differ.

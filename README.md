@@ -120,3 +120,8 @@ personal-use terms. See [sample archive findings](docs/research/sampled-wavetabl
 The [optional recovered TI2 amplitude adapter](docs/research/ti2-envelope-integration.md)
 now drives native audio using user-extracted resources. Full EDM sound parity
 remains unfinished.
+
+The [recovered classic filter integration](docs/research/ti2-filter-integration.md) now
+implements all eight main filter-1 modes and all four filter-2 modes, including
+recovered analog control/sample kernels. All 256 EDM presets have been compared;
+full sound parity remains unfinished.

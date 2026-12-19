@@ -7,8 +7,7 @@ Fresh reconstruction of `vti_2.bin` confirms all 4,684 initially loaded internal
 program words match the instruction image used in the differential checks.
 
 **The ordinary amplitude kernel now has an optional native audible adapter.** See
-[the integration report](ti2-envelope-integration.md). The filter kernel remains
-standalone. The components provide checked native arithmetic and concrete
+[the integration report](ti2-envelope-integration.md). The filter kernel now also has an [optional native adapter](ti2-filter-integration.md). The components provide checked native arithmetic and concrete
 parameter-to-state data flow. Live DSP
 mode settings, processing cadence, stage markers, routing, coefficient laws and
 the complete signal path still need validation before replacing the current DSP.
@@ -18,7 +17,7 @@ Full EDM sound equivalence has not been established.
 
 | Component | Firmware evidence | Differential result | Limits |
 | --- | --- | --- | --- |
-| Two-section recursive filter arithmetic | P `$000AD9–$000AE6`: signed products, rounded intermediate transfer, six history cells | 8,096 samples across 1,012 coefficient/state cases agree with actual instruction execution in the pinned interpreter | S1=1, S0=RM=SA=SM=DM=0; live mode/coefficient assignment remains unresolved |
+| Two-section recursive filter arithmetic | P `$000AD9–$000AE6`: signed products, rounded intermediate transfer, six history cells | 8,096 samples across 1,012 coefficient/state cases agree with actual instruction execution in the pinned interpreter | S1=1, S0=RM=SA=SM=DM=0; classic assignment now checked in the filter integration report |
 | Ordinary external envelope stage | P `$00029B–$0002E5`: long state, indirect stage coefficient/target, multiplicative falling branch, clamp and stage-pointer increment | 160,512 updates across 10,032 cases agree, including complete 48-bit state and 126,008 stage advances | S0=S1=SA=SM=DM=0, shifts 0–7; negative-target markers and internal `$B12/$B14` exceptions excluded |
 | Attack/falling/sustain control conversion | Actual setter paths and runtime 128-setting sweeps | 768/768 native values agree exactly across 44.1/48 kHz | Private table data required; does not establish voice timing, gain interpolation or an entire envelope |
 

@@ -25,12 +25,16 @@ std::size_t integer(const char* text, std::size_t low, std::size_t high) {
 }
 int main(int argc, char** argv) {
     try {
-        std::string envelopePath;
-        if(argc>=3 && std::string(argv[argc-2])=="--ti2-envelopes") {
-            envelopePath=argv[argc-1];argc-=2;
+        std::string envelopePath,filterPath;
+        while(argc>=3) {
+            const std::string flag(argv[argc-2]);
+            if(flag=="--ti2-envelopes" && envelopePath.empty())envelopePath=argv[argc-1];
+            else if(flag=="--ti2-filters" && filterPath.empty())filterPath=argv[argc-1];
+            else break;
+            argc-=2;
         }
         if (argc < 6 || argc > 11) throw std::runtime_error(
-            "Usage: render-sequence output.wav factory-name|preset|bank events.tsv rate frames [block-size] [arp-library|-] [wavetable-library|-] [classic-library|-] [patch-index] [--ti2-envelopes private-resource]");
+            "Usage: render-sequence output.wav factory-name|preset|bank events.tsv rate frames [block-size] [arp-library|-] [wavetable-library|-] [classic-library|-] [patch-index] [--ti2-envelopes private-resource] [--ti2-filters private-resource]");
         const auto rate = integer(argv[4], 8000, 192000);
         const auto frames = integer(argv[5], 1, 192000 * 600);
         const auto blockSize = argc >= 7 ? integer(argv[6], 1, 65536) : 256;
@@ -104,7 +108,19 @@ int main(int argc, char** argv) {
                 throw std::runtime_error("TI2 envelope resource: "+error+" (requires version 2 tables and 44.1/48 kHz)");
             std::cerr<<"Native TI2 amplitude stages enabled; interpolation/event phase and complete voice matching remain unverified.\n";
         }
-        if (!engine.setPatch(patch)) throw std::runtime_error("Required arp/wavetable data is missing or invalid");
+        if(!filterPath.empty()) {
+            if(!cli::distinct(filterPath,argv[1]))throw std::runtime_error("Output must differ from filter resource");
+            std::ifstream resource(filterPath);virion::ti2::FilterTables tables;std::string error;
+            if(!virion::ti2::loadFilterTables(resource,tables,&error)||!engine.setTI2FilterTables(tables))
+                throw std::runtime_error("TI2 filter resource: "+error+" (requires 44.1/48 kHz)");
+            if((virion::analogFilterMode(patch.filter1Mode)||virion::analogFilterMode(patch.filter2Mode)) && !tables.hasAnalog)
+                throw std::runtime_error("Analog filter modes require version 2 filter resources");
+            if(virion::analogFilterMode(patch.filter1Mode)||virion::analogFilterMode(patch.filter2Mode))
+                std::cerr<<"Native TI2 analog ladder kernel enabled; full gain/routing matching remains unverified.\n";
+            std::cerr<<(patch.ti2ClassicFilters?"Native TI2 classic filter kernels enabled; gain/routing and modulation remain under validation.\n":
+                "Classic filter routing/saturation combination is unrecovered; earlier native approximation retained where required.\n");
+        }
+        if (!engine.setPatch(patch)) throw std::runtime_error("Required arp/wavetable/analog-filter data is missing or invalid");
         engine.setTempo(tempo);
         engine.prepare(static_cast<double>(rate));
         std::vector<float> left(blockSize), right(blockSize);

@@ -6,6 +6,8 @@
 #include <cstddef>
 #include <cstdint>
 #include "ti2_envelope.hpp"
+#include "ti2_filter.hpp"
+#include "ti2_analog.hpp"
 
 // Original portable prototype. No firmware, waveform dumps or Virus DSP emulation.
 namespace virion {
@@ -121,7 +123,9 @@ private:
     double phase_ = 0.0;
 };
 
-enum class FilterMode { lowpass12, lowpass24, highpass12, highpass24, bandpass, notch, bypass };
+enum class FilterMode { lowpass12, lowpass24, highpass12, highpass24, bandpass, notch, bypass,
+    analog1, analog2, analog3, analog4 };
+inline bool analogFilterMode(FilterMode mode) {return mode>=FilterMode::analog1 && mode<=FilterMode::analog4;}
 
 class FilterStage {
 public:
@@ -158,17 +162,44 @@ private:
 
 class Filter {
 public:
+    void configureAnalog(ti2::AnalogCoefficients coefficients,int32_t noise=0) {analogCoefficients_=coefficients;analogNoise_=noise;injectAnalogNoise_=true;}
+    void configureTI2(const std::array<int32_t,10>& coefficients) {
+        recovered_.c=coefficients;recoveredEnabled_=true;
+    }
     void configure(double cutoff, double q, double rate) {
+        recoveredEnabled_=false;
         for (auto& stage : stages_) stage.configure(cutoff, q, rate);
     }
     double process(double input, FilterMode mode = FilterMode::lowpass12) {
         if (mode == FilterMode::bypass) return input;
+        if(analogFilterMode(mode)) {
+            constexpr double unit=1048576.0;
+            const auto word=static_cast<int32_t>(std::llround(bounded(input*unit,-8388608,8388607,0)));
+            const auto feedback=int32_t(std::clamp(int64_t(analog_.value[4])+(injectAnalogNoise_?analogNoise_:0),int64_t{-8388608},int64_t{8388607}));
+            injectAnalogNoise_=false;
+            auto output=analog_.step(word,analogCoefficients_,unsigned(mode)-unsigned(FilterMode::analog1)+1,feedback);
+            // Mode-specific post gain at P:$5018C, outside the ladder feedback.
+            if(mode==FilterMode::analog1)output=ti2::filterWord(2*int64_t(output)*analogCoefficients_.onePoleGain);
+            return output/unit;
+        }
+        if(recoveredEnabled_) {
+            // Native float/Q23 adapter with three guard bits. This preserves
+            // linear gain; TI2 oscillator-to-filter signal scaling is unproved.
+            constexpr double unit=1048576.0;
+            const auto word=static_cast<int32_t>(std::llround(bounded(input*unit,-8388608,8388607,0)));
+            return recovered_.step(word)/unit;
+        }
         const double first = stages_[0].process(input, mode);
         if (mode == FilterMode::lowpass24 || mode == FilterMode::highpass24)
             return stages_[1].process(first, mode);
         return first;
     }
 private:
+    int32_t analogNoise_=0;bool injectAnalogNoise_=false;
+    ti2::AnalogState analog_;
+    ti2::AnalogCoefficients analogCoefficients_;
+    bool recoveredEnabled_=false;
+    ti2::Cascade recovered_;
     std::array<FilterStage, 2> stages_{};
 };
 using Lowpass = Filter;

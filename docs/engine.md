@@ -73,7 +73,7 @@ can clip; lower gain when necessary.
 
 | Filter control | Range and behavior |
 | --- | --- |
-| Filter 1/2 mode | 12/24 dB lowpass, 12/24 dB highpass, bandpass, notch, bypass |
+| Filter 1/2 mode | Classic lowpass/highpass, bandpass, notch, bypass; 1/2/3/4-pole analog ladder modes with local version 2 filter resources |
 | Cutoff 1/2 | 20 Hz to 0.45 × sample rate, after modulation |
 | Resonance Q 1/2 | 0.5–10 per two-pole stage; can strongly boost level |
 | Routing | Serial: filter 1 then filter 2. Parallel: both receive the same oscillator mix. |
@@ -82,10 +82,13 @@ can clip; lower gain when necessary.
 | Key tracking | −2 to +2; 1 shifts cutoff one semitone per MIDI note from middle C |
 | Velocity to cutoff | −8 to +8 octaves multiplied by normalized velocity |
 
-Filters use topology-preserving state-variable stages. The 24 dB modes cascade
+The default classic path uses topology-preserving state-variable stages. The 24 dB modes cascade
 two identical stages, each using the selected Q; they are not normalized
 four-pole Butterworth designs. Bandpass is normalized by inverse Q. Bypass passes
-its input directly.
+its input directly. The optional TI2 resource path uses recovered fixed-point
+classic coefficient/sample kernels. Analog modes use the recovered nonlinear
+ladder and require version 2 resources, with distinct pole taps and preserved
+preset identities. See [filter implementation and matching limits](research/ti2-filter-integration.md).
 
 Every voice has four linear ADSRs: amplitude, filter and two modulation envelopes.
 Attack, decay and release range from 0–30 seconds; sustain ranges from 0–1. Zero

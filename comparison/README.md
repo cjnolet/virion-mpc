@@ -296,3 +296,12 @@ not require Pedalboard or an installed plugin.
 arguments. `render_native_bank.py` accepts `--envelope-library PRIVATE_RESOURCE`
 and records its hash. Both require the user's version 2 extracted resource and
 44.1/48 kHz. See [implementation and validation limits](../docs/research/ti2-envelope-integration.md).
+
+## Recovered native classic filters
+
+`render-sequence` accepts `--ti2-filters PRIVATE_RESOURCE`, in either order with
+the envelope flag. `render_native_bank.py` accepts `--filter-library PRIVATE_RESOURCE`
+and records its hash. Version 2 filter resources enable all four analog pole modes and their recovered
+control/sample/dither kernels; missing analog resources reject the patch. Split
+routing and separate saturation combinations remain partly approximate.
+See [filter integration and validation](../docs/research/ti2-filter-integration.md).

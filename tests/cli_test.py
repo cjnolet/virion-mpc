@@ -90,6 +90,36 @@ def main():
         unsupported=work/'unsupported-rate.wav'
         run(SEQUENCE,unsupported,native,events,96000,24000,256,'--ti2-envelopes',resource,success=False)
         assert not unsupported.exists()
+        filters=work/'filters.tables'
+        filters.write_text('VirionFilterTables 1\nfeedback\n'+' '.join(['0']*288)+
+            '\nfrequency\n'+' '.join(['0']*32)+''.join('\ngain'+str(i)+'\n'+' '.join(['8388607']*9) for i in range(4))+'\n')
+        combined=work/'combined.wav';combined_native=work/'combined-native.wav'
+        run(SEQUENCE,combined,midi,events,48000,24000,256,'--ti2-filters',filters,'--ti2-envelopes',resource)
+        run(SEQUENCE,combined_native,native,events,48000,24000,37,'--ti2-envelopes',resource,'--ti2-filters',filters)
+        assert combined.read_bytes()==combined_native.read_bytes()
+        filter_bytes=filters.read_bytes()
+        run(SEQUENCE,filters,native,events,48000,24000,256,'--ti2-filters',filters,success=False)
+        assert filters.read_bytes()==filter_bytes
+        run(SEQUENCE,unsupported,native,events,96000,24000,256,'--ti2-filters',filters,success=False)
+        assert not unsupported.exists()
+        analog_parameters=bytearray(parameters);analog_parameters[51]=6;analog_parameters[36]=64
+        analog_message=bytearray([0xf0,0,0x20,0x33,1,0x10,0x10,1,2])+analog_parameters[:256]
+        analog_message.append(sum(analog_message[5:])&127);analog_message+=analog_parameters[256:]
+        analog_message.append(sum(analog_message[5:])&127);analog_message.append(0xf7)
+        analog_source=work/'analog.syx';analog_source.write_bytes(analog_message)
+        analog_native=work/'analog.virion';run(PRESET,'convert-virus',analog_source,0,analog_native)
+        missing_analog=work/'missing-analog.wav'
+        run(SEQUENCE,missing_analog,analog_source,events,48000,24000,256,success=False)
+        run(SEQUENCE,missing_analog,analog_source,events,48000,24000,256,'--ti2-filters',filters,success=False)
+        assert not missing_analog.exists()
+        analog_resource=work/'analog.tables'
+        analog_resource.write_text(filters.read_text().replace('VirionFilterTables 1','VirionFilterTables 2')+
+            '\nanalogResonance\n'+' '.join(['0']*17)+'\nanalogWarp\n'+' '.join(['0']*18)+
+            '\nexponential\n'+' '.join(str(min(8388607,round(2**(i/64-1)*8388608))) for i in range(65))+'\n')
+        analog_direct=work/'analog-direct.wav';analog_converted=work/'analog-converted.wav'
+        run(SEQUENCE,analog_direct,analog_source,events,48000,24000,256,'--ti2-filters',analog_resource)
+        run(SEQUENCE,analog_converted,analog_native,events,48000,24000,37,'--ti2-filters',analog_resource)
+        assert analog_direct.read_bytes()==analog_converted.read_bytes()
         damaged = bytearray(message)
         damaged[265] ^= 1
         syx.write_bytes(damaged)
